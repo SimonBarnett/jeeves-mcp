@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>JeevesAgent — MCP error</title>
+  <style>
+    body { font-family: Consolas, monospace; background: #1a1a1a; color: #e8e8e8; margin: 2rem; }
+    .err { color: #f1948a; }
+    .path { color: #85c1e9; }
+  </style>
+</head>
+<body>
+  <h1>Jeeves Agent</h1>
+  <p class="err">ERROR — dual MCP required</p>
+  <pre>
+jeeves.ntsa.uk  : OK (catalog + read ops)
+plan.ntsa.uk    : FAIL — doctor / register failed
+log             : <span class="path">%LOCALAPPDATA%\JeevesAgent\logs\</span>
+
+FATAL: plan skills MCP is required (vision S3).
+Fix plan.ntsa.uk reachability, then re-run JeevesAgent.exe.
+  </pre>
+  <p>No IRC connect. No resume. No silent omit of plan.ntsa.uk.</p>
+</body>
+</html>

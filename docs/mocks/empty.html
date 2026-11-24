@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>JeevesAgent — missing root</title>
+  <style>
+    body { font-family: Consolas, monospace; background: #1a1a1a; color: #e8e8e8; margin: 2rem; }
+    .warn { color: #f5b041; }
+    .path { color: #85c1e9; }
+  </style>
+</head>
+<body>
+  <h1>Jeeves Agent</h1>
+  <p class="warn">EMPTY — skill tree not found</p>
+  <pre>
+FATAL: no AGENTS.md under --root / junction
+looked: <span class="path">C:\ai\bob\vendor\jeeves\jeeves-agent</span>
+        <span class="path">%JEEVES_AGENT_ROOT%</span>
+hint  : clone SimonBarnett/jeeves-mcp and junction beside JeevesAgent.exe
+        or pass --root &lt;clone&gt;
+  </pre>
+  <p>Do not fall back to <code>bob-worker --mode monitor</code> silently.</p>
+</body>
+</html>
