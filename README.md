@@ -8,7 +8,9 @@ Monitoring agent home for the Bobiverse Jeeves chair.
 **FR-B launcher flags:** `--root` / `JEEVES_AGENT_ROOT`, `jeeves-agent` junction
 beside the exe, `--smoke` / `--dry-run`, logs under
 `%LOCALAPPDATA%\JeevesAgent\logs\`. Every start uses a **new** grok `--session-id`
-(no resume). Place `jeeves-butler.ico` beside the exe for the console icon.
+(no resume). Release `JeevesAgent.exe` embeds `launcher/jeeves-butler.ico`
+(`ApplicationIcon`) for tray/vendor consumers; optional `jeeves-butler.ico`
+beside the exe still sets the console window icon.
 
 **FR-H lifecycle (in-process):** tails `inbound-transcript.log` at 1s for
 `worker ready` / `DONE` / `!bored` and writes `PUSH …` wakes to the Grok session

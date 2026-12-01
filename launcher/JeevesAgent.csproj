@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
     <AssemblyName>JeevesAgent</AssemblyName>
     <RootNamespace>JeevesAgent</RootNamespace>
+    <ApplicationIcon>jeeves-butler.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="SeatCheck.Tests/**" />
