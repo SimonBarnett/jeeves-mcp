@@ -79,12 +79,21 @@ public static class Program
         log.Info($"session-id={plan.SessionId}");
         log.Info($"grok-plan: {plan.CommandLine}");
 
-        if (cli.PrintLaunchPlan || cli.DryRun || cli.Smoke)
+        if (cli.Smoke)
+        {
+            log.Info("smoke: resolved root ok");
+            return 0;
+        }
+
+        if (!GrokMcpBootstrap.EnsureAll(plan.GrokExe, log, dryRun: cli.DryRun || cli.PrintLaunchPlan))
+            return 1;
+
+        if (cli.PrintLaunchPlan || cli.DryRun)
         {
             if (cli.DryRun)
-                log.Info("dry-run: would start grok with new session (MCP register is FR-C)");
-            if (cli.Smoke)
-                log.Info("smoke: resolved root ok");
+                log.Info("dry-run: would start grok with new session");
+            if (cli.PrintLaunchPlan)
+                log.Info("print-launch: MCP ok; grok plan logged above");
             return 0;
         }
 

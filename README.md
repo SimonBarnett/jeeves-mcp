@@ -19,9 +19,10 @@ Single-instance mutex `Global\JeevesAgent-Monitor`. Hermetic gate:
 **Replaces (legacy):** `bob-worker --mode monitor` and the ad-hoc `j:` /
 `Start-Jeeves-Monitor` launcher — see `docs/legacy-monitor-start.md`.
 
-**MCP:** `https://jeeves.ntsa.uk` (skill DAG + read-only chair/ops) and
-`https://plan.ntsa.uk` (plan / visionary skills). Both are required at
-launcher start. Host app: `apps/mcp-host` (see `docs/mcp-tools.md`).
+**MCP:** `https://jeeves.ntsa.uk` (skill DAG + read-only chair/ops),
+`https://plan.ntsa.uk` (plan / visionary skills), and `https://bob.ntsa.uk`
+(bob skills). All three are registered and doctored at launcher start (FR-C).
+Host app: `apps/mcp-host` (see `docs/mcp-tools.md`).
 
 **Intake**
 
