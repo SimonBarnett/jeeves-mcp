@@ -31,6 +31,34 @@ Prefer token-free `Test-JeevesMonitor*` / `Invoke-JeevesMonitorCheck` scripts fi
 - `jeeves.ntsa.uk` — catalog + read-only ops (Phase 0)
 - `plan.ntsa.uk` — plan / visionary skills (always loaded by `JeevesAgent.exe`)
 
+## Stall line from JeevesAgent.exe
+
+`JeevesAgent.exe` runs an in-process seat check every 3 minutes. It does not
+use a side script. When offerable work exists, it writes one line per stalled
+seat to this session's stdin:
+
+```
+#{Machine} {nick} is stalled
+```
+
+That line is a command. For each such seat:
+
+1. If the seat is still idle, offer it **one** eligible item through the chair
+   assign path (monitored repo, not held, not Depends-on a held item, not
+   originated by that seat). One offer per seat per stdin message. Do not open
+   an IRC nick.
+2. Identify why the seat is idle while offerable work exists. Use chair logs
+   and the queue. Do not guess.
+3. When the cause is a chair defect, open **one** pull request in
+   `SimonBarnett/bobiverse` that changes `ircJeeves`. Do not edit Ergo or BobIrcd.
+4. When that pull request's tests are green, merge it and hotpatch ionos
+   `ircJeeves` (backup first; restart only `ircJeeves`). This merge is only for
+   that stall-heal pull request.
+
+If the cause is not a chair defect (fuel, offline machine, work pinned to
+another machine), file that finding and do not open a chair pull request.
+The offer in step 1 still happens when the seat is idle and an eligible item exists.
+
 ## Do not
 
 - Connect IRC or speak as nick `Jeeves`
