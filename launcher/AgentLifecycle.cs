@@ -32,7 +32,11 @@ public sealed class AgentLifecycle
 
     public async Task RunAsync(CancellationToken cancel)
     {
-        var push = new InboundTranscriptPushLoop(_sessionStdin, _inboundPath, _stateDir);
+        var push = new InboundTranscriptPushLoop(
+            _sessionStdin,
+            _inboundPath,
+            _stateDir,
+            onWake: NoteActivity);
         var seat = new SeatCheckLoop(_sessionStdin, _seatLoad);
 
         var pushTask = push.RunAsync(cancel);

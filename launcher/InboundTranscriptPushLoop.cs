@@ -14,6 +14,7 @@ public sealed class InboundTranscriptPushLoop
     private readonly Func<string> _stateDir;
     private readonly TimeSpan _poll;
     private readonly string[] _shops;
+    private readonly Action? _onWake;
     private long _offset;
 
     public InboundTranscriptPushLoop(
@@ -21,13 +22,15 @@ public sealed class InboundTranscriptPushLoop
         Func<string> inboundPath,
         Func<string> stateDir,
         TimeSpan? poll = null,
-        string[]? shops = null)
+        string[]? shops = null,
+        Action? onWake = null)
     {
         _sessionStdin = sessionStdin;
         _inboundPath = inboundPath;
         _stateDir = stateDir;
         _poll = poll ?? DefaultPoll;
         _shops = shops ?? ["flamingo", "redqueen", "marchhare", "walrus", "wonderland"];
+        _onWake = onWake;
         _offset = LoadOffset();
     }
 
@@ -74,6 +77,7 @@ public sealed class InboundTranscriptPushLoop
             var wake = PushWakeFormatter.Format(ev);
             _sessionStdin.WriteLine(wake);
             _sessionStdin.Flush();
+            _onWake?.Invoke();
             AppendEventLog(wake);
             emitted++;
             if (maxEvents > 0 && emitted >= maxEvents) break;
