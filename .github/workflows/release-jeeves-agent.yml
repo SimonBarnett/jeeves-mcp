@@ -20,9 +20,11 @@ jobs:
         run: |
           $exe = Join-Path $env:GITHUB_WORKSPACE "release/JeevesAgent.exe"
           $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLowerInvariant()
-          "$hash  JeevesAgent.exe" | Set-Content -Path "release/JeevesAgent.exe.sha256" -Encoding ascii
-          if ((Get-FileHash $exe -Algorithm SHA256).Hash.ToLowerInvariant() -ne $hash) {
-            throw "JeevesAgent.exe SHA-256 verification failed"
+          $sidecar = Join-Path $env:GITHUB_WORKSPACE "release/JeevesAgent.exe.sha256"
+          "$hash  JeevesAgent.exe" | Set-Content -Path $sidecar -Encoding ascii
+          $sidecarHash = (Get-Content $sidecar -Raw) -split '\s+' | Select-Object -First 1
+          if ($sidecarHash -ne (Get-FileHash $exe -Algorithm SHA256).Hash.ToLowerInvariant()) {
+            throw "JeevesAgent.exe SHA-256 sidecar verification failed"
           }
       - name: Create GitHub Release
         env:
