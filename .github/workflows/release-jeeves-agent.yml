@@ -1,0 +1,41 @@
+name: Release JeevesAgent
+on:
+  push:
+    tags:
+      - "v*"
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Publish self-contained Windows executable
+        run: dotnet publish launcher/JeevesAgent.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true --output release
+      - name: Create and verify SHA-256 sidecar
+        shell: pwsh
+        run: |
+          $exe = Join-Path $env:GITHUB_WORKSPACE "release/JeevesAgent.exe"
+          $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          $sidecar = Join-Path $env:GITHUB_WORKSPACE "release/JeevesAgent.exe.sha256"
+          "$hash  JeevesAgent.exe" | Set-Content -Path $sidecar -Encoding ascii
+          $sidecarHash = (Get-Content $sidecar -Raw) -split '\s+' | Select-Object -First 1
+          if ($sidecarHash -ne (Get-FileHash $exe -Algorithm SHA256).Hash.ToLowerInvariant()) {
+            throw "JeevesAgent.exe SHA-256 sidecar verification failed"
+          }
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $notes = @"
+          Self-contained Windows x64 release containing ``JeevesAgent.exe`` and its SHA-256 sidecar.
+
+          Supported start path: ``C:\ai\bob\vendor\jeeves\JeevesAgent.exe``.
+          See the [vision start path](https://github.com/SimonBarnett/jeeves-mcp/blob/$tag/docs/vision.md).
+          "@
+          gh release create $tag release/JeevesAgent.exe release/JeevesAgent.exe.sha256 --title "JeevesAgent $tag" --notes $notes
