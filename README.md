@@ -5,6 +5,11 @@ Monitoring agent home for the Bobiverse Jeeves chair.
 **Supported start path:** `JeevesAgent.exe` (vendored on fleet boxes as
 `C:\ai\bob\vendor\jeeves\JeevesAgent.exe`).
 
+**FR-B launcher flags:** `--root` / `JEEVES_AGENT_ROOT`, `jeeves-agent` junction
+beside the exe, `--smoke` / `--dry-run`, logs under
+`%LOCALAPPDATA%\JeevesAgent\logs\`. Every start uses a **new** grok `--session-id`
+(no resume). Place `jeeves-butler.ico` beside the exe for the console icon.
+
 **FR-H lifecycle (in-process):** tails `inbound-transcript.log` at 1s for
 `worker ready` / `DONE` / `!bored` and writes `PUSH …` wakes to the Grok session
 stdin (replaces ad-hoc `watch_bored_push_notify.ps1` once FR-B wires the child).
