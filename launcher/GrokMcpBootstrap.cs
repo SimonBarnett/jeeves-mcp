@@ -11,8 +11,11 @@ public static class GrokMcpBootstrap
         bool dryRun = false,
         IGrokMcpRunner? runner = null)
     {
-        runner ??= new GrokMcpProcessRunner(grokExe);
         var endpoints = GrokMcpCatalog.Required();
+        if (dryRun)
+            return LogDryRunPlan(endpoints, log);
+
+        runner ??= new GrokMcpProcessRunner(grokExe);
 
         string listOut;
         if (dryRun)
@@ -35,7 +38,7 @@ public static class GrokMcpBootstrap
         var summary = new StringBuilder();
         foreach (var ep in endpoints)
         {
-            if (!EnsureOne(ep, listOut, log, dryRun, runner))
+            if (!EnsureOne(ep, listOut, log, runner))
                 return false;
             summary.Append(ep.Name).Append('=').Append(ep.Url).Append(' ');
         }
@@ -48,7 +51,6 @@ public static class GrokMcpBootstrap
         McpEndpoint ep,
         string listOutput,
         AgentLog log,
-        bool dryRun,
         IGrokMcpRunner runner)
     {
         string? current = GrokMcpCatalog.FindRegistrationLine(listOutput, ep.Name);
@@ -56,31 +58,21 @@ public static class GrokMcpBootstrap
 
         if (!registered)
         {
-            if (dryRun)
+            var (addRc, addOut, addErr) = runner.Run(new[]
             {
-                log.Info($"mcp dry-run: would register {ep.Name} -> {ep.Url}");
-            }
-            else
+                "mcp", "add", "--transport", "http", ep.Name, ep.Url,
+            });
+            if (addRc != 0)
             {
-                var (addRc, addOut, addErr) = runner.Run(new[]
-                {
-                    "mcp", "add", "--transport", "http", ep.Name, ep.Url,
-                });
-                if (addRc != 0)
-                {
-                    log.Fatal($"mcp register failed for {ep.Name}: " + Trunc(addOut + addErr));
-                    return false;
-                }
-                log.Info($"mcp register: {ep.Name} -> {ep.Url}");
+                log.Fatal($"mcp register failed for {ep.Name}: " + Trunc(addOut + addErr));
+                return false;
             }
+            log.Info($"mcp register: {ep.Name} -> {ep.Url}");
         }
         else
         {
             log.Info($"mcp kept: {ep.Name} -> {Trunc(current ?? ep.Url)}");
         }
-
-        if (dryRun)
-            return true;
 
         var (docRc, docOut, docErr) = runner.Run(new[] { "mcp", "doctor", ep.Name });
         string doctor = (docOut + docErr).Trim();
@@ -94,6 +86,18 @@ public static class GrokMcpBootstrap
         }
 
         log.Info($"mcp doctor: {ep.Name} OK");
+        return true;
+    }
+
+    static bool LogDryRunPlan(IReadOnlyList<McpEndpoint> endpoints, AgentLog log)
+    {
+        var summary = new StringBuilder();
+        foreach (var ep in endpoints)
+        {
+            log.Info($"mcp dry-run: would register {ep.Name} -> {ep.Url}");
+            summary.Append(ep.Name).Append('=').Append(ep.Url).Append(' ');
+        }
+        log.Info("mcp summary: " + summary.ToString().Trim());
         return true;
     }
 
