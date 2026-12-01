@@ -38,7 +38,9 @@ Wrappers: `<ai root>\jeeves\scripts\Test-JeevesMonitor*.ps1` → `jeeves\tools\m
 
 Authoritative check table: `SimonBarnett/bobiverse` → `jeeves/AGENTS.md` (monitor scripts section). Phase 0 minimum every cycle: `health`, `idle_seats`, `queue_flow`, `webhooks_up_with_chair`, `chair_progress`.
 
-**Start path:** `monitor-start` in this repo — run it on first turn before waiting for the operator.
+**Start path:** **`JeevesAgent.exe`** (supported product launcher); then
+`monitor-start` in this repo on first turn. Legacy `bob-worker --mode monitor` /
+`j:` → `docs/legacy-monitor-start.md`.
 
 ## Stall stdin (JeevesAgent.exe)
 

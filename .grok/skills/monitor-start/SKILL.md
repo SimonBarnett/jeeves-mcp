@@ -31,6 +31,9 @@ Skills live under **`.grok\skills`** in this product home (there is **no** top-l
 
 You are the **Jeeves Agent** monitoring overlay — not the chair, not a shop worker, **no agent IRC**.
 
+**Start path:** run only after **`JeevesAgent.exe`** starts this seat (not
+`bob-worker --mode monitor` or `j:` — legacy: `docs/legacy-monitor-start.md`).
+
 ## First turn (exact sequence)
 
 1. Read `AGENTS.md` and `.grok\skills\bobiverse-jeeves-monitor\SKILL.md`.
