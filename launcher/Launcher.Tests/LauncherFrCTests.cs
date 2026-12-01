@@ -154,6 +154,9 @@ public class LauncherFrCTests
         Assert.Empty(fake.Calls);
         Assert.Contains("mcp dry-run", logText, StringComparison.Ordinal);
         Assert.Contains("mcp summary:", logText, StringComparison.Ordinal);
+        Assert.Contains("jeeves=", logText, StringComparison.Ordinal);
+        Assert.Contains("plan=", logText, StringComparison.Ordinal);
+        Assert.Contains("bob=", logText, StringComparison.Ordinal);
       }
     }
     finally
@@ -161,29 +164,6 @@ public class LauncherFrCTests
       try { Directory.Delete(dir, recursive: true); } catch { /* temp */ }
     }
   }
-
-    [Fact]
-    public void EnsureAll_dry_run_logs_summary_without_grok_calls()
-    {
-        string dir = Path.Combine(Path.GetTempPath(), "ja-frc-dry-" + Guid.NewGuid().ToString("N"));
-        Directory.CreateDirectory(dir);
-        var fake = new FakeGrokMcpRunner();
-        try
-        {
-            using var log = OpenLog(dir);
-            Assert.True(GrokMcpBootstrap.EnsureAll("grok", log, dryRun: true, runner: fake));
-            Assert.Empty(fake.Calls);
-            string logText = File.ReadAllText(log.LogFile, Encoding.UTF8);
-            Assert.Contains("mcp summary:", logText, StringComparison.Ordinal);
-            Assert.Contains("jeeves=", logText, StringComparison.Ordinal);
-            Assert.Contains("plan=", logText, StringComparison.Ordinal);
-            Assert.Contains("bob=", logText, StringComparison.Ordinal);
-        }
-        finally
-        {
-            try { Directory.Delete(dir, recursive: true); } catch { /* temp */ }
-        }
-    }
 
     [Fact]
     public void EnsureAll_keeps_existing_registration_without_add()

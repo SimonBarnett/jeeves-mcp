@@ -17,22 +17,11 @@ public static class GrokMcpBootstrap
 
         runner ??= new GrokMcpProcessRunner(grokExe);
 
-        string listOut;
-        if (dryRun)
+        var (listRc, listOut, listErr) = runner.Run(new[] { "mcp", "list" });
+        if (listRc != 0)
         {
-            listOut = "";
-            log.Info("mcp dry-run: would run grok mcp list");
-        }
-        else
-        {
-            var (listRc, listOutRaw, listErr) = runner.Run(new[] { "mcp", "list" });
-            if (listRc != 0)
-            {
-                log.Fatal("grok mcp list failed: " + Trunc(listOutRaw + listErr));
-                return false;
-            }
-
-            listOut = listOutRaw;
+            log.Fatal("grok mcp list failed: " + Trunc(listOut + listErr));
+            return false;
         }
 
         var summary = new StringBuilder();
