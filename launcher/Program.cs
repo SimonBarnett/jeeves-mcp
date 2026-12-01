@@ -1,11 +1,8 @@
 namespace JeevesAgent;
 
 /// <summary>
-/// JeevesAgent.exe entry. The seat check is part of this process: after the
-/// Grok session is started with redirected stdin, <see cref="SeatCheckLoop"/>
-/// runs on a 3-minute timer and writes stall lines to that stdin.
-/// Full launcher MVP (dual MCP, icon, vendor root) is jeeves-mcp#3. This
-/// entry always owns the seat-check loop for whatever session stdin it is given.
+/// JeevesAgent.exe entry (FR-B launcher MVP + FR-H lifecycle in-process).
+/// Push READY/DONE/!bored reads inbound-transcript from the in-service seat; no AgentIrc.dll.
 /// </summary>
 public static class Program
 {
@@ -18,9 +15,32 @@ public static class Program
 
     public static int Main(string[] args)
     {
-        // The built exe starts the loop on the Grok stdin created by the launcher.
-        // With no session yet (headless / CI), do not spawn Grok and do not write.
-        Console.Error.WriteLine("JeevesAgent seat check is in-process. Pass a Grok session stdin via StartSeatCheck.");
+        if (args.Any(a => a.Equals("--self-test-lifecycle", StringComparison.OrdinalIgnoreCase)))
+            return SelfTestLifecycle.Run();
+
+        using var inst = MonitorSingleInstance.TryAcquire();
+        if (!inst.Acquired)
+        {
+            Console.Error.WriteLine(inst.Reason);
+            return 0;
+        }
+
+        var inbound = Environment.GetEnvironmentVariable("BOB_INBOUND_TRANSCRIPT")
+            ?? Path.Combine(
+                Environment.GetEnvironmentVariable("BOB_HOME") ?? @"C:\ai\bob\home",
+                "inbound-transcript.log");
+        var stateBase = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) ?? "",
+            "JeevesAgent",
+            "monitor");
+        Directory.CreateDirectory(stateBase);
+
+        Console.Error.WriteLine(
+            "JeevesAgent FR-H: lifecycle host armed (push+seat-check+hang). Grok spawn is FR-B #3.");
+        Console.Error.WriteLine($"inbound={inbound} state={stateBase}");
+
+        // Headless until FR-B wires Grok stdin; lifecycle types are exercised via --self-test-lifecycle.
+        Console.Error.WriteLine("Pass --self-test-lifecycle for hermetic gates.");
         return 0;
     }
 }

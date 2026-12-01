@@ -7,4 +7,8 @@
     <AssemblyName>JeevesAgent</AssemblyName>
     <RootNamespace>JeevesAgent</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="SeatCheck.Tests/**" />
+    <Compile Remove="Lifecycle.Tests/**" />
+  </ItemGroup>
 </Project>

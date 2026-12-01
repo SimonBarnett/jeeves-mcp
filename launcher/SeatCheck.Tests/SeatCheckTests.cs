@@ -26,7 +26,7 @@ public class SeatCheckTests
             Fr("SimonBarnett/bobiverse", 3, depends: "SimonBarnett/bobiverse#2"),
         };
         var seats = new[] { new Seat("ionos", "bob-ionos", true, true) };
-        var result = SeatCheck.Evaluate(Input(items, seats));
+        var result = JeevesAgent.SeatCheck.Evaluate(Input(items, seats));
         Assert.Equal("", result.Message);
     }
 
@@ -35,7 +35,7 @@ public class SeatCheckTests
     {
         var items = new[] { Fr("SimonBarnett/bobiverse", 10, originator: "other") };
         var seats = new[] { new Seat("ionos", "bob-ionos", true, true) };
-        var result = SeatCheck.Evaluate(Input(items, seats));
+        var result = JeevesAgent.SeatCheck.Evaluate(Input(items, seats));
         Assert.Equal("#ionos bob-ionos is stalled", result.Message);
     }
 
@@ -44,7 +44,7 @@ public class SeatCheckTests
     {
         var items = new[] { Fr("SimonBarnett/bobiverse", 10) };
         var seats = new[] { new Seat("ionos", "bob-ionos", true, false) };
-        Assert.Equal("", SeatCheck.Evaluate(Input(items, seats)).Message);
+        Assert.Equal("", JeevesAgent.SeatCheck.Evaluate(Input(items, seats)).Message);
     }
 
     [Fact]
@@ -52,7 +52,7 @@ public class SeatCheckTests
     {
         var items = new[] { Fr("SimonBarnett/bobiverse", 10, originator: "bob-ionos") };
         var seats = new[] { new Seat("ionos", "bob-ionos", true, true) };
-        Assert.Equal("", SeatCheck.Evaluate(Input(items, seats)).Message);
+        Assert.Equal("", JeevesAgent.SeatCheck.Evaluate(Input(items, seats)).Message);
     }
 
     [Fact]

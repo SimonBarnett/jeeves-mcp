@@ -23,7 +23,9 @@ TipForm is not the product start definition.
 3. Register MCP servers: `jeeves.ntsa.uk` and `plan.ntsa.uk` (both required).
 4. Set console/window butler icon (`jeeves-butler.ico`).
 5. Start Grok with a **new** session id every launch.
-6. Prefer token-free monitor checks; file agent issues to `jeeves-mcp`;
+6. **FR-H:** in-process 1s tail of inbound-transcript pushes READY/DONE/!bored
+   to session stdin; single-instance lock; hang recycle on child exit (no AgentIrc).
+7. Prefer token-free monitor checks; file agent issues to `jeeves-mcp`;
    file deterministic chair FRs to `bobiverse`.
 
 ## Does not
