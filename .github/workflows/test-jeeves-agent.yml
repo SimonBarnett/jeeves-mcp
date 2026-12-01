@@ -15,6 +15,7 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "8.0.x"
+      - run: dotnet test launcher/Launcher.Tests/Launcher.Tests.csproj
       - run: dotnet test launcher/Lifecycle.Tests/Lifecycle.Tests.csproj
       - run: dotnet test launcher/SeatCheck.Tests/SeatCheck.Tests.csproj
       - run: dotnet run --project launcher/JeevesAgent.csproj -- --self-test-lifecycle

@@ -1,8 +1,9 @@
+using System.Diagnostics;
+
 namespace JeevesAgent;
 
 /// <summary>
 /// JeevesAgent.exe entry (FR-B launcher MVP + FR-H lifecycle in-process).
-/// Push READY/DONE/!bored reads inbound-transcript from the in-service seat; no AgentIrc.dll.
 /// </summary>
 public static class Program
 {
@@ -13,34 +14,155 @@ public static class Program
         return loop;
     }
 
-    public static int Main(string[] args)
+    public static int Main(string[] args) => Run(args);
+
+    public static int Run(string[] args)
     {
-        if (args.Any(a => a.Equals("--self-test-lifecycle", StringComparison.OrdinalIgnoreCase)))
+        LaunchCli cli;
+        try
+        {
+            cli = LaunchCli.Parse(args);
+        }
+        catch (HelpRequestedException)
+        {
+            PrintHelp();
+            return 0;
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine("FATAL: " + ex.Message);
+            return 2;
+        }
+
+        if (cli.SelfTestLifecycle)
             return SelfTestLifecycle.Run();
 
-        using var inst = MonitorSingleInstance.TryAcquire();
-        if (!inst.Acquired)
+        string? exeDir = Path.GetDirectoryName(Environment.ProcessPath) ?? AppContext.BaseDirectory;
+
+        using var log = new AgentLog();
+        log.Info("=== JeevesAgent start args: " + string.Join(' ', args));
+        ConsoleBranding.Apply(exeDir);
+
+        if (!cli.Smoke && !cli.DryRun && !cli.PrintLaunchPlan)
         {
-            Console.Error.WriteLine(inst.Reason);
+            using var inst = MonitorSingleInstance.TryAcquire();
+            if (!inst.Acquired)
+            {
+                log.Info(inst.Reason);
+                return 0;
+            }
+        }
+
+        string root;
+        string rootSource;
+        try
+        {
+            var resolved = AgentRoot.Resolve(cli.RootOverride, exeDir);
+            AgentRoot.RequireAgents(resolved.Root);
+            root = resolved.Root;
+            rootSource = resolved.Source;
+            log.Info($"root={root} ({rootSource})");
+        }
+        catch (RootResolveException ex)
+        {
+            log.Fatal(ex.Message);
+            return 1;
+        }
+
+        if (!cli.SkipRepoSync)
+        {
+            var sync = RepoSync.TryFastForward(root, log);
+            log.Info($"repo-sync: attempted={sync.Attempted} updated={sync.Updated} {sync.Detail}");
+        }
+
+        var plan = GrokLaunch.Plan(root);
+        log.Info($"session-id={plan.SessionId}");
+        log.Info($"grok-plan: {plan.CommandLine}");
+
+        if (cli.PrintLaunchPlan || cli.DryRun || cli.Smoke)
+        {
+            if (cli.DryRun)
+                log.Info("dry-run: would start grok with new session (MCP register is FR-C)");
+            if (cli.Smoke)
+                log.Info("smoke: resolved root ok");
             return 0;
         }
 
+        return LaunchWithLifecycle(plan, log);
+    }
+
+    static int LaunchWithLifecycle(GrokLaunchPlan plan, AgentLog log)
+    {
         var inbound = Environment.GetEnvironmentVariable("BOB_INBOUND_TRANSCRIPT")
-            ?? Path.Combine(
-                Environment.GetEnvironmentVariable("BOB_HOME") ?? @"C:\ai\bob\home",
-                "inbound-transcript.log");
+                      ?? Path.Combine(
+                          Environment.GetEnvironmentVariable("BOB_HOME") ?? @"C:\ai\bob\home",
+                          "inbound-transcript.log");
         var stateBase = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) ?? "",
             "JeevesAgent",
             "monitor");
         Directory.CreateDirectory(stateBase);
 
-        Console.Error.WriteLine(
-            "JeevesAgent FR-H: lifecycle host armed (push+seat-check+hang). Grok spawn is FR-B #3.");
-        Console.Error.WriteLine($"inbound={inbound} state={stateBase}");
+        Process? child = null;
+        try
+        {
+            var psi = GrokLaunch.ToStartInfo(plan, redirectStdin: true);
+            child = Process.Start(psi);
+            if (child is null)
+            {
+                log.Fatal("failed to start grok child");
+                return 1;
+            }
 
-        // Headless until FR-B wires Grok stdin; lifecycle types are exercised via --self-test-lifecycle.
-        Console.Error.WriteLine("Pass --self-test-lifecycle for hermetic gates.");
-        return 0;
+            log.Info($"child pid={child.Id}");
+            var stdin = child.StandardInput;
+            var lifeCts = new CancellationTokenSource();
+            var life = new AgentLifecycle(
+                stdin,
+                () => inbound,
+                () => stateBase,
+                EmptySeatLoad,
+                () => child);
+            var lifeTask = life.RunAsync(lifeCts.Token);
+
+            child.WaitForExit();
+            lifeCts.Cancel();
+            try { lifeTask.Wait(TimeSpan.FromSeconds(5)); } catch { /* shutting down */ }
+            return child.ExitCode;
+        }
+        catch (Exception ex)
+        {
+            log.Fatal("launch failed: " + ex.Message);
+            return 1;
+        }
+        finally
+        {
+            try { child?.Dispose(); } catch { /* best effort */ }
+        }
+    }
+
+    static SeatCheckInput EmptySeatLoad() => new(
+        Array.Empty<string>(),
+        Array.Empty<WorkItem>(),
+        Array.Empty<Seat>(),
+        new Dictionary<string, DateTimeOffset>(),
+        DateTimeOffset.UtcNow,
+        TimeSpan.FromMinutes(15));
+
+    static void PrintHelp()
+    {
+        Console.WriteLine("""
+JeevesAgent.exe — Jeeves MONITORING launcher (FR-B)
+
+  --root <dir>           skill tree (default: JEEVES_AGENT_ROOT or jeeves-agent junction)
+  --smoke                resolve root and exit 0 (no grok child)
+  --dry-run              log planned grok start; no child
+  --print-launch         print planned session-id + argv; exit 0
+  --skip-repo-sync       skip git ff-only on main
+  --self-test-lifecycle  hermetic FR-H self-test
+  -h, --help             this text
+
+Logs: %LOCALAPPDATA%\JeevesAgent\logs\
+""");
     }
 }
