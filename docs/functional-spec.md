@@ -20,7 +20,7 @@ TipForm is not the product start definition.
 
 1. Fast-forward `SimonBarnett/jeeves-mcp` when on `main` and clean.
 2. Resolve skill root (`--root` / junction beside vendor exe).
-3. Register MCP servers: `jeeves.ntsa.uk` and `plan.ntsa.uk` (both required).
+3. Register MCP servers: `jeeves.ntsa.uk`, `plan.ntsa.uk`, and `bob.ntsa.uk` (all required; FATAL if any doctor fails).
 4. Set console/window butler icon (`jeeves-butler.ico`).
 5. Start Grok with a **new** session id every launch.
 6. **FR-H:** in-process 1s tail of inbound-transcript pushes READY/DONE/!bored

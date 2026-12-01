@@ -11,15 +11,16 @@
 </head>
 <body>
   <h1>Jeeves Agent</h1>
-  <p class="err">ERROR — dual MCP required</p>
+  <p class="err">ERROR — required MCP register failed</p>
   <pre>
 jeeves.ntsa.uk  : OK (catalog + read ops)
 plan.ntsa.uk    : FAIL — doctor / register failed
+bob.ntsa.uk     : (not reached — earlier MCP FATAL)
 log             : <span class="path">%LOCALAPPDATA%\JeevesAgent\logs\</span>
 
-FATAL: plan skills MCP is required (vision S3).
-Fix plan.ntsa.uk reachability, then re-run JeevesAgent.exe.
+FATAL: plan and bob MCP are required (FR-C / vision S3).
+Fix plan.ntsa.uk or bob.ntsa.uk reachability, then re-run JeevesAgent.exe.
   </pre>
-  <p>No IRC connect. No resume. No silent omit of plan.ntsa.uk.</p>
+  <p>No IRC connect. No resume. No silent omit of plan.ntsa.uk or bob.ntsa.uk.</p>
 </body>
 </html>
