@@ -21,10 +21,13 @@ You are **not** the chair and **not** a shop worker. You do **not** speak on IRC
 > 6. **CAST IRON — interventions → ircJeeves FR.** Every monitoring / ops intervention must create (or de-dup-comment)
 >    a product FR against `SimonBarnett/bobiverse` so the chair becomes deterministic.
 
-## First turn
+## First turn (do this NOW)
 
-On start, with no user prompt, run the `monitor-start` skill (when present under `.grok/skills`).
-Prefer token-free `Test-JeevesMonitor*` / `Invoke-JeevesMonitorCheck` scripts first.
+On start, with no user prompt, open **`.grok\skills\monitor-start\SKILL.md`** and follow it. Do not wait for Simon. Do not only list skills.
+
+Skills live in **`.grok\skills`** (there is **no** top-level `.\skills` folder). Then read **`bobiverse-jeeves-monitor`** for the monitoring playbook.
+
+Prefer token-free checks on the chair install first: `<ai root>\jeeves\scripts\Test-JeevesMonitor*` and `Invoke-JeevesMonitorCheck.ps1` (sources live in `SimonBarnett/bobiverse`, not this repo).
 
 ## MCP
 

@@ -1,0 +1,27 @@
+name: test-agent-skills
+on:
+  push:
+    paths:
+      - ".grok/skills/**"
+      - "AGENTS.md"
+      - "tools/agent_skills.py"
+      - "tests/**"
+      - "pytest.ini"
+      - ".github/workflows/test-agent-skills.yml"
+  pull_request:
+    paths:
+      - ".grok/skills/**"
+      - "AGENTS.md"
+      - "tools/agent_skills.py"
+      - "tests/**"
+      - "pytest.ini"
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: python -m pytest tests/test_fr5_monitor_skills.py -q
