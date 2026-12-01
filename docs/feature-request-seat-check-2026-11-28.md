@@ -24,3 +24,13 @@ App. The check is C# in `launcher/` (`SeatCheck`, `SeatCheckLoop`), started via 
 ## Gap
 
 Launcher MVP (jeeves-mcp#3) is still open and held under digest #2. This change adds the seat-check function and the timer API the exe calls. It does not replace #3 and it does not spawn Grok by itself.
+
+## Gates
+
+```text
+dotnet test launcher/SeatCheck.Tests
+dotnet test launcher/Lifecycle.Tests
+JeevesAgent.exe --self-test-lifecycle   # includes seat-check cadence + stdin write
+```
+
+`AgentLifecycle` composes the seat check with bored push and hang recovery (FR-H #9).

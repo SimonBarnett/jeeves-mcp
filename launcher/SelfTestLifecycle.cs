@@ -68,6 +68,31 @@ public static class SelfTestLifecycle
             if (d.Action != HangAction.RecycleSeat) throw new InvalidOperationException("expected recycle");
         });
 
+        Check("seat-check", () =>
+        {
+            if (SeatCheckLoop.DefaultPeriod != TimeSpan.FromMinutes(3))
+                throw new InvalidOperationException("seat check period must be 3 minutes");
+            if (SeatCheckLoop.DefaultCooldown != TimeSpan.FromMinutes(15))
+                throw new InvalidOperationException("seat check cooldown must be 15 minutes");
+            var writer = new StringWriter();
+            var now = DateTimeOffset.Parse("2026-11-28T12:00:00Z");
+            var loop = new SeatCheckLoop(writer, () => new SeatCheckInput(
+                new[] { "SimonBarnett/bobiverse" },
+                new[]
+                {
+                    new WorkItem("SimonBarnett/bobiverse", 10, false, "other", Array.Empty<string>()),
+                },
+                new[] { new Seat("ionos", "bob-ionos", true, true) },
+                new Dictionary<string, DateTimeOffset>(),
+                now,
+                TimeSpan.FromMinutes(15)));
+            var line = loop.Tick(now);
+            if (line != "#ionos bob-ionos is stalled")
+                throw new InvalidOperationException("unexpected stall line");
+            if (writer.ToString().Trim() != line)
+                throw new InvalidOperationException("stall line must be written to session stdin");
+        });
+
         if (failures.Count > 0)
         {
             Console.Error.WriteLine(string.Join("; ", failures));
