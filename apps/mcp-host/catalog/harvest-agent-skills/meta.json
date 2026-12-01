@@ -1,0 +1,6 @@
+{
+  "name": "harvest-agent-skills",
+  "title": "harvest-agent-skills",
+  "description": "FOUNDATION: harvest Jeeves Agent playbooks back as PRs to SimonBarnett/jeeves-mcp. Use when harvest skills, honesty box, CAST IRON harvest, or /harvest-agent-skills. Prefer deterministic scripts over LLM reasoning. Does not dispatch product builds.",
+  "version": "1.0.0"
+}

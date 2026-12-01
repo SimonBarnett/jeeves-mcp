@@ -16,7 +16,7 @@ Single-instance mutex `Global\JeevesAgent-Monitor`. Hermetic gate:
 
 **MCP:** `https://jeeves.ntsa.uk` (skill DAG + read-only chair/ops) and
 `https://plan.ntsa.uk` (plan / visionary skills). Both are required at
-launcher start.
+launcher start. Host app: `apps/mcp-host` (see `docs/mcp-tools.md`).
 
 **Intake**
 
