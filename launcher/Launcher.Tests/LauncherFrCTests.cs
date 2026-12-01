@@ -126,7 +126,7 @@ public class LauncherFrCTests
   }
 
     [Fact]
-    public void EnsureAll_dry_run_logs_summary_without_grok_calls()
+    public void EnsureAll_dry_run_skips_live_grok_mcp_calls()
     {
         string dir = Path.Combine(Path.GetTempPath(), "ja-frc-dry-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(dir);
@@ -141,6 +141,7 @@ public class LauncherFrCTests
             }
             Assert.Empty(fake.Calls);
             string logText = ReadClosedLog(logPath);
+            Assert.Contains("mcp dry-run", logText, StringComparison.Ordinal);
             Assert.Contains("mcp summary:", logText, StringComparison.Ordinal);
             Assert.Contains("jeeves=", logText, StringComparison.Ordinal);
             Assert.Contains("plan=", logText, StringComparison.Ordinal);
