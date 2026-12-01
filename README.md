@@ -16,8 +16,8 @@ stdin (replaces ad-hoc `watch_bored_push_notify.ps1` once FR-B wires the child).
 Single-instance mutex `Global\JeevesAgent-Monitor`. Hermetic gate:
 `JeevesAgent.exe --self-test-lifecycle`.
 
-**Replaces:** `bob-worker --mode monitor` and the ad-hoc `j:` /
-`Start-Jeeves-Monitor` launcher.
+**Replaces (legacy):** `bob-worker --mode monitor` and the ad-hoc `j:` /
+`Start-Jeeves-Monitor` launcher — see `docs/legacy-monitor-start.md`.
 
 **MCP:** `https://jeeves.ntsa.uk` (skill DAG + read-only chair/ops) and
 `https://plan.ntsa.uk` (plan / visionary skills). Both are required at

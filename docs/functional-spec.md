@@ -14,6 +14,9 @@ Public MCP host: **`https://jeeves.ntsa.uk`**. Plan skills loaded from
 - `bob-worker --mode monitor`
 - Ad-hoc `j:` / `Start-Jeeves-Monitor.cmd` launcher
 
+**Supported start:** `JeevesAgent.exe` only (vendor or release). Legacy paths:
+`docs/legacy-monitor-start.md`.
+
 TipForm is not the product start definition.
 
 ## Does
