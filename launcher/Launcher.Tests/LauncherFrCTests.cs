@@ -33,6 +33,13 @@ public class LauncherFrCTests
         return new AgentLog();
     }
 
+    static string ReadClosedLog(AgentLog log)
+    {
+        string path = log.LogFile;
+        log.Dispose();
+        return File.ReadAllText(path, Encoding.UTF8);
+    }
+
     [Fact]
     public void Catalog_lists_jeeves_plan_and_bob_urls()
   {
@@ -51,16 +58,22 @@ public class LauncherFrCTests
     var fake = new FakeGrokMcpRunner();
     try
     {
-      using var log = OpenLog(dir);
-      Assert.True(GrokMcpBootstrap.EnsureAll("grok", log, dryRun: false, runner: fake));
-      Assert.Contains("mcp list", fake.Calls);
-      Assert.Equal(3, fake.Calls.Count(c => c.StartsWith("mcp add ", StringComparison.Ordinal)));
-      Assert.Equal(3, fake.Calls.Count(c => c.StartsWith("mcp doctor ", StringComparison.Ordinal)));
-      string logText = File.ReadAllText(log.LogFile, Encoding.UTF8);
-      Assert.Contains("mcp summary:", logText, StringComparison.Ordinal);
-      Assert.Contains("jeeves=", logText, StringComparison.Ordinal);
-      Assert.Contains("plan=", logText, StringComparison.Ordinal);
-      Assert.Contains("bob=", logText, StringComparison.Ordinal);
+      var log = OpenLog(dir);
+      try
+      {
+        Assert.True(GrokMcpBootstrap.EnsureAll("grok", log, dryRun: false, runner: fake));
+      }
+      finally
+      {
+        string logText = ReadClosedLog(log);
+        Assert.Contains("mcp list", fake.Calls);
+        Assert.Equal(3, fake.Calls.Count(c => c.StartsWith("mcp add ", StringComparison.Ordinal)));
+        Assert.Equal(3, fake.Calls.Count(c => c.StartsWith("mcp doctor ", StringComparison.Ordinal)));
+        Assert.Contains("mcp summary:", logText, StringComparison.Ordinal);
+        Assert.Contains("jeeves=", logText, StringComparison.Ordinal);
+        Assert.Contains("plan=", logText, StringComparison.Ordinal);
+        Assert.Contains("bob=", logText, StringComparison.Ordinal);
+      }
     }
     finally
     {
@@ -77,11 +90,17 @@ public class LauncherFrCTests
     fake.Handlers["mcp doctor plan"] = _ => (1, "handshake failed", "plan.ntsa.uk unreachable");
     try
     {
-      using var log = OpenLog(dir);
-      Assert.False(GrokMcpBootstrap.EnsureAll("grok", log, runner: fake));
-      string logText = File.ReadAllText(log.LogFile, Encoding.UTF8);
-      Assert.Contains("FATAL", logText, StringComparison.Ordinal);
-      Assert.Contains("mcp doctor plan", logText, StringComparison.OrdinalIgnoreCase);
+      var log = OpenLog(dir);
+      try
+      {
+        Assert.False(GrokMcpBootstrap.EnsureAll("grok", log, runner: fake));
+      }
+      finally
+      {
+        string logText = ReadClosedLog(log);
+        Assert.Contains("FATAL", logText, StringComparison.Ordinal);
+        Assert.Contains("mcp doctor plan", logText, StringComparison.OrdinalIgnoreCase);
+      }
     }
     finally
     {
@@ -98,11 +117,44 @@ public class LauncherFrCTests
     fake.Handlers["mcp doctor bob"] = _ => (1, "handshake failed", "bob.ntsa.uk unreachable");
     try
     {
-      using var log = OpenLog(dir);
-      Assert.False(GrokMcpBootstrap.EnsureAll("grok", log, runner: fake));
-      string logText = File.ReadAllText(log.LogFile, Encoding.UTF8);
-      Assert.Contains("FATAL", logText, StringComparison.Ordinal);
-      Assert.Contains("mcp doctor bob", logText, StringComparison.OrdinalIgnoreCase);
+      var log = OpenLog(dir);
+      try
+      {
+        Assert.False(GrokMcpBootstrap.EnsureAll("grok", log, runner: fake));
+      }
+      finally
+      {
+        string logText = ReadClosedLog(log);
+        Assert.Contains("FATAL", logText, StringComparison.Ordinal);
+        Assert.Contains("mcp doctor bob", logText, StringComparison.OrdinalIgnoreCase);
+      }
+    }
+    finally
+    {
+      try { Directory.Delete(dir, recursive: true); } catch { /* temp */ }
+    }
+  }
+
+    [Fact]
+    public void EnsureAll_dry_run_skips_live_grok_mcp_calls()
+  {
+    string dir = Path.Combine(Path.GetTempPath(), "ja-frc-dry-" + Guid.NewGuid().ToString("N"));
+    Directory.CreateDirectory(dir);
+    var fake = new FakeGrokMcpRunner();
+    try
+    {
+      var log = OpenLog(dir);
+      try
+      {
+        Assert.True(GrokMcpBootstrap.EnsureAll("grok", log, dryRun: true, runner: fake));
+      }
+      finally
+      {
+        string logText = ReadClosedLog(log);
+        Assert.Empty(fake.Calls);
+        Assert.Contains("mcp dry-run", logText, StringComparison.Ordinal);
+        Assert.Contains("mcp summary:", logText, StringComparison.Ordinal);
+      }
     }
     finally
     {
