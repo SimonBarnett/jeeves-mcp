@@ -60,7 +60,7 @@ def _git_is_ancestor(wanted: str, sha: str) -> bool:
 
 
 def classify(rows: Iterable[Row], wanted: str, contains: Contains | None = None) -> dict:
-    """Newest matching row wins. Success on a descendant counts; failure does not."""
+    """Newest row for the wanted SHA wins; else newest green that contains it."""
     needle = wanted.strip().lower()
     if len(needle) < 7:
         raise ValueError("wanted sha must be at least 7 hex characters")
@@ -68,24 +68,23 @@ def classify(rows: Iterable[Row], wanted: str, contains: Contains | None = None)
     holds = contains or (lambda _want, sha: _git_is_ancestor(needle, sha))
 
     for row in ordered:
+        if not _own(needle, _sha(row)):
+            continue
+        status = _status(row)
+        conclusion = _conclusion(row)
+        if status == "completed" and conclusion in ("failure", "cancelled", "timed_out"):
+            state = "failure" if conclusion == "failure" else conclusion
+            return _doc(state, row, needle, install=False)
+        if status in ("queued", "in_progress", "waiting", "pending", "requested"):
+            return _doc(status, row, needle, install=False)
+        if status == "completed" and conclusion == "success":
+            return _doc("success", row, needle, install=True)
+        return _doc(status or "unknown", row, needle, install=False)
+
+    for row in ordered:
         sha = _sha(row)
         if _status(row) == "completed" and _conclusion(row) == "success" and holds(needle, sha):
             return _doc("success", row, needle, install=True)
-
-    for row in ordered:
-        if _own(needle, _sha(row)):
-            status = _status(row)
-            conclusion = _conclusion(row)
-            if status == "completed" and conclusion in ("failure", "cancelled", "timed_out"):
-                state = "failure" if conclusion == "failure" else conclusion
-            elif status in ("queued", "in_progress", "waiting", "pending", "requested"):
-                state = status
-            elif status == "completed" and conclusion == "success":
-                state = "success"
-                return _doc(state, row, needle, install=True)
-            else:
-                state = status or "unknown"
-            return _doc(state, row, needle, install=False)
 
     return {
         "state": "missing",

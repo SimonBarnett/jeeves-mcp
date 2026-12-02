@@ -67,6 +67,40 @@ def test_failure_of_wanted_commit():
     assert doc["install"] is False
 
 
+def test_newer_failure_on_wanted_beats_older_descendant_success(monkeypatch):
+    def fake_ancestor(wanted: str, sha: str) -> bool:
+        return sha == "abc" or sha.startswith(wanted)
+
+    monkeypatch.setattr("watch_build_jeeves._git_is_ancestor", fake_ancestor)
+    doc = classify(
+        [
+            {"UpdatedAtUtc": "2", "Status": "completed", "Conclusion": "failure", "HeadSha": WANT, "ExternalId": "9"},
+            {"UpdatedAtUtc": "1", "Status": "completed", "Conclusion": "success", "HeadSha": "abc", "ExternalId": "8"},
+        ],
+        WANT,
+    )
+    assert doc["state"] == "failure"
+    assert doc["install"] is False
+    assert doc["run"] == "9"
+
+
+def test_newer_queued_on_wanted_beats_older_descendant_success(monkeypatch):
+    def fake_ancestor(wanted: str, sha: str) -> bool:
+        return sha == "abc" or sha.startswith(wanted)
+
+    monkeypatch.setattr("watch_build_jeeves._git_is_ancestor", fake_ancestor)
+    doc = classify(
+        [
+            {"UpdatedAtUtc": "2", "Status": "queued", "Conclusion": "", "HeadSha": WANT, "ExternalId": "9"},
+            {"UpdatedAtUtc": "1", "Status": "completed", "Conclusion": "success", "HeadSha": "abc", "ExternalId": "8"},
+        ],
+        WANT,
+    )
+    assert doc["state"] == "queued"
+    assert doc["install"] is False
+    assert doc["run"] == "9"
+
+
 def test_missing_commit():
     doc = classify([], WANT)
     assert doc["state"] == "missing"
