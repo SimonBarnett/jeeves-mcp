@@ -55,9 +55,9 @@ test('mutate tool call rejects without auth', async () => {
   assert.match(text, /mutate/i);
 });
 
-test('read ops return Phase 0 stub without JEEVES_CHAIR_READ_URL', async () => {
+test('read ops return Phase 0 stub when chair read is off', async () => {
   const prev = process.env.JEEVES_CHAIR_READ_URL;
-  delete process.env.JEEVES_CHAIR_READ_URL;
+  process.env.JEEVES_CHAIR_READ_URL = 'off';
   const { handleMcp } = await import('../lib/mcp.ts');
   const res = await handleMcp(
     {
@@ -73,6 +73,28 @@ test('read ops return Phase 0 stub without JEEVES_CHAIR_READ_URL', async () => {
   assert.equal(payload.phase, 0);
   assert.equal(payload.live, false);
   assert.equal(payload.tool, 'chair_health');
+});
+
+test('public report slices drop account fields', async () => {
+  const { healthSlice, queueSlice, idleSlice, PUBLIC_CHAIR_BASE } = await import('../lib/ops-read.ts');
+  assert.equal(PUBLIC_CHAIR_BASE, 'https://bob.ntsa.uk');
+  const doc = {
+    v: 1,
+    ts: 't',
+    stale: false,
+    chairNick: 'Jeeves',
+    queue: { unaccepted_count: 2, offerable_count: 1, accepted_count: 0 },
+    machines: {
+      flamingo: {
+        workers: [{ nick: 'flamingo-1', state: 'idle' }, { nick: 'flamingo-2', state: 'doing' }],
+        cursor_account: 'hidden',
+      },
+    },
+  };
+  assert.equal(healthSlice(doc).chairNick, 'Jeeves');
+  assert.equal(queueSlice(doc).offerable_count, 1);
+  assert.equal(idleSlice(doc).count, 1);
+  assert.equal(JSON.stringify(idleSlice(doc)).includes('hidden'), false);
 });
 
 test('GET route documents protocol', () => {
