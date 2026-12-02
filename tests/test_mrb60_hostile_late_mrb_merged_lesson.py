@@ -7,7 +7,7 @@ BOOK = "harvest-agent-skills"
 ANCHOR = "harvest-tip:intake-in_ens_b71d264fda52"
 NEEDLE = (
     "Late MRB on merged PR: pytest mrb36+mrb41, npm test after npm install, "
-    "sync-catalog edges=29; board on PR with DONE MRB line"
+    "sync-catalog edges=34; board on PR with DONE MRB line"
 )
 CATALOG = (
     product_root()

@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-git-triage",
+  "title": "bobiverse-jeeves-agent-git-triage",
+  "description": "Triage open GitHub issues for the Jeeves fleet: bucket receipts versus real work, roll duplicate silent-reap tickets into the oldest keeper with the command lines that differ, and close an ops ticket only after a live check. Use for open-issue triage, reap: silent, or /bobiverse-jeeves-agent-git-triage.",
+  "version": "1.0.0"
+}
