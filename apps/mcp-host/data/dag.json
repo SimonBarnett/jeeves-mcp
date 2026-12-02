@@ -1,10 +1,15 @@
 {
-  "built": "2026-12-02T05:39:51.000Z",
+  "built": "2026-12-02T05:41:04.000Z",
   "nodes": [
     {
       "id": "skill:bobiverse-build",
       "type": "skill",
       "title": "bobiverse-build"
+    },
+    {
+      "id": "skill:bobiverse-gitjobs",
+      "type": "skill",
+      "title": "bobiverse-gitjobs"
     },
     {
       "id": "skill:bobiverse-jeeves",

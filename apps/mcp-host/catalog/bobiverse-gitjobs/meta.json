@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-gitjobs",
+  "title": "bobiverse-gitjobs",
+  "description": "WALRUS\\BOB database git, schema gitjobs. Repo is the parent of Job. Focus is columns on gitjobs.Repo, not a job row. Hourly GitHub resync writes SQL only when BOB_GITJOBS_SERVER is set and the process can import pyodbc. A frozen jeeves.exe misses a lazy pyodbc import unless the freeze collects it.",
+  "version": "1.0.0"
+}
