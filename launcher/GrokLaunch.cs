@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Text;
 
 namespace JeevesAgent;
@@ -13,25 +13,28 @@ public sealed record GrokLaunchPlan(
 public static class GrokLaunch
 {
     public const string MonitorBrief =
-        "You are the Jeeves MONITORING agent. Run monitor-start from .grok/skills immediately; do not wait for the operator.";
+        "You are the Jeeves monitoring agent. Load skills only from the MCP servers jeeves and plan. Do not read skill files from git or from .grok/skills.";
 
     public static string NewSessionId() => Guid.NewGuid().ToString("D");
 
     public static GrokLaunchPlan Plan(string workDir, string? sessionId = null, string? grokExe = null)
     {
         sessionId ??= NewSessionId();
-        string rules = Path.Combine(workDir, "AGENTS.md");
-        if (!File.Exists(rules))
-            rules = Path.Combine(workDir, "GROK.md");
+        // workDir is the product checkout. Do not use it as cwd: that loads .grok/skills from git.
+        string work = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "JeevesAgent",
+            "work");
+        Directory.CreateDirectory(work);
+        _ = workDir;
 
         grokExe ??= Environment.GetEnvironmentVariable("JEEVES_AGENT_GROK") ?? "grok";
 
         var args = new List<string>
         {
-            "--cwd", workDir,
+            "--cwd", work,
             "--session-id", sessionId,
             "--trust",
-            "--rules", rules,
             "-p", MonitorBrief,
         };
 
@@ -53,6 +56,12 @@ public static class GrokLaunch
         };
         foreach (string a in plan.Arguments)
             psi.ArgumentList.Add(a);
+        string userSkills = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
+            ".grok", "skills").Replace('\\', '/');
+        string gitSkills = "C:/ai/jeeves-mcp/.grok/skills";
+        psi.Environment["GROK_CONFIG"] =
+            "{\"skills\":{\"ignore\":[\"" + userSkills + "\",\"" + gitSkills + "\"]}}";
         return psi;
     }
 
