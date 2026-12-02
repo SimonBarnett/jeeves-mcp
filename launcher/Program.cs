@@ -7,6 +7,8 @@ namespace JeevesAgent;
 /// </summary>
 public static class Program
 {
+    static MonitorSingleInstance? _monitorInstance;
+
     public static SeatCheckLoop StartSeatCheck(TextWriter sessionStdin, Func<SeatCheckInput> load, CancellationToken cancel)
     {
         var loop = new SeatCheckLoop(sessionStdin, load);
@@ -45,10 +47,12 @@ public static class Program
 
         if (!cli.Smoke && !cli.DryRun && !cli.PrintLaunchPlan)
         {
-            using var inst = MonitorSingleInstance.TryAcquire();
-            if (!inst.Acquired)
+            // Hold the mutex until this process exits. A using-block here
+            // released it before grok started, so a second click launched again.
+            _monitorInstance = MonitorSingleInstance.TryAcquire();
+            if (!_monitorInstance.Acquired)
             {
-                log.Info(inst.Reason);
+                log.Info(_monitorInstance.Reason);
                 return 0;
             }
         }
@@ -124,6 +128,7 @@ public static class Program
             }
 
             log.Info($"child pid={child.Id}");
+            // Leave stdout and stderr on the console so the seat window shows the turn.
             var stdin = child.StandardInput;
             var lifeCts = new CancellationTokenSource();
             var life = new AgentLifecycle(

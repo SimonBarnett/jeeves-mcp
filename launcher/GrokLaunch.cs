@@ -17,16 +17,37 @@ public static class GrokLaunch
 
     public static string NewSessionId() => Guid.NewGuid().ToString("D");
 
-    public static GrokLaunchPlan Plan(string workDir, string? sessionId = null, string? grokExe = null)
+    public static string ResolveMonitorCwd(string workDir)
     {
-        sessionId ??= NewSessionId();
-        // workDir is the product checkout. Do not use it as cwd: that loads .grok/skills from git.
-        string work = Path.Combine(
+        foreach (string candidate in new[]
+                 {
+                     workDir,
+                     Environment.GetEnvironmentVariable("JEEVES_HOME") ?? "",
+                     @"J:\",
+                     @"C:\ai\jeeves",
+                 })
+        {
+            if (string.IsNullOrWhiteSpace(candidate))
+                continue;
+            string script = Path.Combine(candidate, "scripts", "Invoke-JeevesMonitorCheck.ps1");
+            if (File.Exists(script))
+                return Path.GetFullPath(candidate);
+        }
+        string fallback = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "JeevesAgent",
             "work");
+        Directory.CreateDirectory(fallback);
+        return fallback;
+    }
+
+    public static GrokLaunchPlan Plan(string workDir, string? sessionId = null, string? grokExe = null)
+    {
+        sessionId ??= NewSessionId();
+        // Skills are ignored via GROK_CONFIG. cwd must still be the jeeves tree
+        // or the monitor script search walks the whole disk and the seat looks hung.
+        string work = ResolveMonitorCwd(workDir);
         Directory.CreateDirectory(work);
-        _ = workDir;
 
         grokExe ??= Environment.GetEnvironmentVariable("JEEVES_AGENT_GROK") ?? "grok";
 
@@ -35,7 +56,8 @@ public static class GrokLaunch
             "--cwd", work,
             "--session-id", sessionId,
             "--trust",
-            "-p", MonitorBrief,
+            // Positional prompt keeps the session open. -p is single-turn and exits.
+            MonitorBrief,
         };
 
         string cmd = QuoteCmd(grokExe, args);
@@ -50,8 +72,8 @@ public static class GrokLaunch
             WorkingDirectory = plan.Arguments.Count > 1 ? plan.Arguments[1] : Environment.CurrentDirectory,
             UseShellExecute = false,
             RedirectStandardInput = redirectStdin,
-            RedirectStandardError = true,
-            RedirectStandardOutput = true,
+            RedirectStandardError = false,
+            RedirectStandardOutput = false,
             CreateNoWindow = false,
         };
         foreach (string a in plan.Arguments)
