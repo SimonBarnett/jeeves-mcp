@@ -1,6 +1,6 @@
 {
   "name": "harvest-agent-skills",
   "title": "harvest-agent-skills",
-  "description": "FOUNDATION: harvest Jeeves Agent playbooks back as PRs to SimonBarnett/jeeves-mcp. Use when harvest skills, honesty box, CAST IRON harvest, or /harvest-agent-skills. Prefer deterministic scripts over LLM reasoning. Does not dispatch product builds.",
+  "description": "CAST IRON: every issue, skill, and tool goes to Bob intake for SimonBarnett/jeeves-mcp in the same turn. Use for harvest, honesty box, or /harvest-agent-skills. Prefer scripts. Does not dispatch product builds.",
   "version": "1.0.0"
 }
