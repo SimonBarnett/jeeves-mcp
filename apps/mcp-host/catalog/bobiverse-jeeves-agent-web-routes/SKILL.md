@@ -16,7 +16,7 @@ depends_on:
 
 > **CAST IRON RULE - HARVEST AND FILE EVERYTHING (read this first, every time).**
 > 1. File every issue / FR / bug / gap you find in the SAME turn via the intake webhook (`https://bob.ntsa.uk/bob/v1/intake`):
->    `.\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/bobiverse -Kind issue -Title "short title" -Body "what / where / evidence / fix"`
+>    `.\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/jeeves-mcp -Kind issue -Title "short title" -Body "what / where / evidence / fix"`
 > 2. Before finishing, run `.\scripts\Invoke-BobiverseHarvest.ps1 -Summary "..." -Lesson "..."` then `-Flush`.
 > 3. Never put a token, password, SASL/NickServ secret, oper credential, key or private hostname in a filing, a skill, IRC or a log.
 
@@ -39,7 +39,29 @@ No webhook keys or secrets in checks. No public DNS changes from this skill.
 | `/bob/v1/hours` | BobHoursWebhook | `.../bob/v1/hours` | 200/4xx |
 | `/bob/v1/models` | BobModelsWebhook | `.../bob/v1/models` | 200 (see #8766 if HTML 404) |
 | `/jeeves` | BobJeevesAppliance | `.../jeeves` | 200 UI |
+| `/bob/v1/gitcust` | homepage card | public JSON | 200 |
+| `/gitlocal` | homepage card (gitjobs) | public | 404 on 2026-12-02 (jeeves-mcp #35). Do not treat the card as live. |
+| `/mcp` | homepage Bob MCP card | public | 502 on 2026-12-02; `/mcp/` 404 (jeeves-mcp #35). |
+| `/health` | docs: local only | public | 404 is expected |
 | IRC WebSocket :7999 | site WS rules | local WS backend | LAN use |
+
+## Public probe (2026-12-02)
+
+`https://bob.ntsa.uk/` homepage and webhook index returned 200.
+
+| Path | Status |
+|---|---|
+| `GET /bob/v1/report` | 200 JSON |
+| `GET /bob/v1/digest` | 301 to `/bob/v1/report` |
+| `GET /bob/v1/jira` `/builds` `/models` `/gitcust` | 200 JSON |
+| `GET /bob/v1/hours` | 400 `user_required` (`?user=` required) |
+| `GET /bob/v1/git` and `GET /bob/v1/intake` | 405 (POST webhooks) |
+| `GET /jeeves` and `/docs/webhooks/index.html` | 200 |
+| `GET /health` | 404, documented as local-only |
+| `GET /mcp` | 502. `GET /mcp/` 404 |
+| `GET /gitlocal` and `/gitlocal/` | 404 |
+
+Chair IIS fixes for `/mcp` and `/gitlocal` stay on `SimonBarnett/bobiverse`. The agent filing is jeeves-mcp #35.
 
 Check three places: local `http://127.0.0.1:7700/...`, LAN via `irc.ntsa.uk`, public via `https://bob.ntsa.uk/...`.
 Never print response bodies that may contain secrets; status + content-type + length are enough.
