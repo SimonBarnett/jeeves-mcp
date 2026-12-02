@@ -1,5 +1,5 @@
 {
-  "built": "2026-12-02T05:41:04.000Z",
+  "built": "2026-12-02T05:55:00.000Z",
   "nodes": [
     {
       "id": "skill:bobiverse-build",
@@ -15,6 +15,11 @@
       "id": "skill:bobiverse-jeeves",
       "type": "skill",
       "title": "bobiverse-jeeves"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-agent-airc",
+      "type": "skill",
+      "title": "bobiverse-jeeves-agent-airc"
     },
     {
       "id": "skill:bobiverse-jeeves-agent-build",
