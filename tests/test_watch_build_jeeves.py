@@ -39,11 +39,9 @@ def test_git_is_ancestor_calls_merge_base(monkeypatch):
         calls.append(list(argv))
         return subprocess.CompletedProcess(argv, 0, "", "")
 
-    import subprocess as sp
-
-    monkeypatch.setattr(sp, "run", fake_run)
-    assert _git_is_ancestor("aaa", "bbb") is True
-    assert calls[0][:4] == ["git", "merge-base", "--is-ancestor", "aaa"]
+    monkeypatch.setattr("watch_build_jeeves.subprocess.run", fake_run)
+    assert _git_is_ancestor("abcdef0", "bbbbbbb0") is True
+    assert calls[0][:4] == ["git", "merge-base", "--is-ancestor", "abcdef0"]
 
 
 def test_success_on_descendant_is_installable(monkeypatch):
