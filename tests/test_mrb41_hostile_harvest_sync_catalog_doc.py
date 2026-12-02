@@ -23,4 +23,4 @@ def test_mrb41_harvest_skill_documents_sync_catalog_contiguous():
 
 def test_mrb41_committed_dag_edge_count():
     dag = json.loads(DAG.read_text(encoding="utf-8"))
-    assert len(dag.get("edges", [])) == 29
+    assert len(dag.get("edges", [])) == 32

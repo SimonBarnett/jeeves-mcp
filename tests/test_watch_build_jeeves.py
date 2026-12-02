@@ -32,14 +32,14 @@ def test_success_on_same_commit_is_installable():
     assert doc["state"] == "success"
 
 
-def test_success_on_descendant_is_installable():
-    def contains(wanted: str, sha: str) -> bool:
+def test_success_on_descendant_is_installable(monkeypatch):
+    def fake_ancestor(wanted: str, sha: str) -> bool:
         return sha == "abc" or sha.startswith(wanted)
 
+    monkeypatch.setattr("watch_build_jeeves._git_is_ancestor", fake_ancestor)
     doc = classify(
         [{"UpdatedAtUtc": "t", "Status": "completed", "Conclusion": "success", "HeadSha": "abc", "ExternalId": "9"}],
         WANT,
-        contains,
     )
     assert doc["install"] is True
     assert doc["sha"] == "abc"

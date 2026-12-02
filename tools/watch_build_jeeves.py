@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 from typing import Any, Callable, Iterable, Mapping
 
@@ -42,13 +43,29 @@ def _own(wanted: str, sha: str) -> bool:
     return bool(wanted) and sha.startswith(wanted)
 
 
+def _git_is_ancestor(wanted: str, sha: str) -> bool:
+    if _own(wanted, sha):
+        return True
+    if len(wanted) < 7 or len(sha) < 7:
+        return False
+    try:
+        proc = subprocess.run(
+            ["git", "merge-base", "--is-ancestor", wanted, sha],
+            capture_output=True,
+            timeout=8,
+        )
+        return proc.returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
 def classify(rows: Iterable[Row], wanted: str, contains: Contains | None = None) -> dict:
     """Newest matching row wins. Success on a descendant counts; failure does not."""
     needle = wanted.strip().lower()
     if len(needle) < 7:
         raise ValueError("wanted sha must be at least 7 hex characters")
     ordered = sorted(list(rows), key=_when, reverse=True)
-    holds = contains or (lambda _want, sha: _own(needle, sha))
+    holds = contains or (lambda _want, sha: _git_is_ancestor(needle, sha))
 
     for row in ordered:
         sha = _sha(row)
