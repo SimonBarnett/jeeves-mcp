@@ -71,4 +71,6 @@ Deterministic `ircJeeves` chair code stays a product change on `SimonBarnett/bob
 - Hostile workflow pins are FAIL until workflow file is pushable; verify gh pr files includes .github/workflows before trusting CI green
 <!-- harvest-tip:intake-in_25d20c3d86174c85 -->
 - When fleet GH_TOKEN lacks workflow scope, fold FR76 into test_fr5 subprocess with JEEVES_MCP_FR76_CHILD guard; owner still lands pytest tests/ in YAML when scope exists
+<!-- harvest-tip:intake-in_dce8d4f68829483c -->
+- When GH_TOKEN lacks workflow scope, pin CI entry file to subprocess pytest tests/ with JEEVES_MCP_FR76_CHILD guard instead of false-green narrow job.
 <!-- harvest-lessons-eof -->
