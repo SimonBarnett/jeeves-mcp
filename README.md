@@ -22,7 +22,7 @@ Single-instance mutex `Global\JeevesAgent-Monitor`. Hermetic gate:
 `Start-Jeeves-Monitor` launcher — see `docs/legacy-monitor-start.md`.
 
 **MCP:** `https://jeeves.ntsa.uk` (skill DAG + read-only chair/ops),
-`https://plan.ntsa.uk` (plan / visionary skills), and `https://bob.ntsa.uk`
+`https://plan.ntsa.uk` (plan / visionary skills), and `https://bob-mcp.ntsa.uk`
 (bob skills). All three are registered and doctored at launcher start (FR-C).
 Host app: `apps/mcp-host` (see `docs/mcp-tools.md`).
 
