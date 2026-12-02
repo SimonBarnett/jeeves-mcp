@@ -16,6 +16,8 @@ depends_on:
 
 > Agent-book home: **SimonBarnett/jeeves-mcp**. Chair product changes stay **SimonBarnett/bobiverse**.
 
+Tool: `tools/watch_build_jeeves.py --sha <prefix>`. It prints one JSON object and exits 0 only when `install` is true. `--fixture rows.json` skips SQL. Live read uses `gitjobs.Ci` on `WALRUS\BOB` database `git`.
+
 Progress for `build-jeeves` is the `gitjobs.Ci` row, not `gh run list`.
 `github_db_webhook` writes `workflow_run` and `check_run` from `POST /bob/v1/git`.
 
