@@ -1,39 +1,46 @@
 ---
 name: harvest-agent-skills
 description: >
-  FOUNDATION: harvest Jeeves Agent playbooks back as PRs to SimonBarnett/jeeves-mcp.
-  Use when harvest skills, honesty box, CAST IRON harvest, or /harvest-agent-skills.
-  Prefer deterministic scripts over LLM reasoning. Does not dispatch product builds.
+  CAST IRON: every issue, skill, and tool goes to Bob intake for
+  SimonBarnett/jeeves-mcp in the same turn. Use for harvest, honesty box,
+  or /harvest-agent-skills. Prefer scripts. Does not dispatch product builds.
 github: https://github.com/SimonBarnett/jeeves-mcp
-depends_on:
-  - harvest
+depends_on: []
 ---
 
 # harvest-agent-skills (jeeves-mcp)
 
-> **CAST IRON RULE - HARVEST AND FILE EVERYTHING (read this first, every time).**
-> 1. ALWAYS harvest skills you learn and file EVERY issue / FR / bug / gap in the SAME turn.
-> 2. Intake: agent learnings → `-Repo SimonBarnett/jeeves-mcp`. Deterministic ircJeeves FRs →
->    `-Repo SimonBarnett/bobiverse`.
-> 3. End session: `Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/jeeves-mcp -Summary ... -Lesson ...` then `-Flush`.
-> 4. Never put tokens, passwords, or private hostnames in filings or skills.
+> **CAST IRON — intake is mandatory.**
+> Agents MUST send issues, skills, and tools to Bob intake for repo `SimonBarnett/jeeves-mcp`.
+> Same turn. No private notes. No "later". Silence is a breach.
+> Never put tokens, passwords, or private hostnames in the filing.
 
-**Home:** https://github.com/SimonBarnett/jeeves-mcp
+**Intake:** `POST https://bob.ntsa.uk/bob/v1/intake` (no secret).
 
-You used these skills. You owe this home repo a report (honesty box). Silence after a useful session is a breach.
-Promote learned procedures as PRs. Prefer scripts. No main pushes for harvest.
+```powershell
+.\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/jeeves-mcp -Kind issue -Title "short title" -Body "what / where / evidence / fix"
+.\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/jeeves-mcp -Kind skill -Title "skill: book name" -Body "trigger, steps, owner"
+.\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/jeeves-mcp -Kind issue -Title "tool: name" -Body "what the tool does, where it lives, gap or fix"
+```
 
-## Split
+Then `.\scripts\Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/jeeves-mcp -Summary "..." -Lesson "..." -Flush`.
 
-| Kind | Repo |
-|------|------|
-| JeevesAgent launcher, MCP catalog, agent skills, agent bugs | `SimonBarnett/jeeves-mcp` |
-| Deterministic chair (`ircJeeves`) product FRs | `SimonBarnett/bobiverse` |
-| How-to-plan / visionary process | `SimonBarnett/skills-visionary` |
+Allowed `-Kind` values are `issue`, `fr`, `skill`, and `harvest`. There is no `tool` kind. File tools as `-Kind issue` with a `tool:` title, or `-Kind skill` when the tool is a playbook.
+
+| What | Kind | Repo |
+|------|------|------|
+| Issue, bug, gap | `issue` | `SimonBarnett/jeeves-mcp` |
+| Feature request for this agent or its MCP | `fr` | `SimonBarnett/jeeves-mcp` |
+| Skill book or lesson | `skill` | `SimonBarnett/jeeves-mcp` |
+| Tool (MCP tool, script, missing command) | `issue` titled `tool: ...`, or `skill` if it is a playbook | `SimonBarnett/jeeves-mcp` |
+
+A skill or tool that already has a pull request still needs the intake line in the same turn. The PR does not replace intake.
+
+Deterministic `ircJeeves` chair code stays a product change on `SimonBarnett/bobiverse`. That does not excuse skipping jeeves-mcp intake for the agent issue, skill, or tool that found it.
 
 ## Do not
 
+- File agent issues, skills, or tools only to bobiverse
+- Skip intake because a PR is open
 - Push harvest to `main`
-- File agent-only lessons only under bobiverse
-- Move chair code into this repo via harvest
 - Stamp UAT from harvest alone
