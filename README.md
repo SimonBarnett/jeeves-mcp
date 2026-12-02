@@ -32,6 +32,7 @@ Host app: `apps/mcp-host` (see `docs/mcp-tools.md`).
 |------|------|
 | Agent bugs, harvest, agent skills | `SimonBarnett/jeeves-mcp` (this repo) |
 | Deterministic `ircJeeves` product FRs | `SimonBarnett/bobiverse` |
+| Airc console / MSI / shell bugs | `SimonBarnett/bobiverse` (playbook: `.grok/skills/bobiverse-jeeves-agent-airc`) |
 
 **Not in this product:** agent IRC (listening/speaking as nick `Jeeves`).
 The deterministic chair owns IRC.
