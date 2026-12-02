@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-repos",
+  "title": "bobiverse-jeeves-repos",
+  "description": "Onboard a GitHub repo so its issues/PRs get FR/MRB from Jeeves, and recover a given-up job for direct !assign. Use when adding a repo to the MRB filter, resync-repos.txt, !focus priority, clearing give-ups, or /bobiverse-jeeves-repos.",
+  "version": "1.0.0"
+}

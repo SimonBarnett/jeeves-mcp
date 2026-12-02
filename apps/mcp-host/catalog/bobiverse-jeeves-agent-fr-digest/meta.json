@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-fr-digest",
+  "title": "bobiverse-jeeves-agent-fr-digest",
+  "description": "Token-free Jeeves monitor check for a child FR offered or accepted while its Depends-on digest issue still has labels fr-digest and hold (missed BOB-G1). Run every monitor cycle after depends_on once BOB-G is live.",
+  "version": "1.0.0"
+}

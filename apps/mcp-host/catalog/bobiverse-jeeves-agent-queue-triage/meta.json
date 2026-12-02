@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-queue-triage",
+  "title": "bobiverse-jeeves-agent-queue-triage",
+  "description": "Read-only digest and queue triage for the Jeeves chair: table of offered, accepted and stale jobs with age, suspected cause and evidence. Flags START tiles that never cleared, #8738 mid-turn assign / done-miss, self-review deadlock and GIVEUP loops. Observe only; never writes ledger, queue or digest. Use for 'why is the queue stuck', stale START, missed DONE, or /bobiverse-jeeves-agent-queue-triage.",
+  "version": "1.0.0"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-callback-triage",
+  "title": "bobiverse-jeeves-agent-callback-triage",
+  "description": "Classify Jeeves callbacks (ticket close, GIVEUP, intake) into act / report / nothing-to-do, detect replays (old observed_at, already-closed items, test- fixture payloads) and never start an install from a callback. Use when woken by a Jeeves close/giveup/intake notice or /bobiverse-jeeves-agent-callback- triage.",
+  "version": "1.0.0"
+}

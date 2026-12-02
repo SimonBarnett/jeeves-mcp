@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-monitor",
+  "title": "bobiverse-jeeves-monitor",
+  "description": "MONITORING overlay for JeevesAgent: keep work flowing to workers, watch queue/digest/webhooks, report delays via intake (split repos). May run chair commands to unblock (FR #8827 bridge); never Ergo/merge/UAT/agent IRC. Product home is jeeves-mcp; chair scripts under <ai root>\\jeeves.",
+  "version": "1.0.0"
+}

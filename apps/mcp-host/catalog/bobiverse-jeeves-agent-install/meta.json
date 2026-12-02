@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-install",
+  "title": "bobiverse-jeeves-agent-install",
+  "description": "Install/hotpatch a verified build onto a fleet machine (walrus Jeeves, bob ear/worker/tray, airc): Slab is the sole installer, one machine at a time, backup + ROLLBACK.ps1 first, walrus installs need Si's own yes, verify hash + health + IRC +o + resync after, rollback triggers, protected processes and MarchHare seat rules. Use for install, hotpatch, rollback, or /bobiverse-jeeves-agent-install.",
+  "version": "1.0.0"
+}

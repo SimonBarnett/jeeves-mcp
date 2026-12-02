@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-mrb-gate",
+  "title": "bobiverse-jeeves-agent-mrb-gate",
+  "description": "The hostile MRB gate: CI must be green, reviewer is a different seat from the author, MRB posts PASS then enables auto-merge and sends DONE (no CI polling), closes twins and done/duplicate harvests, closes plan-content-only harvests, docs PR after PASS, FAIL means one fix PR without closing the issue. Use for reviewing or judging an MRB or /bobiverse-jeeves-agent-mrb- gate.",
+  "version": "1.0.0"
+}

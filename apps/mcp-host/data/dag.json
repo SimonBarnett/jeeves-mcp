@@ -1,11 +1,147 @@
 {
-  "built": "2026-12-01T02:58:19.862Z",
+  "built": "2026-12-02T05:31:59.000Z",
   "nodes": [
+    {
+      "id": "skill:bobiverse-jeeves",
+      "type": "skill",
+      "title": "bobiverse-jeeves"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-agent-build",
+      "type": "skill",
+      "title": "bobiverse-jeeves-agent-build"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-agent-callback-triage",
+      "type": "skill",
+      "title": "bobiverse-jeeves-agent-callback-triage"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-agent-channel-admin",
+      "type": "skill",
+      "title": "bobiverse-jeeves-agent-channel-admin"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-agent-depends-on",
+      "type": "skill",
+      "title": "bobiverse-jeeves-agent-depends-on"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-agent-digest-pools",
+      "type": "skill",
+      "title": "bobiverse-jeeves-agent-digest-pools"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-agent-disk-starvation",
+      "type": "skill",
+      "title": "bobiverse-jeeves-agent-disk-starvation"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-agent-fr-digest",
+      "type": "skill",
+      "title": "bobiverse-jeeves-agent-fr-digest"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-agent-fr-filing",
+      "type": "skill",
+      "title": "bobiverse-jeeves-agent-fr-filing"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-agent-giveup-loop",
+      "type": "skill",
+      "title": "bobiverse-jeeves-agent-giveup-loop"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-agent-harvest",
+      "type": "skill",
+      "title": "bobiverse-jeeves-agent-harvest"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-agent-install",
+      "type": "skill",
+      "title": "bobiverse-jeeves-agent-install"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-agent-monitor",
+      "type": "skill",
+      "title": "bobiverse-jeeves-agent-monitor"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-agent-mrb-gate",
+      "type": "skill",
+      "title": "bobiverse-jeeves-agent-mrb-gate"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-agent-queue-triage",
+      "type": "skill",
+      "title": "bobiverse-jeeves-agent-queue-triage"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-agent-rollback",
+      "type": "skill",
+      "title": "bobiverse-jeeves-agent-rollback"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-agent-seat-dispatch",
+      "type": "skill",
+      "title": "bobiverse-jeeves-agent-seat-dispatch"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-agent-seat-recycle",
+      "type": "skill",
+      "title": "bobiverse-jeeves-agent-seat-recycle"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-commands",
+      "type": "skill",
+      "title": "bobiverse-jeeves-commands"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-monitor",
+      "type": "skill",
+      "title": "bobiverse-jeeves-monitor"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-repos",
+      "type": "skill",
+      "title": "bobiverse-jeeves-repos"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-troubleshooting",
+      "type": "skill",
+      "title": "bobiverse-jeeves-troubleshooting"
+    },
     {
       "id": "skill:harvest-agent-skills",
       "type": "skill",
       "title": "harvest-agent-skills"
+    },
+    {
+      "id": "skill:jeeves-agent-incident-report",
+      "type": "skill",
+      "title": "jeeves-agent-incident-report"
+    },
+    {
+      "id": "skill:monitor-start",
+      "type": "skill",
+      "title": "monitor-start"
     }
   ],
-  "edges": []
+  "edges": [
+    {
+      "from": "skill:bobiverse-jeeves-agent-fr-filing",
+      "to": "skill:[]",
+      "rel": "depends_on"
+    },
+    {
+      "from": "skill:bobiverse-jeeves-agent-harvest",
+      "to": "skill:[]",
+      "rel": "depends_on"
+    },
+    {
+      "from": "skill:bobiverse-jeeves-agent-monitor",
+      "to": "skill:[]",
+      "rel": "depends_on"
+    }
+  ]
 }

@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-channel-admin",
+  "title": "bobiverse-jeeves-agent-channel-admin",
+  "description": "IRC channel administration for the fleet: !register / !unregister of #<machine> shops via ChanServ, roster checks, shop naming (registered #<machine>, else #wonderland; Windows 15-char name truncation), and op/half- op based authorisation (no operators list). Use for new machines, missing shops, ChanServ, or /bobiverse-jeeves-agent-channel-admin.",
+  "version": "1.0.0"
+}

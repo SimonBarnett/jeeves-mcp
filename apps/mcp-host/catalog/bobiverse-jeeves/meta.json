@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves",
+  "title": "bobiverse-jeeves",
+  "description": "Maintain and debug the Jeeves chair (ircJeeves) and its webhooks on the Ergo host. Architecture, paths, ports, config, logs, background jobs (webhook health, ticket-closure wake, GitHub resync), install/upgrade/hotpatch. Use in <ai root>\\jeeves or for Jeeves service, !register, ChanServ, BobCallback, intake, or /bobiverse-jeeves.",
+  "version": "1.0.0"
+}
