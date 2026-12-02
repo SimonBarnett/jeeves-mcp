@@ -47,6 +47,10 @@ Install when a `workflow_run` named `build-jeeves` is `completed` / `success` an
 
 One covering pull request for the failure that belongs to the wanted commit. Merge it, then wait for the new `build-jeeves` row. Do not fold an unrelated red `main` suite into that pull request. A red `build-jeeves` on another SHA is evidence for its own issue, not a reason to install or to rewrite this change.
 
+## Wait versus fail
+
+`watch_build_jeeves.py` exit 1 with `state` `queued` or `in_progress` means keep waiting. A local poll process that dies without a new `gitjobs.Ci` conclusion is not a failed build: run the tool again. Open the covering pull request only when `state` is `failure` for the wanted commit. A `gh` HTTP 403 rate limit is not a build result; stay on `gitjobs.Ci`.
+
 ## Stop
 
 - No green `build-jeeves` whose `HeadSha` contains the wanted commit: do not install.
