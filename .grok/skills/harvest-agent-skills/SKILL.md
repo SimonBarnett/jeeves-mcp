@@ -44,3 +44,9 @@ Deterministic `ircJeeves` chair code stays a product change on `SimonBarnett/bob
 - Skip intake because a PR is open
 - Push harvest to `main`
 - Stamp UAT from harvest alone
+
+## Harvested lessons (intake)
+
+<!-- harvest-tip:intake-in_ens_11896e2353e1 -->
+- Late MRB on already-merged promote PR: verify on main worktree, gate exit 2 expected, board @ original head SHA
+<!-- harvest-lessons-eof -->
