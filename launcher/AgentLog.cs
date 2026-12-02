@@ -17,7 +17,8 @@ public sealed class AgentLog : IDisposable
         LogDirectory = Path.Combine(baseDir, "JeevesAgent", "logs");
         Directory.CreateDirectory(LogDirectory);
         LogFile = Path.Combine(LogDirectory, $"launcher-{DateTime.Now:yyyyMMdd}.log");
-        _writer = new StreamWriter(LogFile, append: true) { AutoFlush = true };
+        var stream = new FileStream(LogFile, FileMode.Append, FileAccess.Write, FileShare.ReadWrite);
+        _writer = new StreamWriter(stream) { AutoFlush = true };
     }
 
     public void Info(string message) => Write("INFO", message);
