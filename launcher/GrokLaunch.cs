@@ -72,8 +72,8 @@ public static class GrokLaunch
             WorkingDirectory = plan.Arguments.Count > 1 ? plan.Arguments[1] : Environment.CurrentDirectory,
             UseShellExecute = false,
             RedirectStandardInput = redirectStdin,
-            RedirectStandardError = true,
-            RedirectStandardOutput = true,
+            RedirectStandardError = false,
+            RedirectStandardOutput = false,
             CreateNoWindow = false,
         };
         foreach (string a in plan.Arguments)

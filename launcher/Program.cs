@@ -128,19 +128,7 @@ public static class Program
             }
 
             log.Info($"child pid={child.Id}");
-            // Redirected stdout/stderr must be drained or the child blocks when the pipe fills.
-            child.OutputDataReceived += (_, e) =>
-            {
-                if (!string.IsNullOrEmpty(e.Data))
-                    log.Info("grok: " + e.Data);
-            };
-            child.ErrorDataReceived += (_, e) =>
-            {
-                if (!string.IsNullOrEmpty(e.Data))
-                    log.Info("grok-err: " + e.Data);
-            };
-            child.BeginOutputReadLine();
-            child.BeginErrorReadLine();
+            // Leave stdout and stderr on the console so the seat window shows the turn.
             var stdin = child.StandardInput;
             var lifeCts = new CancellationTokenSource();
             var life = new AgentLifecycle(
