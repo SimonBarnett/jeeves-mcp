@@ -11,7 +11,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import subprocess
 import sys
+from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping
 
 Row = Mapping[str, Any]
@@ -40,6 +43,37 @@ def _when(row: Row) -> str:
 
 def _own(wanted: str, sha: str) -> bool:
     return bool(wanted) and sha.startswith(wanted)
+
+
+def _default_git_dir() -> str | None:
+    for raw in (os.environ.get("JEEVES_BUILD_GIT_DIR"), r"C:\ai\bobiverse"):
+        if not raw:
+            continue
+        root = Path(raw)
+        if (root / ".git").exists():
+            return str(root)
+    return None
+
+
+def _git_ancestor(wanted: str, head: str, git_dir: str) -> bool:
+    if _own(wanted, head):
+        return True
+    if len(head) < 7:
+        return False
+    proc = subprocess.run(
+        ["git", "-C", git_dir, "merge-base", "--is-ancestor", wanted, head],
+        capture_output=True,
+        text=True,
+        timeout=20,
+    )
+    return proc.returncode == 0
+
+
+def contains_wanted(wanted: str, git_dir: str | None) -> Contains:
+    root = git_dir or _default_git_dir()
+    if root:
+        return lambda _want, sha: _git_ancestor(wanted, sha, root)
+    return lambda _want, sha: _own(wanted, sha)
 
 
 def classify(rows: Iterable[Row], wanted: str, contains: Contains | None = None) -> dict:
@@ -130,10 +164,12 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--workflow", default="build-jeeves")
     p.add_argument("--repo", default="SimonBarnett/bobiverse")
     p.add_argument("--fixture", help="JSON rows instead of SQL")
+    p.add_argument("--git-dir", help="product clone for merge-base --is-ancestor (else JEEVES_BUILD_GIT_DIR)")
     args = p.parse_args(argv)
     try:
         rows = load_fixture(args.fixture) if args.fixture else fetch_sql(args.repo, args.workflow)
-        doc = classify(rows, args.sha)
+        holds = contains_wanted(args.sha, args.git_dir)
+        doc = classify(rows, args.sha, holds)
     except Exception as exc:  # noqa: BLE001
         print(json.dumps({"state": "error", "install": False, "error": type(exc).__name__}))
         return 2

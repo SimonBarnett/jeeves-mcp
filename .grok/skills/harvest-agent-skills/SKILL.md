@@ -56,7 +56,7 @@ Deterministic `ircJeeves` chair code stays a product change on `SimonBarnett/bob
 <!-- harvest-tip:intake-in_ens_c69996368aad -->
 - Before merge gate, check gh pr view state OPEN; duplicate-close races need chair dequeue.
 <!-- harvest-tip:intake-in_ens_b71d264fda52 -->
-- Late MRB on merged PR: pytest mrb36+mrb41, npm test after npm install, sync-catalog edges=29; board on PR with DONE MRB line
+- Late MRB on merged PR: pytest mrb36+mrb41, npm test after npm install, sync-catalog edges=34; board on PR with DONE MRB line
 <!-- harvest-tip:intake-in_ens_e7556f3542e7 -->
 - After bob-mcp URL change, update LauncherFrCTests catalog assertion and doctor non-fatal tests together before merge.
 <!-- harvest-tip:intake-in_ens_fdf28433e2da -->

@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from watch_build_jeeves import classify
+from watch_build_jeeves import classify, contains_wanted, _git_ancestor
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOL = ROOT / "tools" / "watch_build_jeeves.py"
@@ -71,6 +71,28 @@ def test_missing_commit():
     doc = classify([], WANT)
     assert doc["state"] == "missing"
     assert doc["install"] is False
+
+
+def test_git_ancestor_invokes_merge_base(monkeypatch):
+    calls: list[list[str]] = []
+
+    def fake_run(argv, **kwargs):
+        calls.append(argv)
+        class R:
+            returncode = 0
+
+        return R()
+
+    monkeypatch.setattr("watch_build_jeeves.subprocess.run", fake_run)
+    assert _git_ancestor("8aed2d428", "deadbeef" * 5, r"C:\ai\bobiverse") is True
+    assert calls and "merge-base" in calls[0]
+
+
+def test_contains_wanted_uses_git_when_dir_set(monkeypatch):
+    monkeypatch.setattr("watch_build_jeeves._git_ancestor", lambda w, h, d: h == "greenhead")
+    holds = contains_wanted(WANT, r"C:\ai\bobiverse")
+    assert holds(WANT, "greenhead")
+    assert not holds(WANT, "other")
 
 
 def test_cli_fixture_exit_codes(tmp_path: Path):
