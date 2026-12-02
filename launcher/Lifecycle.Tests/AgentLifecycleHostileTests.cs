@@ -38,7 +38,7 @@ public class AgentLifecycleHostileTests
         var dir = Path.Combine(Path.GetTempPath(), "jeeves-fr9-life-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(dir);
         var inbound = Path.Combine(dir, "inbound-transcript.log");
-        File.WriteAllText(inbound, "#walrus walrus-9 worker ready\n");
+        File.WriteAllText(inbound, "");
         var sw = new StringWriter();
         var life = new AgentLifecycle(
             sw,
@@ -52,8 +52,10 @@ public class AgentLifecycleHostileTests
                 DateTimeOffset.UtcNow,
                 TimeSpan.FromMinutes(15)));
 
-        using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(2));
+        using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(3));
         var run = life.RunAsync(cts.Token);
+        await Task.Delay(100);
+        File.AppendAllText(inbound, "#walrus walrus-9 worker ready\n");
         for (var i = 0; i < 40 && !sw.ToString().Contains("PUSH READY"); i++)
             await Task.Delay(50);
         cts.Cancel();

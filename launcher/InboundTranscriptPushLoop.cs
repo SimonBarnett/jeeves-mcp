@@ -15,6 +15,7 @@ public sealed class InboundTranscriptPushLoop
     private readonly TimeSpan _poll;
     private readonly string[] _shops;
     private readonly Action? _onWake;
+    private readonly string _instanceId;
     private long _offset;
 
     public InboundTranscriptPushLoop(
@@ -23,7 +24,8 @@ public sealed class InboundTranscriptPushLoop
         Func<string> stateDir,
         TimeSpan? poll = null,
         string[]? shops = null,
-        Action? onWake = null)
+        Action? onWake = null,
+        string? instanceId = null)
     {
         _sessionStdin = sessionStdin;
         _inboundPath = inboundPath;
@@ -31,6 +33,9 @@ public sealed class InboundTranscriptPushLoop
         _poll = poll ?? DefaultPoll;
         _shops = shops ?? ["flamingo", "redqueen", "marchhare", "walrus", "wonderland"];
         _onWake = onWake;
+        _instanceId = string.IsNullOrWhiteSpace(instanceId)
+            ? Environment.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture)
+            : instanceId!;
         _offset = LoadOffset();
     }
 
@@ -44,6 +49,9 @@ public sealed class InboundTranscriptPushLoop
             catch (OperationCanceledException) { break; }
         }
     }
+
+    /// <summary>Test helper: read from the current offset.</summary>
+    public int PollNew() => PollOnce();
 
     /// <summary>Test helper: process through MaxEvents then stop.</summary>
     public int RunOnceAtEnd(long offsetStart, int maxEvents = 10)
@@ -87,7 +95,7 @@ public sealed class InboundTranscriptPushLoop
         return emitted;
     }
 
-    private string StateFile => Path.Combine(_stateDir(), "bored_push_state.json");
+    private string StateFile => Path.Combine(_stateDir(), "bored_push_state." + _instanceId + ".json");
     private string EventsFile => Path.Combine(_stateDir(), "bored-push-events.log");
 
     private long LoadOffset()
@@ -95,11 +103,22 @@ public sealed class InboundTranscriptPushLoop
         try
         {
             var dir = _stateDir();
-            if (!Directory.Exists(dir)) return 0;
-            if (!File.Exists(StateFile)) return 0;
+            if (!Directory.Exists(dir)) return EndOfInbound();
+            if (!File.Exists(StateFile)) return EndOfInbound();
             var json = File.ReadAllText(StateFile);
             var doc = JsonSerializer.Deserialize<BoredOffsetDoc>(json);
             return doc?.offset ?? 0;
+        }
+        catch { return EndOfInbound(); }
+    }
+
+    private long EndOfInbound()
+    {
+        try
+        {
+            var path = _inboundPath();
+            if (!File.Exists(path)) return 0;
+            return new FileInfo(path).Length;
         }
         catch { return 0; }
     }

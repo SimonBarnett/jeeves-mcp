@@ -1,9 +1,15 @@
 namespace JeevesAgent;
 
-/// <summary>Single monitor seat (FR-H). Does not count toward 2-worker cap.</summary>
+/// <summary>
+/// Per-process launcher mutex. Each JeevesAgent.exe gets its own name so any
+/// number of agents can run. The same name still refuses a second acquire.
+/// </summary>
 public sealed class MonitorSingleInstance : IDisposable
 {
     public const string MutexName = @"Global\JeevesAgent-Monitor";
+
+    public static string MutexNameForProcess(int processId) =>
+        MutexName + "-" + processId.ToString(System.Globalization.CultureInfo.InvariantCulture);
 
     private readonly Mutex? _mutex;
     public bool Acquired { get; }
@@ -18,7 +24,9 @@ public sealed class MonitorSingleInstance : IDisposable
 
     public static MonitorSingleInstance TryAcquire(string? mutexName = null)
     {
-        var name = string.IsNullOrWhiteSpace(mutexName) ? MutexName : mutexName!;
+        var name = string.IsNullOrWhiteSpace(mutexName)
+            ? MutexNameForProcess(Environment.ProcessId)
+            : mutexName!;
         try
         {
             var createdNew = false;

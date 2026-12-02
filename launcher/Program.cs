@@ -47,8 +47,8 @@ public static class Program
 
         if (!cli.Smoke && !cli.DryRun && !cli.PrintLaunchPlan)
         {
-            // Hold the mutex until this process exits. A using-block here
-            // released it before grok started, so a second click launched again.
+            // Own mutex for this process only. Another JeevesAgent is a different
+            // name, so it is not refused. Hold until exit so the name stays taken.
             _monitorInstance = MonitorSingleInstance.TryAcquire();
             if (!_monitorInstance.Acquired)
             {

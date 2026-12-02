@@ -52,6 +52,8 @@ public static class SelfTestLifecycle
             using var b = MonitorSingleInstance.TryAcquire(name);
             if (!a.Acquired) throw new InvalidOperationException("first must acquire");
             if (b.Acquired) throw new InvalidOperationException("second must refuse");
+            using var other = MonitorSingleInstance.TryAcquire(MonitorSingleInstance.MutexNameForProcess(900000001));
+            if (!other.Acquired) throw new InvalidOperationException("a different process name must acquire");
         });
 
         Check("hang-exit", () =>

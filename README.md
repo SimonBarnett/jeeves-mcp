@@ -15,7 +15,7 @@ beside the exe still sets the console window icon.
 **FR-H lifecycle (in-process):** tails `inbound-transcript.log` at 1s for
 `worker ready` / `DONE` / `!bored` and writes `PUSH …` wakes to the Grok session
 stdin (replaces ad-hoc `watch_bored_push_notify.ps1` once FR-B wires the child).
-Single-instance mutex `Global\JeevesAgent-Monitor`. Hermetic gate:
+Each process holds `Global\JeevesAgent-Monitor-<pid>`, so any number of agents can run. The same mutex name still refuses a second acquire. Hermetic gate:
 `JeevesAgent.exe --self-test-lifecycle`.
 
 **Replaces (legacy):** `bob-worker --mode monitor` and the ad-hoc `j:` /
