@@ -7,5 +7,6 @@ def test_list_skill_names_includes_fr5_monitor_books():
         "monitor-start",
         "bobiverse-jeeves-monitor",
         "jeeves-agent-incident-report",
+        "bobiverse-jeeves-agent-web-routes",
     ):
         assert want in names

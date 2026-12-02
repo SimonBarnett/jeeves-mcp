@@ -68,6 +68,14 @@ Run the full table from bobiverse `jeeves/AGENTS.md` when the host has the compo
 
 When this agent runs off the walrus chair box, local `queue.json` / service probes may soft-pass if live `GET https://bob.ntsa.uk/bob/v1/report` is fresh — see `bobiverse-jeeves-monitor` (FR #8579 overlay).
 
+After token-free chair checks, run the public front-door probe:
+
+```powershell
+.\scripts\Invoke-JeevesAgentBobWebProbe.ps1
+```
+
+Route table and gap-rule names: `bobiverse-jeeves-agent-web-routes`. Exit **1** while `/gitlocal` or `/mcp` lag walrus IIS heal is expected; do not treat that as a failed FR #35 implementation.
+
 ## Do not
 
 - Wait for a human prompt before the first check cycle
