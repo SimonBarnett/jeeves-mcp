@@ -65,4 +65,6 @@ Deterministic `ircJeeves` chair code stays a product change on `SimonBarnett/bob
 - JeevesAgent monitor seat: no grok -p (one turn then exit). Keep stdout on the console. Install the v* release exe only after the SHA-256 sidecar matches, at C:\ai\bob\vendor\jeeves\JeevesAgent.exe. v1.0.1 is d9976c1.
 <!-- harvest-tip:intake-in_55b09a0ccada4f69 -->
 - Tray --root vendor\jeeves\jeeves-agent fatals when AGENTS.md is missing. An exe-only copy does that. Copy AGENTS.md into that folder in the same step as the exe (Install-JeevesAgentVendor.ps1). Covering PR #84.
+<!-- harvest-tip:intake-in_ens_a3fe44673a79 -->
+- When idle_seats is healthy_idle_empty_offerable, do not !assign even if auto_feed still counts raw offerable rows.
 <!-- harvest-lessons-eof -->
