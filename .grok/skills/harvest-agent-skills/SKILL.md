@@ -61,4 +61,6 @@ Deterministic `ircJeeves` chair code stays a product change on `SimonBarnett/bob
 - After bob-mcp URL change, update LauncherFrCTests catalog assertion and doctor non-fatal tests together before merge.
 <!-- harvest-tip:intake-in_ens_fdf28433e2da -->
 - When changing DefaultBobUrl or bootstrap fatality, update LauncherFrCTests and functional-spec in the same PR as the product change.
+<!-- harvest-tip:intake-in_2813c5560bb246c9 -->
+- JeevesAgent monitor seat: no grok -p (one turn then exit). Keep stdout on the console. Install the v* release exe only after the SHA-256 sidecar matches, at C:\ai\bob\vendor\jeeves\JeevesAgent.exe. v1.0.1 is d9976c1.
 <!-- harvest-lessons-eof -->
