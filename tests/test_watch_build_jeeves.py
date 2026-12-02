@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from watch_build_jeeves import classify
+from watch_build_jeeves import _git_is_ancestor, classify
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOL = ROOT / "tools" / "watch_build_jeeves.py"
@@ -30,6 +30,18 @@ def test_success_on_same_commit_is_installable():
     )
     assert doc["install"] is True
     assert doc["state"] == "success"
+
+
+def test_git_is_ancestor_calls_merge_base(monkeypatch):
+    calls: list[list[str]] = []
+
+    def fake_run(argv, **kwargs):
+        calls.append(list(argv))
+        return subprocess.CompletedProcess(argv, 0, "", "")
+
+    monkeypatch.setattr("watch_build_jeeves.subprocess.run", fake_run)
+    assert _git_is_ancestor("abcdef0", "bbbbbbb0") is True
+    assert calls[0][:4] == ["git", "merge-base", "--is-ancestor", "abcdef0"]
 
 
 def test_success_on_descendant_is_installable(monkeypatch):
