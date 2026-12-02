@@ -55,4 +55,6 @@ Deterministic `ircJeeves` chair code stays a product change on `SimonBarnett/bob
 - Before PASSing catalog DAG PRs, run sync locally and pin edge count plus gitjobs->harvest depends_on in pytest.
 <!-- harvest-tip:intake-in_ens_c69996368aad -->
 - Before merge gate, check gh pr view state OPEN; duplicate-close races need chair dequeue.
+<!-- harvest-tip:intake-in_ens_b71d264fda52 -->
+- Late MRB on merged PR: pytest mrb36+mrb41, npm test after npm install, sync-catalog edges=29; board on PR with DONE MRB line
 <!-- harvest-lessons-eof -->
