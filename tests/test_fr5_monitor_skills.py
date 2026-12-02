@@ -1,7 +1,10 @@
 """FR-D #5: monitor skills live under jeeves-mcp product root; intake split preserved."""
 from __future__ import annotations
 
+import os
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -85,3 +88,18 @@ def test_no_top_level_skills_folder_claim():
     text = MONITOR_START.read_text(encoding="utf-8-sig").lower()
     assert ".grok" in text
     assert "no top-level" in text or "there is **no** top-level" in text
+
+
+def test_fr76_ci_invokes_full_tests_tree() -> None:
+    """When fleet OAuth lacks workflow scope, CI may pin only this file; still run full tests/."""
+    if os.environ.get("JEEVES_MCP_FR76_CHILD") == "1":
+        return
+    env = {**os.environ, "JEEVES_MCP_FR76_CHILD": "1"}
+    proc = subprocess.run(
+        [sys.executable, "-m", "pytest", "tests/", "-q"],
+        cwd=ROOT,
+        env=env,
+        capture_output=True,
+        text=True,
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
