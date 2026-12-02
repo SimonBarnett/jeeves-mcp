@@ -1,4 +1,4 @@
-"""MRB #41: harvest book documents sync-catalog; committed DAG has 29 depends_on edges."""
+"""MRB #41: harvest book documents sync-catalog; committed DAG has 34 depends_on edges."""
 from __future__ import annotations
 
 import json
@@ -23,4 +23,4 @@ def test_mrb41_harvest_skill_documents_sync_catalog_contiguous():
 
 def test_mrb41_committed_dag_edge_count():
     dag = json.loads(DAG.read_text(encoding="utf-8"))
-    assert len(dag.get("edges", [])) == 32
+    assert len(dag.get("edges", [])) == 34
