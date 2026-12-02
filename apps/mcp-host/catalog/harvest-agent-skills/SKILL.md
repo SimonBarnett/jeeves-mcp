@@ -67,4 +67,8 @@ Deterministic `ircJeeves` chair code stays a product change on `SimonBarnett/bob
 - Tray --root vendor\jeeves\jeeves-agent fatals when AGENTS.md is missing. An exe-only copy does that. Copy AGENTS.md into that folder in the same step as the exe (Install-JeevesAgentVendor.ps1). Covering PR #84.
 <!-- harvest-tip:intake-in_ens_a3fe44673a79 -->
 - When idle_seats is healthy_idle_empty_offerable, do not !assign even if auto_feed still counts raw offerable rows.
+<!-- harvest-tip:intake-in_363eb5c2a17a47e3 -->
+- Hostile workflow pins are FAIL until workflow file is pushable; verify gh pr files includes .github/workflows before trusting CI green
+<!-- harvest-tip:intake-in_25d20c3d86174c85 -->
+- When fleet GH_TOKEN lacks workflow scope, fold FR76 into test_fr5 subprocess with JEEVES_MCP_FR76_CHILD guard; owner still lands pytest tests/ in YAML when scope exists
 <!-- harvest-lessons-eof -->
