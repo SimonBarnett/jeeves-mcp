@@ -16,6 +16,29 @@ function fail(msg) {
   process.exit(1);
 }
 
+function flushKey(fm, key, val, mode) {
+  if (!key) return;
+  if (Array.isArray(fm[key])) return;
+  if (mode === 'block') {
+    fm[key] = val;
+    return;
+  }
+  const t = val.trim();
+  if (t === '[]') {
+    fm[key] = [];
+    return;
+  }
+  if (t === '') return;
+  fm[key] = t;
+}
+
+function dependsOnList(fm) {
+  const d = fm.depends_on;
+  if (Array.isArray(d)) return d.map((x) => String(x));
+  if (d === undefined || d === null || d === '' || d === '[]') return [];
+  return [String(d)];
+}
+
 function parseFrontmatter(text) {
   const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   if (!m) return { body: text, fm: {} };
@@ -27,7 +50,7 @@ function parseFrontmatter(text) {
   for (const line of block.split(/\r?\n/)) {
     const kv = line.match(/^(\w[\w-]*):\s*(.*)$/);
     if (kv) {
-      if (key) fm[key] = val.trim();
+      flushKey(fm, key, val, mode);
       key = kv[1];
       val = kv[2];
       if (val === '>' || val === '|') {
@@ -48,7 +71,7 @@ function parseFrontmatter(text) {
       fm[key].push(item);
     }
   }
-  if (key) fm[key] = val.trim();
+  flushKey(fm, key, val, mode);
   return { body: text, fm };
 }
 
@@ -82,7 +105,7 @@ for (const name of fs.readdirSync(skillsRoot)) {
   };
   fs.writeFileSync(path.join(dest, 'meta.json'), JSON.stringify(meta, null, 2) + '\n');
   nodes.push({ id: `skill:${id}`, type: 'skill', title: id });
-  const deps = Array.isArray(fm.depends_on) ? fm.depends_on : [];
+  const deps = dependsOnList(fm);
   for (const dep of deps) {
     const depId = String(dep).replace(/^skill:/, '');
     edges.push({ from: `skill:${id}`, to: `skill:${depId}`, rel: 'depends_on' });

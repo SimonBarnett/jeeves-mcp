@@ -36,6 +36,8 @@ Allowed `-Kind` values are `issue`, `fr`, `skill`, and `harvest`. There is no `t
 
 A skill or tool that already has a pull request still needs the intake line in the same turn. The PR does not replace intake.
 
+After adding or editing a book under `.grok/skills/`, run **`npm run sync-catalog`** in `apps/mcp-host` (or rely on `npm run build`, which runs it). Do not hand-edit only `data/dag.json` node lists; the sync script copies SKILL.md into `catalog/` and rebuilds `depends_on` edges for `get_skill`.
+
 Deterministic `ircJeeves` chair code stays a product change on `SimonBarnett/bobiverse`. That does not excuse skipping jeeves-mcp intake for the agent issue, skill, or tool that found it.
 
 ## Do not
