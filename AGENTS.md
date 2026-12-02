@@ -35,6 +35,20 @@ Prefer token-free checks on the chair install first: `<ai root>\jeeves\scripts\T
 - `https://plan.ntsa.uk/mcp` — plan / visionary skills (always loaded by `JeevesAgent.exe`)
 - `https://bob-mcp.ntsa.uk/mcp` — Bob fleet skills (always loaded by `JeevesAgent.exe`)
 
+### Cursor cloud shop seats (FR/MRB on this repo)
+
+Bob cloud seats (`<machine>-cloud1` / `<machine>-cloud2`) that take a **FR**, **MRB**, or **FIX** on
+`SimonBarnett/jeeves-mcp` run in **Cursor**, not `JeevesAgent.exe`. They still need the **skill-dag**
+MCP for Bob job playbooks (`bobiverse-bob-job-fr`, `harvest-agent-skills`, …).
+
+1. **FIRST** use the MCP server **skill-dag** at `https://bob-mcp.ntsa.uk/mcp`
+   (`GetDynamicTools` / `list_catalog` / `get_skill`). This repo ships `.cursor/mcp.json` at the
+   git root so Cursor can register that server for the worktree.
+2. If `GetDynamicTools` does not list the `skill-dag` namespace yet, wait **8 seconds** and call
+   `GetDynamicTools` again, up to **4** times, before treating the MCP as down.
+3. Do **not** read Bob job skills from `.grok/skills` on disk when skill-dag is down. **ACK** then
+   **GIVEUP** with reason `skill-dag-mcp-down` and stop the job.
+
 ## Stall line from JeevesAgent.exe
 
 `JeevesAgent.exe` runs an in-process seat check every 3 minutes. It does not
