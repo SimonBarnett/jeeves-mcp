@@ -62,6 +62,45 @@ public class BoredPushLifecycleTests
     }
 
     [Fact]
+    public void Distinct_process_mutexes_both_acquire()
+    {
+        using var first = MonitorSingleInstance.TryAcquire(MonitorSingleInstance.MutexNameForProcess(41001));
+        using var second = MonitorSingleInstance.TryAcquire(MonitorSingleInstance.MutexNameForProcess(41002));
+        Assert.True(first.Acquired);
+        Assert.True(second.Acquired);
+    }
+
+    [Fact]
+    public void New_agent_does_not_replay_or_share_another_agents_offset()
+    {
+        var dir = Path.Combine(Path.GetTempPath(), "jeeves-multi-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        var inbound = Path.Combine(dir, "inbound-transcript.log");
+        var state = Path.Combine(dir, "state");
+        try
+        {
+            File.WriteAllText(inbound, "#redqueen redqueen-1 worker ready\n", Encoding.UTF8);
+            var swA = new StringWriter();
+            var swB = new StringWriter();
+            var a = new InboundTranscriptPushLoop(swA, () => inbound, () => state, instanceId: "agent-a");
+            var b = new InboundTranscriptPushLoop(swB, () => inbound, () => state, instanceId: "agent-b");
+            Assert.Equal(0, a.PollNew());
+            Assert.Equal(0, b.PollNew());
+            File.AppendAllText(inbound, "#flamingo flamingo-2 !bored\n", Encoding.UTF8);
+            Assert.Equal(1, a.PollNew());
+            Assert.Equal(1, b.PollNew());
+            Assert.Contains("flamingo-2", swA.ToString());
+            Assert.Contains("flamingo-2", swB.ToString());
+            Assert.DoesNotContain("redqueen-1", swA.ToString());
+            Assert.DoesNotContain("redqueen-1", swB.ToString());
+        }
+        finally
+        {
+            try { Directory.Delete(dir, recursive: true); } catch { }
+        }
+    }
+
+    [Fact]
     public void Single_instance_second_acquire_reports_already_running()
     {
         var name = @"Global\JeevesAgent-Test-" + Guid.NewGuid().ToString("N");

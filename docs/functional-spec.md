@@ -27,7 +27,7 @@ TipForm is not the product start definition.
 4. Set console/window butler icon (`jeeves-butler.ico`).
 5. Start Grok with a **new** session id every launch.
 6. **FR-H:** in-process 1s tail of inbound-transcript pushes READY/DONE/!bored
-   to session stdin; single-instance lock; hang recycle on child exit (no AgentIrc).
+   to session stdin; one mutex per process so any number of agents can run; hang recycle on child exit (no AgentIrc).
 7. Prefer token-free monitor checks; file agent issues to `jeeves-mcp`;
    file deterministic chair FRs to `bobiverse`.
 

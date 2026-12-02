@@ -8,7 +8,7 @@ Target: `SimonBarnett/jeeves-mcp#9`
 |-------|------|------|
 | `BoredPushParser` | parse | READY / DONE / !bored from inbound-transcript |
 | `InboundTranscriptPushLoop` | timer 1s | Wake agent stdin; persist offset under `%LOCALAPPDATA%\JeevesAgent\monitor` |
-| `MonitorSingleInstance` | mutex | `Global\JeevesAgent-Monitor` |
+| `MonitorSingleInstance` | mutex | `Global\JeevesAgent-Monitor-<pid>` (one per process) |
 | `HangRecovery` | watchdog | Recycle on child exit 8; stall log past 45m idle |
 | `AgentLifecycle` | host | Composes push + seat-check + hang |
 
