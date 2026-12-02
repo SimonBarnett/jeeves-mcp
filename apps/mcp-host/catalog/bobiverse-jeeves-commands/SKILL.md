@@ -4,10 +4,9 @@ description: >
   Full Jeeves chair command reference, replies, authorization matrix and how to test every command as the bob ear. Use when asked about !help, !list, !filter, !status, !resync, !sweep / !stuck (FR #5510), !ignore, !focus, !recycle / !build (FR #4006) / !installtest (FR #4026), bobiverse-build skill, repo onboard / give-up clear (FR #5134), ping, or Jeeves permissions.
 
 ---
-
 > Agent-book home: **SimonBarnett/jeeves-mcp**. Chair product FRs stay **SimonBarnett/bobiverse**.
-> Intake: agent skills, launcher, MCP catalog, agent bugs -> -Repo SimonBarnett/jeeves-mcp.
-> Deterministic ircJeeves behaviour -> -Repo SimonBarnett/bobiverse. No tokens or private hostnames.
+> Intake: agent skills, launcher, MCP catalog, and agent bugs go to SimonBarnett/jeeves-mcp.
+> Deterministic ircJeeves behaviour goes to SimonBarnett/bobiverse. No tokens or private hostnames.
 
 # bobiverse-jeeves-commands
 
@@ -28,7 +27,17 @@ description: >
 >    then `.\scripts\Invoke-BobiverseHarvest.ps1 -Flush` to resend anything that was queued while offline.
 > 4. Never put a token, password, SASL/NickServ secret, key or private hostname in a filing, a skill or a log.
 
-Authoritative reference: `docs/jeeves-commands.md` (read it for the full table, replies and the authorization matrix).
+Authoritative reference: `docs/jeeves-commands.md` and `common/scripts/chair_commands.py` (`COMMANDS`). Public unauthenticated mirror: https://bob.ntsa.uk/jeeves/commands/ (FR #7413 / #8840). Settings login stays at https://bob.ntsa.uk/jeeves. If the page and `COMMANDS` disagree, the Python table wins and the page gap is an ircJeeves FR on `SimonBarnett/bobiverse`.
+
+`!startworker [agent|plan] [machine]` is ear-side, not a chair verb: the Bob ear queues a tray worker start (example `!startworker agent marchhare`). It is listed on the public page and is not dispatched by `chair_commands.COMMANDS`.
+
+## SQL gitjobs architecture (FR #11000 / digest #10992)
+
+- Walrus **MSSQL gitjobs** = persistence for webhook/hourly **writers** only (`jeeves/docs/gitjobs-connection.md`).
+- **ircJeeves offer path is JSON-only** — projected report/queue shape, in-memory offer plan before `!bored` (#10996); no SQL driver on the offer path.
+- **Ephemeral cloud seats** — self-MRB / PID-inherit offer blocks retired (#10999).
+- Theme FRs **unpinned** (no `require_machine: walrus` on #10992 children).
+- Digest **#10992 supersedes #10006** "queue.json + no new SQL" persistence; see `docs/jeeves-commands.md` SQL gitjobs section and `feature-request-jeeves-sql-gitjobs-preplan-2026-11-30.md`.
 
 ## Command surface (all deterministic, token-less, gh-Jeeves @8d76d9a parity)
 

@@ -9,10 +9,9 @@ description: >
 depends_on:
   - bobiverse-jeeves-agent-monitor
 ---
-
 > Agent-book home: **SimonBarnett/jeeves-mcp**. Chair product FRs stay **SimonBarnett/bobiverse**.
-> Intake: agent skills, launcher, MCP catalog, agent bugs -> -Repo SimonBarnett/jeeves-mcp.
-> Deterministic ircJeeves behaviour -> -Repo SimonBarnett/bobiverse. No tokens or private hostnames.
+> Intake: agent skills, launcher, MCP catalog, and agent bugs go to SimonBarnett/jeeves-mcp.
+> Deterministic ircJeeves behaviour goes to SimonBarnett/bobiverse. No tokens or private hostnames.
 
 # bobiverse-jeeves-agent-channel-admin
 

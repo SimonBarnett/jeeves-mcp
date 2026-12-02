@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-build",
+  "title": "bobiverse-build",
+  "description": "Deterministic zero-token BUILD job (!build): recipe contract, classification, dry-run vs live, how to read #bobiverse BUILD announce lines, when to re-run after release-blocker closes. Use for !build, BUILD v1, build.yml, pack/release, FakeGitHubFiler, or /bobiverse-build.",
+  "version": "1.0.0"
+}
