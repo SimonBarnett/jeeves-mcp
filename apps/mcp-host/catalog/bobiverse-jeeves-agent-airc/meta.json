@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-airc",
+  "title": "bobiverse-jeeves-agent-airc",
+  "description": "Remote-control a fleet box through its airc console via the bob ear. Use for STATUS, VERSION, or a shell query to {machine}_console, or /bobiverse-jeeves-agent-airc.",
+  "version": "1.0.0"
+}
