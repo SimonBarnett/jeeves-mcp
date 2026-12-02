@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-digest-pools",
+  "title": "bobiverse-jeeves-agent-digest-pools",
+  "description": "Read fleet fuel pools and per-machine seat rows from the public digest (GET https://bob.ntsa.uk/bob/v1/report), flag stale or mislabelled rows (wrong kind/model, stale lastSeen, ghost jobs) and never compare it with the Grok Bot plan banner. Use for pool %, fuel, stale tiles, or /bobiverse-jeeves- agent-digest-pools.",
+  "version": "1.0.0"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-giveup-loop",
+  "title": "bobiverse-jeeves-agent-giveup-loop",
+  "description": "Detect jobs given up by two or more seats, read the GIVEUP reason (machine mismatch, red main, submit-verify, out-of-fuel, blocked depends) and file or link one FR instead of re-offering. Use for repeated GIVEUP lines, giveup_count >= 2, or /bobiverse-jeeves-agent-giveup-loop.",
+  "version": "1.0.0"
+}

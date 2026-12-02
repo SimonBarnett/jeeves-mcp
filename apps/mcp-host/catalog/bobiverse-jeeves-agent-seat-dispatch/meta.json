@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-seat-dispatch",
+  "title": "bobiverse-jeeves-agent-seat-dispatch",
+  "description": "Offer and assign rules for worker seats: priority/critical first, then MRB before UAT before FR, lowest number first; free seats get FRs first, Grok seats saved for MRB; hostile MRB from a different seat than the author; when and how !assign is used if the queue stalls. Use for dispatch decisions, idle seats with work queued, or /bobiverse-jeeves-agent-seat-dispatch.",
+  "version": "1.0.0"
+}

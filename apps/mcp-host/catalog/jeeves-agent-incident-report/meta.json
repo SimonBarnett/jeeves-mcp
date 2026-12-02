@@ -1,0 +1,6 @@
+{
+  "name": "jeeves-agent-incident-report",
+  "title": "jeeves-agent-incident-report",
+  "description": "Turn a monitor finding into one de-duplicated intake issue with a fixed body template. Routes chair defects to SimonBarnett/bobiverse and agent issues to SimonBarnett/jeeves-mcp.",
+  "version": "1.0.0"
+}

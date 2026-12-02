@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-troubleshooting",
+  "title": "bobiverse-jeeves-troubleshooting",
+  "description": "Debug playbook for Jeeves/chair problems - command denials, empty queue, +h grant loops, webhook down alerts, roster/ChanServ, BobCallback permissions, DPAPI, NSSM, repo onboard / give-up clear (FR #5134). Use when the Jeeves chair, a webhook, the roster, or a new-repo MRB filter misbehaves.",
+  "version": "1.0.0"
+}

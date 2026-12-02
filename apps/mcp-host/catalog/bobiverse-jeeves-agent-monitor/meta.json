@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-monitor",
+  "title": "bobiverse-jeeves-agent-monitor",
+  "description": "Jeeves-agent health pass for the deterministic chair on walrus: service, IRC presence and +o, webhook/digest freshness, queue sanity, stuck offers/GIVEUP, chair-outbox and build-lock backlog. Read-only by default; says what to report vs escalate. Also the post-check that build and install skills call. Use for \"is Jeeves healthy\", post-install verify, stale digest, or /bobiverse-jeeves-agent-monitor.",
+  "version": "1.0.0"
+}

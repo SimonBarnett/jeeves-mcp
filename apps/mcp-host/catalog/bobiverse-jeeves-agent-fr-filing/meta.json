@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-fr-filing",
+  "title": "bobiverse-jeeves-agent-fr-filing",
+  "description": "File an FR or issue the fleet way: twin-check first, one issue per issue (anti-omnibus), right repo (product repo vs bobiverse), feature-request label, evidence block, no secrets; close later twins with a reference to the first. Use before filing anything or /bobiverse-jeeves-agent-fr-filing.",
+  "version": "1.0.0"
+}

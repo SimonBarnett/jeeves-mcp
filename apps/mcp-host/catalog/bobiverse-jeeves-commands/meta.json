@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-commands",
+  "title": "bobiverse-jeeves-commands",
+  "description": "Full Jeeves chair command reference, replies, authorization matrix and how to test every command as the bob ear. Use when asked about !help, !list, !filter, !status, !resync, !sweep / !stuck (FR #5510), !ignore, !focus, !recycle / !build (FR #4006) / !installtest (FR #4026), bobiverse-build skill, repo onboard / give-up clear (FR #5134), ping, or Jeeves permissions.",
+  "version": "1.0.0"
+}

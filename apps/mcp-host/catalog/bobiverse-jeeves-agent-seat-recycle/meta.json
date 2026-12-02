@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-seat-recycle",
+  "title": "bobiverse-jeeves-agent-seat-recycle",
+  "description": "Recycle a hung or out-of-fuel worker seat through the tray recycle queue (!recycle / recycleseat), honouring seat rules: seats start only from Si's clicks, MarchHare is OpenCode-only unless Si started a Grok/Cursor seat himself, explicit Cursor starts use Si's own account, never set MarchHare's seat target to 0. Use for hung seats, no ACK, out-of-tokens, or /bobiverse- jeeves-agent-seat-recycle.",
+  "version": "1.0.0"
+}

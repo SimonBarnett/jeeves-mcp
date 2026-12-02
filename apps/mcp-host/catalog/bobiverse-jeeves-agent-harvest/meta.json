@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-harvest",
+  "title": "bobiverse-jeeves-agent-harvest",
+  "description": "Honesty-box harvest loop for the Jeeves agent: after each finding or session, harvest reusable lessons back to the Jeeves skill book in SimonBarnett/bobiverse via Invoke-BobiverseHarvest.ps1, reusable lessons only, no plan content or secrets. Use at session end, after a finding, or /bobiverse-jeeves-agent-harvest.",
+  "version": "1.0.0"
+}

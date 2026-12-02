@@ -1,0 +1,6 @@
+{
+  "name": "monitor-start",
+  "title": "monitor-start",
+  "description": "First-turn auto-start for JeevesAgent: token-free chair checks in a loop, intake for delays, stall-line offers from JeevesAgent.exe; interventions still owe bobiverse chair FRs. Use when CWD is jeeves-mcp product root, JeevesAgent start, or AGENTS says run monitor-start NOW.",
+  "version": "1.0.0"
+}

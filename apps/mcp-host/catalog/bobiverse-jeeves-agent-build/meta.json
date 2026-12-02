@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-build",
+  "title": "bobiverse-jeeves-agent-build",
+  "description": "How a Jeeves agent gets a trustworthy build: GitHub Actions build-jeeves / build-bob-worker / build-bob-ear / build-airc / *-msi runs, the deterministic !build catalog (FR #8490, UX follow-up #8770), source SHA and artifact hash provenance, never from red main, and release rules. Use before any install, for \"build Jeeves\", !build, release, MANIFEST.json, or /bobiverse-jeeves-agent-build.",
+  "version": "1.0.0"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-rollback",
+  "title": "bobiverse-jeeves-agent-rollback",
+  "description": "Roll back a failed install: run the newest ROLLBACK.ps1 from the install's _hotpatch backup when post-checks fail, then re-run health, IRC +o and !resync checks and report. Use when an install post-check fails, Jeeves crash-loops after an upgrade, or /bobiverse-jeeves-agent-rollback.",
+  "version": "1.0.0"
+}

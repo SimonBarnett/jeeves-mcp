@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-depends-on",
+  "title": "bobiverse-jeeves-agent-depends-on",
+  "description": "Jeeves / MONITORING playbook for Depends-on preconditions (BOB-D*): parse Depends-on from issue bodies, treat hold vs Depends-on CLOSED as distinct gates, and report when the chair offers or accepts a row while a depend is still OPEN. Token-free check `depends_on` (FR #8848). Use when Depends-on, hold of dependencies, skip-until-closed, BOB-D1..D9, #8754, or /bobiverse-jeeves-agent-depends-on. When BOB-D is live, every monitor cycle runs this node.",
+  "version": "1.0.0"
+}

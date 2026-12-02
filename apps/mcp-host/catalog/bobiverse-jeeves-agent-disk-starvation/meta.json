@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-disk-starvation",
+  "title": "bobiverse-jeeves-agent-disk-starvation",
+  "description": "Detect worktree-create-failed:disk offer starvation on one machine, file one machine-pinned intake issue per machine per incident for the Jeeves agent, and auto-run the tokenless Clear/SeatDisk remediator (monitor disk_starvation). Use for disk-full idle seats, repeated disk NACKs, or /bobiverse-jeeves-agent-disk-starvation.",
+  "version": "1.0.0"
+}
