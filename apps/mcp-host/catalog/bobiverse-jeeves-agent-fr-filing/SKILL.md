@@ -45,6 +45,19 @@ When two issues cover the same thing, keep the **first**, close the later one wi
 Secrets, keys, tokens, oper creds, private IPs/hostnames, or `inbound-transcript.log` content in an issue.
 Omnibus FRs. Filing the same thing twice because a search was too narrow.
 
+## Cloud shop seats — workflow scope (FR #97 / #11436)
+
+Cursor cloud seats (`{machine}-cloud*`) use the fleet `config/github.token` OAuth credential. Tokens
+**without the `workflow` scope** cannot push or API-update `.github/workflows/**` (GitHub returns 403).
+
+| Situation | Worker action |
+|---|---|
+| FR needs a workflow YAML change | Omit `.github/workflows` from the PR tip; file intake; state in the PR body that an operator with `workflow` scope must land the one-line YAML edit (e.g. `pytest tests/ -q` in `test-agent-skills.yml`). |
+| CI must still cover full `tests/` | Keep `tests/test_fr76_ci_test_agent_skills_pytest_scope.py` and `test_fr76_ci_invokes_full_tests_tree` in `test_fr5_monitor_skills.py` (`JEEVES_MCP_FR76_CHILD` subprocess guard) until the workflow step runs `pytest tests/`. |
+| MRB on workflow-only gaps | FAIL until `gh pr view --json files` shows a pushable workflow change or the accepted subprocess fallback is on the branch. |
+
+Never retry `git push` workflow files from a cloud seat after a 403; never forge a green CI story without the workflow file or the FR76 fallback pins.
+
 ## Digests (Si) — CAST IRON (FR #9652)
 
 **When filing multiple related FRs in one turn/batch there MUST be a Digest parent.** Never leave a multi-FR batch as free-floating issues.
