@@ -53,4 +53,6 @@ Deterministic `ircJeeves` chair code stays a product change on `SimonBarnett/bob
 - Late MRB on already-merged promote PR: verify on main worktree, gate exit 2 expected, board @ original head SHA
 <!-- harvest-tip:intake-in_58778d4a6d1c4bb1 -->
 - Before PASSing catalog DAG PRs, run sync locally and pin edge count plus gitjobs->harvest depends_on in pytest.
+<!-- harvest-tip:intake-in_ens_c69996368aad -->
+- Before merge gate, check gh pr view state OPEN; duplicate-close races need chair dequeue.
 <!-- harvest-lessons-eof -->
