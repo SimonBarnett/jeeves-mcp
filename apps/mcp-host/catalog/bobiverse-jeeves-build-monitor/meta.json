@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-build-monitor",
+  "title": "bobiverse-jeeves-build-monitor",
+  "description": "Watch a Jeeves CI build from gitjobs.Ci and install only a green build-jeeves whose commit contains the change. On failure, one covering PR, merge, then build again. Use when build-jeeves is queued, GitHub Actions is rate-limited, or /bobiverse-jeeves-build-monitor.",
+  "version": "1.0.0"
+}
