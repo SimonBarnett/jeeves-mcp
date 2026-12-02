@@ -13,7 +13,7 @@ public sealed record GrokLaunchPlan(
 public static class GrokLaunch
 {
     public const string MonitorBrief =
-        "You are the Jeeves monitoring agent. Load skills only from the MCP servers jeeves and plan. Do not read skill files from git or from .grok/skills.";
+        "You are the Jeeves monitoring agent. Load skills from the MCP servers jeeves at https://jeeves.ntsa.uk/mcp, plan at https://plan.ntsa.uk/mcp, and bob at https://bob-mcp.ntsa.uk/mcp. Do not read skill files from git or from .grok/skills.";
 
     public static string NewSessionId() => Guid.NewGuid().ToString("D");
 

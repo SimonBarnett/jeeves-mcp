@@ -31,8 +31,9 @@ Prefer token-free checks on the chair install first: `<ai root>\jeeves\scripts\T
 
 ## MCP
 
-- `jeeves.ntsa.uk` — catalog + read-only ops (Phase 0)
-- `plan.ntsa.uk` — plan / visionary skills (always loaded by `JeevesAgent.exe`)
+- `https://jeeves.ntsa.uk/mcp` — catalog + read-only ops (always loaded by `JeevesAgent.exe`)
+- `https://plan.ntsa.uk/mcp` — plan / visionary skills (always loaded by `JeevesAgent.exe`)
+- `https://bob-mcp.ntsa.uk/mcp` — Bob fleet skills (always loaded by `JeevesAgent.exe`)
 
 ## Stall line from JeevesAgent.exe
 
