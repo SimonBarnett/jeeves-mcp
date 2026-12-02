@@ -26,6 +26,9 @@ jobs:
           if ($sidecarHash -ne (Get-FileHash $exe -Algorithm SHA256).Hash.ToLowerInvariant()) {
             throw "JeevesAgent.exe SHA-256 sidecar verification failed"
           }
+          $agents = Join-Path $env:GITHUB_WORKSPACE "AGENTS.md"
+          if (-not (Test-Path $agents)) { throw "AGENTS.md missing from repo; new installs would crash" }
+          Copy-Item $agents (Join-Path $env:GITHUB_WORKSPACE "release/jeeves-agent-AGENTS.md") -Force
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -33,9 +36,10 @@ jobs:
         run: |
           $tag = $env:GITHUB_REF_NAME
           $notes = @"
-          Self-contained Windows x64 release containing ``JeevesAgent.exe`` and its SHA-256 sidecar.
+          Self-contained Windows x64 release containing ``JeevesAgent.exe``, its SHA-256 sidecar, and ``jeeves-agent-AGENTS.md``.
 
           Supported start path: ``C:\ai\bob\vendor\jeeves\JeevesAgent.exe``.
+          Copy ``jeeves-agent-AGENTS.md`` to ``C:\ai\bob\vendor\jeeves\jeeves-agent\AGENTS.md`` or the tray ``--root`` crashes with missing AGENTS.md.
           See the [vision start path](https://github.com/SimonBarnett/jeeves-mcp/blob/$tag/docs/vision.md).
           "@
-          gh release create $tag release/JeevesAgent.exe release/JeevesAgent.exe.sha256 --title "JeevesAgent $tag" --notes $notes
+          gh release create $tag release/JeevesAgent.exe release/JeevesAgent.exe.sha256 release/jeeves-agent-AGENTS.md --title "JeevesAgent $tag" --notes $notes

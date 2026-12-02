@@ -84,6 +84,27 @@ public class LauncherFrBTests
     }
 
     [Fact]
+    public void AgentRoot_empty_tray_root_uses_shipped_agents_beside_exe()
+    {
+        string exeDir = WriteTempRoot(withAgents: false);
+        string emptyRoot = WriteTempRoot(withAgents: false);
+        string shipped = Path.Combine(exeDir, AgentRoot.JunctionName);
+        Directory.CreateDirectory(shipped);
+        File.WriteAllText(Path.Combine(shipped, AgentRoot.AgentsFile), "# shipped\n");
+        try
+        {
+            var r = AgentRoot.Resolve(emptyRoot, exeDir);
+            AgentRoot.RequireAgents(r.Root);
+            Assert.Equal(Path.GetFullPath(shipped), r.Root);
+        }
+        finally
+        {
+            TryDelete(exeDir);
+            TryDelete(emptyRoot);
+        }
+    }
+
+    [Fact]
     public void Smoke_start_exits_zero_with_resolved_root()
     {
         string root = WriteTempRoot();
