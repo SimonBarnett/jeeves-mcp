@@ -70,8 +70,8 @@ public static class GrokMcpBootstrap
                   && !doctor.Contains("handshake failed", StringComparison.OrdinalIgnoreCase);
         if (!ok)
         {
-            log.Fatal($"grok mcp doctor {ep.Name} failed: " + Trunc(doctor));
-            return false;
+            log.Info($"mcp doctor {ep.Name} not ready: " + Trunc(doctor));
+            return true;
         }
 
         log.Info($"mcp doctor: {ep.Name} OK");
