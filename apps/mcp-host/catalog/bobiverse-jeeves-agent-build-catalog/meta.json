@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-build-catalog",
+  "title": "bobiverse-jeeves-agent-build-catalog",
+  "description": "Add or edit builds-catalog.json entries safely: backup plus ROLLBACK.ps1 first, validate schema from builds_catalog.py, confirm the recipe yml exists at ref, then re-check local and public /bob/v1/builds routes. Use for !build catalog edits, FR #8490 / #8770 follow-up, or /bobiverse-jeeves-agent-build-catalog.",
+  "version": "1.0.0"
+}

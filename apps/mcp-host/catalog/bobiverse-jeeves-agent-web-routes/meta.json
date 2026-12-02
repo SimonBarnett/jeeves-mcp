@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-web-routes",
+  "title": "bobiverse-jeeves-agent-web-routes",
+  "description": "Document and check the IIS front door on walrus (site irc-ntsa) rewrite rules to 127.0.0.1:7700 for report, digest, git, intake, jira, builds, hours, models and the /jeeves appliance; compare local, LAN and public hosts. Use for IIS webhook routes, 502/404 on bob.ntsa.uk, or /bobiverse-jeeves-agent-web-routes.",
+  "version": "1.0.0"
+}
