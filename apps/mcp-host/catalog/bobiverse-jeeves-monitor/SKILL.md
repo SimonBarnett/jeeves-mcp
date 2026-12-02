@@ -61,6 +61,14 @@ Authorization: `docs/jeeves-commands.md` on bobiverse jeeves install. Relay via 
 
 Hosts without local `~/.jeeves/queue.json` may soft-pass local probes when public `/bob/v1/report` is fresh (`non_chair_overlay` in check JSON). Prefer walrus for service truth.
 
+Off-chair, also run the public route table probe in this repo:
+
+```powershell
+.\scripts\Invoke-JeevesAgentBobWebProbe.ps1
+```
+
+Playbook: `.grok/skills/bobiverse-jeeves-agent-web-routes/SKILL.md` (jeeves-mcp #35). Exit **1** with only `BobGitlocalWebhook` / `BobMcpWebhook_or_backend` gaps is chair lag, not missing agent deliverables.
+
 ## Role
 
 | You do | You never do |

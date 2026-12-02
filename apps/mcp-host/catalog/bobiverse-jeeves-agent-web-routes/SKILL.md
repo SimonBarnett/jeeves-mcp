@@ -39,9 +39,9 @@ No webhook keys or secrets in checks. No public DNS changes from this skill.
 | `/bob/v1/hours` | BobHoursWebhook | `.../bob/v1/hours` | 200/4xx |
 | `/bob/v1/models` | BobModelsWebhook | `.../bob/v1/models` | 200 (see #8766 if HTML 404) |
 | `/jeeves` | BobJeevesAppliance | `.../jeeves` | 200 UI |
-| `/bob/v1/gitcust` | homepage card | public JSON | 200 |
-| `/gitlocal` | homepage card (gitjobs) | public | 404 on 2026-12-02 (jeeves-mcp #35). Do not treat the card as live. |
-| `/mcp` | homepage Bob MCP card | public | 502 on 2026-12-02; `/mcp/` 404 (jeeves-mcp #35). |
+| `/bob/v1/gitcust` | BobGitcustWebhook | `.../bob/v1/gitcust` | 200 JSON catalog |
+| `/gitlocal` | BobGitlocalWebhook | `.../gitlocal` (+ `/work`, `/notes`) | 200 JSON; 403 off allow-list |
+| `/mcp` | BobMcpWebhook | `.../mcp` | 200 GET discover; POST JSON-RPC |
 | `/health` | docs: local only | public | 404 is expected |
 | IRC WebSocket :7999 | site WS rules | local WS backend | LAN use |
 
@@ -61,7 +61,18 @@ No webhook keys or secrets in checks. No public DNS changes from this skill.
 | `GET /mcp` | 502. `GET /mcp/` 404 |
 | `GET /gitlocal` and `/gitlocal/` | 404 |
 
-Chair IIS fixes for `/mcp` and `/gitlocal` stay on `SimonBarnett/bobiverse`. The agent filing is jeeves-mcp #35.
+Chair IIS fixes for `/mcp` and `/gitlocal` stay on `SimonBarnett/bobiverse` (`Install-BobWebhooks.ps1`, FR bobiverse #11806). The agent filing is jeeves-mcp #35.
+
+## Off-chair public probe
+
+From the jeeves-mcp product root (off walrus):
+
+```powershell
+.\scripts\Invoke-JeevesAgentBobWebProbe.ps1
+```
+
+- **Exit 0** — every route matches expectations (close jeeves-mcp #35 after walrus heal).
+- **Exit 1** — any mismatch. Lines tagged `gap_rule=BobGitlocalWebhook` or `BobMcpWebhook_or_backend` are expected chair lag until walrus runs merged `Install-BobWebhooks.ps1`; other `FAIL` rows are real regressions.
 
 Check three places: local `http://127.0.0.1:7700/...`, LAN via `irc.ntsa.uk`, public via `https://bob.ntsa.uk/...`.
 Never print response bodies that may contain secrets; status + content-type + length are enough.
