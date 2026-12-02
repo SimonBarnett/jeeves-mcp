@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-service-password",
+  "title": "bobiverse-jeeves-agent-service-password",
+  "description": "Set the Windows logon password for ircJeeves, ircBob, or Airc when the service must run as the fleet user instead of LocalSystem. Use when the service fails logon, ObjectName has no password, or /bobiverse-jeeves-agent-service-password.",
+  "version": "1.0.0"
+}
