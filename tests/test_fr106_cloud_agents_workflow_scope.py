@@ -44,3 +44,13 @@ def test_fr106_handoff_doc_exists_and_names_workflow() -> None:
     assert "test-agent-skills.yml" in text
     assert WORKFLOW.name in text
     assert "workflow scope" in text.lower() or "`workflow`" in text
+
+
+def test_fr106_ci_runs_docs_or_fr76_full_tree_fallback() -> None:
+    """Workflow may omit an explicit fr106 pin until OAuth has workflow scope (FR #97 / #106)."""
+    workflow = WORKFLOW.read_text(encoding="utf-8-sig")
+    if "test_fr106_cloud_agents_workflow_scope.py" in workflow:
+        return
+    fr5 = (ROOT / "tests" / "test_fr5_monitor_skills.py").read_text(encoding="utf-8-sig")
+    assert "test_fr76_ci_invokes_full_tests_tree" in fr5
+    assert "JEEVES_MCP_FR76_CHILD" in fr5
