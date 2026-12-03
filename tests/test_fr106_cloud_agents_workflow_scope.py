@@ -34,6 +34,10 @@ def test_fr106_agents_omit_workflow_from_fr_tip(agents_text: str) -> None:
     assert "web editor" in lower or "operator" in lower
 
 
+def test_fr106_agents_points_at_handoff_doc(agents_text: str) -> None:
+    assert "docs/fr-106-test-agent-skills-workflow-fold.md" in agents_text
+
+
 def test_fr106_handoff_doc_exists_and_names_workflow() -> None:
     assert HANDOFF.is_file(), "operator fold handoff doc required for UI / scoped push"
     text = HANDOFF.read_text(encoding="utf-8-sig")
