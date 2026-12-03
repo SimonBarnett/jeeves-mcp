@@ -35,11 +35,12 @@ Prefer token-free checks on the chair install first: `<ai root>\jeeves\scripts\T
 - `https://plan.ntsa.uk/mcp` — plan / visionary skills (always loaded by `JeevesAgent.exe`)
 - `https://bob-mcp.ntsa.uk/mcp` — Bob fleet skills (always loaded by `JeevesAgent.exe`)
 
-### Cursor cloud shop seats (FR/MRB on this repo)
+## Cloud shop seats (FR #93 / FR #106)
 
-Bob cloud seats (`<machine>-cloud1` / `<machine>-cloud2`) that take a **FR**, **MRB**, or **FIX** on
-`SimonBarnett/jeeves-mcp` run in **Cursor**, not `JeevesAgent.exe`. They still need the **skill-dag**
-MCP for Bob job playbooks (`bobiverse-bob-job-fr`, `harvest-agent-skills`, …).
+Bob **Cursor** cloud shop seats (`<machine>-cloud1` / `<machine>-cloud2`) that take a **FR**,
+**MRB**, or **FIX** on `SimonBarnett/jeeves-mcp` run in **Cursor**, not `JeevesAgent.exe`.
+
+### Skill-dag MCP (FR #93)
 
 1. **FIRST** use the MCP server **skill-dag** at `https://bob-mcp.ntsa.uk/mcp`
    (`GetDynamicTools` / `list_catalog` / `get_skill`). This repo ships `.cursor/mcp.json` at the
@@ -48,6 +49,26 @@ MCP for Bob job playbooks (`bobiverse-bob-job-fr`, `harvest-agent-skills`, …).
    `GetDynamicTools` again, up to **4** times, before treating the MCP as down.
 3. Do **not** read Bob job skills from `.grok/skills` on disk when skill-dag is down. **ACK** then
    **GIVEUP** with reason `skill-dag-mcp-down` and stop the job.
+
+### `gh` and workflow files (FR #106)
+
+Cloud seats share the fleet OAuth token (`config/github.token` / `GH_TOKEN`). GitHub **rejects**
+`git push` and Contents API updates under `.github/workflows/**` when that token lacks the
+**`workflow`** scope (HTTP **403** — refusing OAuth App without workflow scope).
+
+**FR implementer playbook (this repo):**
+
+1. Land product code, tests, and docs under the repo root; **omit** `.github/workflows` from the FR branch tip.
+2. When CI must change, copy the exact fold from `docs/fr-106-test-agent-skills-workflow-fold.md`
+   into the PR body under **Required workflow edit (token lacks workflow scope)**.
+3. An operator with `workflow` scope, or the GitHub **web editor** on the PR branch, applies
+   the `test-agent-skills.yml` diff before merge.
+4. Never retry blocked workflow pushes from a cloud seat; never claim CI is green on new pins
+   until the workflow file on the branch actually runs those tests (or FR #76 `JEEVES_MCP_FR76_CHILD`
+   subprocess guard still covers `tests/` — see FR #97).
+
+Durable fleet fix: grant **`workflow`** on the seat OAuth app (ops only — never commit tokens).
+Broader Bobiverse class: `SimonBarnett/bobiverse` `bob/docs/bob-ear.md` (FR #11436).
 
 ## Stall line from JeevesAgent.exe
 
