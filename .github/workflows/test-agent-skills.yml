@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - ".grok/skills/**"
+      - ".cursor/**"
       - "AGENTS.md"
       - "tools/agent_skills.py"
       - "tests/**"
@@ -11,6 +12,7 @@ on:
   pull_request:
     paths:
       - ".grok/skills/**"
+      - ".cursor/**"
       - "AGENTS.md"
       - "tools/agent_skills.py"
       - "tests/**"
@@ -24,4 +26,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pytest
-      - run: python -m pytest tests/test_fr5_monitor_skills.py -q
+      - run: python -m pytest tests/test_fr5_monitor_skills.py tests/test_fr93_cursor_skill_dag_mcp.py tests/test_fr93_ci_test_agent_skills_cursor_scope.py -q
