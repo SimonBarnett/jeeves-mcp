@@ -7,7 +7,11 @@ ROOT = product_root()
 AGENTS = ROOT / "AGENTS.md"
 HANDOFF = ROOT / "docs" / "fr-106-test-agent-skills-workflow-fold.md"
 PIN = ROOT / "tests" / "test_fr106_cloud_agents_workflow_scope.py"
-FR_FILING = skill_path(ROOT, "bobiverse-jeeves-agent-fr-filing")
+FR_FILING_BOOK = "bobiverse-jeeves-agent-fr-filing"
+FR_FILING = skill_path(ROOT, FR_FILING_BOOK)
+FR_FILING_CATALOG = (
+    ROOT / "apps" / "mcp-host" / "catalog" / FR_FILING_BOOK / "SKILL.md"
+)
 
 
 def test_mrb110_fr106_module_pins_docs_and_ci_gate():
@@ -40,3 +44,9 @@ def test_mrb110_fr_filing_skill_mrb_fail_gate_quoted():
     text = FR_FILING.read_text(encoding="utf-8-sig")
     assert "MRB on workflow-only gaps" in text
     assert "FAIL until" in text
+
+
+def test_mrb110_grok_and_catalog_fr_filing_skill_identical():
+    grok = skill_path(ROOT, FR_FILING_BOOK).read_text(encoding="utf-8-sig")
+    assert FR_FILING_CATALOG.is_file()
+    assert grok == FR_FILING_CATALOG.read_text(encoding="utf-8-sig")
