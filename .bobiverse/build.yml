@@ -1,0 +1,30 @@
+# CAST IRON: Jeeves Agent launcher only. No bob MSI, no chair jeeves.exe, no airc/Ergo.
+# Catalog: SimonBarnett/bobiverse FR #13449 points yml at this repo.
+machine: flamingo
+baseline: last_release_tag
+channel: "#bobiverse"
+max_parallel_builds: 1
+suites:
+  - name: jeeves-agent-recipe
+    cmd: python -m pytest -q -p no:cacheprovider tests/test_fr121_bobiverse_build_yml.py
+    cwd: .
+    timeout: 1800
+  - name: agent
+    cmd: python -m pytest -q -p no:cacheprovider tests
+    cwd: .
+    timeout: 3600
+pack:
+  cmd: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Pack-JeevesAgentRelease.ps1 -RepoRoot . -OutDir {{out_dir}} -Version {{version}}
+  artifacts:
+    - JeevesAgent.exe
+    - JeevesAgent.exe.sha256
+    - jeeves-agent-AGENTS.md
+    - JeevesAgent.MANIFEST.json
+release:
+  target: github-prerelease
+  tag: "v{{version}}"
+  never_latest: true
+install_test:
+  machine: flamingo
+  note: "JeevesAgent.exe release only; Bob MSI install-test is a separate catalog row"
+  products: []
