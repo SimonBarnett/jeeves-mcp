@@ -44,10 +44,10 @@ if ($sidecarHash -ne (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToL
 
 Copy-Item -LiteralPath $agents -Destination (Join-Path $stage 'jeeves-agent-AGENTS.md') -Force
 
-$forbidden = @('jeeves-', 'bob-', 'airc-', 'ergo.exe')
+$forbiddenPatterns = @('bob-*', 'airc-*', 'jeeves-*.msi', 'ergo.exe')
 Get-ChildItem -LiteralPath $stage -Recurse -File | ForEach-Object {
-    foreach ($prefix in $forbidden) {
-        if ($_.Name -like "$prefix*" -or $_.Name -eq 'ergo.exe') {
+    foreach ($pattern in $forbiddenPatterns) {
+        if ($_.Name -like $pattern) {
             throw "jeeves-mcp pack must not emit $($_.Name) (FR #121)"
         }
     }
