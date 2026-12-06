@@ -33,3 +33,11 @@ def test_fr121_pack_script_present():
     assert "dotnet publish" in body
     assert "jeeves-agent-AGENTS.md" in body
     assert "FR #121" in body or "jeeves-mcp#121" in body
+
+
+def test_fr121_pack_forbidden_patterns_allow_agents_sidecar():
+    """Hostile MRB #122: bare jeeves-* prefix blocked the allowed AGENTS sidecar at pack time."""
+    body = PACK.read_text(encoding="utf-8-sig")
+    assert "jeeves-agent-AGENTS.md" in body
+    assert "'jeeves-'," not in body and '"jeeves-",' not in body
+    assert "jeeves-*.msi" in body
