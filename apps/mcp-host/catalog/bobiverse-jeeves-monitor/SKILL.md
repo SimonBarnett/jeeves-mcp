@@ -79,3 +79,7 @@ Playbook: `.grok/skills/bobiverse-jeeves-agent-web-routes/SKILL.md` (jeeves-mcp 
 | Open bobiverse PRs for chair defects | Silent `queue.json` edits |
 
 Foundation on bobiverse: `bobiverse-jeeves`, `bobiverse-jeeves-commands`, `bobiverse-fleet-ops` (read there for chair architecture; skills for the agent live in **this** repo).
+
+## Start weights
+
+`JeevesAgent.exe` reads the Jeeves row from `GET /bob/v1/models` on every start and passes `--model` and `--reasoning-effort` to grok. Do not replace `GROK_CONFIG` with a skills-ignore object only, or the seat keeps the previous effort. The opening screen shows Jeeves Agent, the version, runtime .NET, and the start params. Each wait uses spinner frames `| / - \`. Refuse `node.exe` as the seat image. grok still forks `node.exe` for `xai-grok-agent-host`; that grandchild stays a separate issue. After copying the self-contained exe into `vendor\jeeves`, confirm the running child argv contains `--reasoning-effort` before calling the seat up. Covering product PR: jeeves-mcp #128.

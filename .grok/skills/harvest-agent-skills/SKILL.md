@@ -73,4 +73,6 @@ Deterministic `ircJeeves` chair code stays a product change on `SimonBarnett/bob
 - When fleet GH_TOKEN lacks workflow scope, fold FR76 into test_fr5 subprocess with JEEVES_MCP_FR76_CHILD guard; owner still lands pytest tests/ in YAML when scope exists
 <!-- harvest-tip:intake-in_0d73168b2caf456f -->
 - Cloud MRB: verify main workflow pin vs handoff doc; PASS when docs+tests meet FR and CI green.
+<!-- harvest-tip:intake-in_0f95fc77368b463a -->
+- JeevesAgent must read the Jeeves row from GET /bob/v1/models on every start and pass --model and --reasoning-effort. Do not replace GROK_CONFIG with a skills-ignore object only, or the seat keeps the previous effort. The opening screen shows Jeeves Agent, the version, runtime .NET, and the start params. Each wait uses spinner frames | / - \. Refuse node.exe as the seat image. grok still forks node.exe for xai-grok-agent-host (jeeves-mcp#125). After copying the exe to vendor\jeeves, confirm the child argv contains --reasoning-effort. Covering PR #128.
 <!-- harvest-lessons-eof -->
