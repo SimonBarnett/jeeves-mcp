@@ -1,13 +1,14 @@
 namespace JeevesAgent;
 
 /// <summary>
-/// One open PR or FR in a monitored repo. Held and Depends-on are already resolved
-/// by the caller; this type does not talk to GitHub.
+/// One open PR or FR in a monitored repo. Held, fr-digest parent, and Depends-on are
+/// already resolved by the caller; this type does not talk to GitHub.
 /// </summary>
 public sealed record WorkItem(
     string Repo,
     int Number,
     bool Held,
+    bool FrDigestParent,
     string Originator,
     IReadOnlyList<string> DependsOn);
 
@@ -72,6 +73,8 @@ public static class SeatCheck
         var offerable = new List<WorkItem>();
         foreach (var item in byKey.Values)
         {
+            // FR #133: digest chart issues are never implement seat jobs; offer children only.
+            if (item.FrDigestParent) continue;
             if (IsExcluded(Key(item.Repo, item.Number), new HashSet<string>(StringComparer.OrdinalIgnoreCase)))
                 continue;
             offerable.Add(item);

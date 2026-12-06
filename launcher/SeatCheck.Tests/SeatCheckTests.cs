@@ -5,17 +5,51 @@ namespace SeatCheck.Tests;
 
 public class SeatCheckTests
 {
-    static WorkItem Fr(string repo, int n, bool held = false, string originator = "", params string[] depends) =>
-        new(repo, n, held, originator, depends);
+    static WorkItem Fr(
+        string repo,
+        int n,
+        bool held = false,
+        bool frDigestParent = false,
+        string originator = "",
+        params string[] depends) =>
+        new(repo, n, held, frDigestParent, originator, depends);
 
-    static SeatCheckInput Input(WorkItem[] items, Seat[] seats, DateTimeOffset? now = null, Dictionary<string, DateTimeOffset>? last = null) =>
+    static SeatCheckInput Input(
+        WorkItem[] items,
+        Seat[] seats,
+        string[]? monitored = null,
+        DateTimeOffset? now = null,
+        Dictionary<string, DateTimeOffset>? last = null) =>
         new(
-            new[] { "SimonBarnett/bobiverse" },
+            monitored ?? new[] { "SimonBarnett/bobiverse" },
             items,
             seats,
             last ?? new Dictionary<string, DateTimeOffset>(),
             now ?? DateTimeOffset.Parse("2026-11-28T12:00:00Z"),
             TimeSpan.FromMinutes(15));
+
+    [Fact]
+    public void Fr_digest_parent_excludes_itself_even_when_child_is_free()
+    {
+        var items = new[]
+        {
+            Fr("SimonBarnett/jeeves-mcp", 123, frDigestParent: true),
+            Fr("SimonBarnett/jeeves-mcp", 125, depends: "SimonBarnett/jeeves-mcp#123"),
+        };
+        var seats = new[] { new Seat("marchhare", "marchhare-cursor2", true, true) };
+        var result = JeevesAgent.SeatCheck.Evaluate(
+            Input(items, seats, monitored: new[] { "SimonBarnett/jeeves-mcp" }));
+        Assert.Equal("#marchhare marchhare-cursor2 is stalled", result.Message);
+    }
+
+    [Fact]
+    public void Digest_parent_alone_is_not_offerable()
+    {
+        var items = new[] { Fr("SimonBarnett/jeeves-mcp", 123, frDigestParent: true) };
+        var seats = new[] { new Seat("marchhare", "marchhare-cursor2", true, true) };
+        Assert.Equal("", JeevesAgent.SeatCheck.Evaluate(
+            Input(items, seats, monitored: new[] { "SimonBarnett/jeeves-mcp" })).Message);
+    }
 
     [Fact]
     public void Held_parent_excludes_child_and_writes_nothing()
