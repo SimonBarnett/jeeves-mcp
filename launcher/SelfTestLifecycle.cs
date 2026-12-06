@@ -82,7 +82,7 @@ public static class SelfTestLifecycle
                 new[] { "SimonBarnett/bobiverse" },
                 new[]
                 {
-                    new WorkItem("SimonBarnett/bobiverse", 10, false, "other", Array.Empty<string>()),
+                    new WorkItem("SimonBarnett/bobiverse", 10, false, false, "other", Array.Empty<string>()),
                 },
                 new[] { new Seat("ionos", "bob-ionos", true, true) },
                 new Dictionary<string, DateTimeOffset>(),
