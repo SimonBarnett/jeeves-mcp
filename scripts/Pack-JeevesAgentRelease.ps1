@@ -26,7 +26,8 @@ New-Item -ItemType Directory -Force -Path $stage | Out-Null
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 
 dotnet publish $proj --configuration Release --runtime win-x64 --self-contained true `
-    -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true --output $stage
+    -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true `
+    -p:IncludeNativeLibrariesForSelfExtract=true --output $stage
 if ($LASTEXITCODE -ne 0) { throw "dotnet publish exit $LASTEXITCODE" }
 
 $exe = Join-Path $stage 'JeevesAgent.exe'
@@ -44,8 +45,11 @@ if ($sidecarHash -ne (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToL
 
 Copy-Item -LiteralPath $agents -Destination (Join-Path $stage 'jeeves-agent-AGENTS.md') -Force
 
+# FR #121: jeeves-agent-AGENTS.md is intentional pack output; exempt from jeeves- forbidden scan.
+$allowedPackNames = @('jeeves-agent-AGENTS.md')
 $forbidden = @('jeeves-', 'bob-', 'airc-', 'ergo.exe')
 Get-ChildItem -LiteralPath $stage -Recurse -File | ForEach-Object {
+    if ($allowedPackNames -contains $_.Name) { return }
     foreach ($prefix in $forbidden) {
         if ($_.Name -like "$prefix*" -or $_.Name -eq 'ergo.exe') {
             throw "jeeves-mcp pack must not emit $($_.Name) (FR #121)"
