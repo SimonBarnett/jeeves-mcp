@@ -11,7 +11,11 @@ public class LauncherFrBTests
     static string LauncherExe =>
         Path.Combine(RepoRoot, "launcher", "bin", "Debug", "net8.0", "JeevesAgent.exe");
 
-    static (int Exit, string StdOut, string StdErr, string LogTail) RunExe(string exe, string workDir, params string[] extraArgs)
+    static (int Exit, string StdOut, string StdErr, string LogTail) RunExe(
+        string exe,
+        string workDir,
+        IReadOnlyList<string> extraArgs,
+        string? grokCliPath = null)
     {
         string logRoot = Path.Combine(workDir, "localappdata", "JeevesAgent", "logs");
         var psi = new ProcessStartInfo
@@ -28,8 +32,11 @@ public class LauncherFrBTests
                     """{"agents":[{"agent":"Jeeves","model":"grok-4.7","context":"256","effort":"low"}]}""",
             },
         };
+        if (grokCliPath is not null)
+            psi.Environment["JEEVES_AGENT_GROK"] = grokCliPath;
         psi.ArgumentList.Add("--skip-repo-sync");
-        foreach (string a in extraArgs) psi.ArgumentList.Add(a);
+        foreach (string a in extraArgs)
+            psi.ArgumentList.Add(a);
 
         using var p = Process.Start(psi) ?? throw new InvalidOperationException("exe start failed");
         string stdout = p.StandardOutput.ReadToEnd();
@@ -53,19 +60,34 @@ public class LauncherFrBTests
         return dir;
     }
 
+    static string WriteFakeGrokBin()
+    {
+        string bin = Path.Combine(Path.GetTempPath(), "ja-frb-bin-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(bin);
+        File.WriteAllText(Path.Combine(bin, "grok.exe"), "");
+        File.WriteAllText(Path.Combine(bin, "agent-host.exe"), "");
+        return bin;
+    }
+
     [Fact]
     public void GrokLaunch_plan_uses_distinct_session_ids()
     {
         string root = WriteTempRoot();
+        string grokBin = WriteFakeGrokBin();
+        string grokPath = Path.Combine(grokBin, "grok.exe");
         try
         {
-            var a = GrokLaunch.Plan(root);
-            var b = GrokLaunch.Plan(root);
+            var a = GrokLaunch.Plan(root, grokExe: grokPath);
+            var b = GrokLaunch.Plan(root, grokExe: grokPath);
             Assert.NotEqual(a.SessionId, b.SessionId);
             Assert.Contains("--session-id", a.CommandLine, StringComparison.Ordinal);
             Assert.Contains(a.SessionId, a.CommandLine, StringComparison.Ordinal);
         }
-        finally { TryDelete(root); }
+        finally
+        {
+            TryDelete(root);
+            TryDelete(grokBin);
+        }
     }
 
     [Fact]
@@ -110,16 +132,22 @@ public class LauncherFrBTests
     public void Smoke_start_exits_zero_with_resolved_root()
     {
         string root = WriteTempRoot();
+        string grokBin = WriteFakeGrokBin();
+        string grokPath = Path.Combine(grokBin, "grok.exe");
         string exe = LauncherExe;
         Assert.True(File.Exists(exe), "build launcher/JeevesAgent.csproj before tests");
         try
         {
-            var (exit, _, _, log) = RunExe(exe, root, "--root", root, "--smoke");
+            var (exit, _, _, log) = RunExe(exe, root, ["--root", root, "--smoke"], grokPath);
             Assert.Equal(0, exit);
             Assert.Contains(root, log, StringComparison.OrdinalIgnoreCase);
             Assert.Contains("smoke:", log, StringComparison.OrdinalIgnoreCase);
         }
-        finally { TryDelete(root); }
+        finally
+        {
+            TryDelete(root);
+            TryDelete(grokBin);
+        }
     }
 
     [Fact]
@@ -130,7 +158,7 @@ public class LauncherFrBTests
         Assert.True(File.Exists(exe), "build launcher/JeevesAgent.csproj before tests");
         try
         {
-            var (exit, _, _, log) = RunExe(exe, root, "--root", root, "--smoke");
+            var (exit, _, _, log) = RunExe(exe, root, ["--root", root, "--smoke"]);
             Assert.Equal(1, exit);
             Assert.Contains("FATAL", log, StringComparison.Ordinal);
             Assert.Contains("AGENTS.md", log, StringComparison.Ordinal);
@@ -142,12 +170,14 @@ public class LauncherFrBTests
     public void Print_launch_twice_emits_different_session_ids_in_log()
     {
         string root = WriteTempRoot();
+        string grokBin = WriteFakeGrokBin();
+        string grokPath = Path.Combine(grokBin, "grok.exe");
         string exe = LauncherExe;
         Assert.True(File.Exists(exe), "build launcher/JeevesAgent.csproj before tests");
         try
         {
-            var first = RunExe(exe, root, "--root", root, "--print-launch");
-            var second = RunExe(exe, root, "--root", root, "--print-launch");
+            var first = RunExe(exe, root, ["--root", root, "--print-launch"], grokPath);
+            var second = RunExe(exe, root, ["--root", root, "--print-launch"], grokPath);
             Assert.Equal(0, first.Exit);
             Assert.Equal(0, second.Exit);
             var idPattern = new System.Text.RegularExpressions.Regex(
@@ -159,7 +189,11 @@ public class LauncherFrBTests
             Assert.True(ids.Count >= 2, "expected two session-id log lines");
             Assert.NotEqual(ids[^2], ids[^1]);
         }
-        finally { TryDelete(root); }
+        finally
+        {
+            TryDelete(root);
+            TryDelete(grokBin);
+        }
     }
 
     static void TryDelete(string dir)
