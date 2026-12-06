@@ -121,13 +121,13 @@ public static class Program
             return 0;
         }
 
-        if (!GrokMcpBootstrap.EnsureAll(plan.GrokExe, log, dryRun: cli.DryRun || cli.PrintLaunchPlan))
+        if (!GrokMcpBootstrap.EnsureAll(plan.GrokCli, log, dryRun: cli.DryRun || cli.PrintLaunchPlan))
             return 1;
 
         if (cli.PrintLaunchPlan || cli.DryRun)
         {
             if (cli.DryRun)
-                log.Info("dry-run: would start grok with new session");
+                log.Info("dry-run: would start seat host with new session");
             if (cli.PrintLaunchPlan)
                 log.Info("print-launch: MCP ok; grok plan logged above");
             return 0;

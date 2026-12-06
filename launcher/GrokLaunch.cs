@@ -6,10 +6,15 @@ namespace JeevesAgent;
 
 public sealed record GrokLaunchPlan(
     string SessionId,
-    string GrokExe,
+    string GrokCli,
+    string SeatHostExe,
     IReadOnlyList<string> Arguments,
     string CommandLine,
-    JeevesWeights? Weights);
+    JeevesWeights? Weights)
+{
+    /// <summary>Child seat image (agent-host.exe).</summary>
+    public string GrokExe => SeatHostExe;
+}
 
 /// <summary>Build grok argv with a fresh session id every start (FR-B S9).</summary>
 public static class GrokLaunch
@@ -57,7 +62,8 @@ public static class GrokLaunch
         Directory.CreateDirectory(work);
 
         string requested = grokExe ?? Environment.GetEnvironmentVariable("JEEVES_AGENT_GROK") ?? "grok";
-        grokExe = SeatHost.Resolve(requested, dotnetHost);
+        string grokCli = SeatHost.ResolveGrokCli(requested);
+        string seatHost = SeatHost.ResolveSeat(grokCli, dotnetHost);
 
         var args = new List<string>
         {
@@ -75,15 +81,15 @@ public static class GrokLaunch
         // Positional prompt keeps the session open. -p is single-turn and exits.
         args.Add(MonitorBrief);
 
-        string cmd = QuoteCmd(grokExe, args);
-        return new GrokLaunchPlan(sessionId, grokExe, args, cmd, weights);
+        string cmd = QuoteCmd(seatHost, args);
+        return new GrokLaunchPlan(sessionId, grokCli, seatHost, args, cmd, weights);
     }
 
     public static ProcessStartInfo ToStartInfo(GrokLaunchPlan plan, bool redirectStdin)
     {
         var psi = new ProcessStartInfo
         {
-            FileName = plan.GrokExe,
+            FileName = plan.SeatHostExe,
             WorkingDirectory = plan.Arguments.Count > 1 ? plan.Arguments[1] : Environment.CurrentDirectory,
             UseShellExecute = false,
             RedirectStandardInput = redirectStdin,
