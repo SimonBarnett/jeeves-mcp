@@ -73,15 +73,47 @@ public static class Program
             return 1;
         }
 
+        JeevesWeights weights;
+        try
+        {
+            weights = WaitSpinner.Run("models webhook", ModelsWebhook.Load);
+        }
+        catch (Exception ex)
+        {
+            log.Fatal("models webhook: " + ex.Message);
+            return 1;
+        }
+
         if (!cli.SkipRepoSync)
         {
-            var sync = RepoSync.TryFastForward(root, log);
+            var sync = WaitSpinner.Run("repo-sync", () => RepoSync.TryFastForward(root, log));
             log.Info($"repo-sync: attempted={sync.Attempted} updated={sync.Updated} {sync.Detail}");
         }
 
-        var plan = GrokLaunch.Plan(root);
+        GrokLaunchPlan plan;
+        try
+        {
+            plan = GrokLaunch.Plan(
+                root,
+                weights: weights,
+                dotnetHost: Environment.GetEnvironmentVariable("JEEVES_AGENT_DOTNET_HOST"));
+        }
+        catch (InvalidOperationException ex)
+        {
+            log.Fatal(ex.Message);
+            return 1;
+        }
+
         log.Info($"session-id={plan.SessionId}");
         log.Info($"grok-plan: {plan.CommandLine}");
+        foreach (string line in ConsoleOpening.Lines(
+                     string.Join(' ', args),
+                     root,
+                     plan.SessionId,
+                     plan.GrokExe,
+                     weights,
+                     GrokMcpCatalog.Required()))
+            log.Info(line);
 
         if (cli.Smoke)
         {

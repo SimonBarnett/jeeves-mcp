@@ -1,0 +1,65 @@
+using System.Text.Json;
+
+namespace JeevesAgent;
+
+/// <summary>Read the Jeeves weights row. Live source is GET /bob/v1/models.</summary>
+public static class ModelsWebhook
+{
+    public const string DefaultUrl = "https://bob.ntsa.uk/bob/v1/models";
+
+    public static JeevesWeights Load()
+    {
+        string? inline = Environment.GetEnvironmentVariable("JEEVES_AGENT_MODELS_JSON");
+        if (!string.IsNullOrWhiteSpace(inline))
+            return Parse(inline);
+
+        string? url = Environment.GetEnvironmentVariable("JEEVES_AGENT_MODELS_URL");
+        if (string.IsNullOrWhiteSpace(url))
+            url = DefaultUrl;
+
+        using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
+        string body = http.GetStringAsync(url).GetAwaiter().GetResult();
+        return Parse(body);
+    }
+
+    public static JeevesWeights Parse(string json)
+    {
+        using var doc = JsonDocument.Parse(json);
+        if (!doc.RootElement.TryGetProperty("agents", out JsonElement agents)
+            || agents.ValueKind != JsonValueKind.Array)
+            throw new InvalidOperationException("models webhook has no agents array");
+
+        foreach (JsonElement row in agents.EnumerateArray())
+        {
+            if (!StringOf(row, "agent").Equals("Jeeves", StringComparison.OrdinalIgnoreCase))
+                continue;
+            string model = StringOf(row, "model");
+            string effort = StringOf(row, "effort").ToLowerInvariant();
+            string context = StringOf(row, "context");
+            if (model.Length == 0)
+                throw new InvalidOperationException("Jeeves model is empty");
+            if (model.Any(c => char.IsWhiteSpace(c) || c is '"' or '\\'))
+                throw new InvalidOperationException("Jeeves model has unsafe characters");
+            if (effort is not ("low" or "medium" or "high"))
+                throw new InvalidOperationException("Jeeves effort must be low, medium, or high (got '" + effort + "')");
+            return new JeevesWeights(model, effort, context, ContextTokens(context));
+        }
+
+        throw new InvalidOperationException("models webhook has no Jeeves row");
+    }
+
+    public static int ContextTokens(string label)
+    {
+        string s = (label ?? "").Trim();
+        if (s.Length == 0 || !int.TryParse(s, out int n) || n <= 0)
+            return 0;
+        if (n < 1000) return n * 1000;
+        return n;
+    }
+
+    static string StringOf(JsonElement row, string name)
+    {
+        if (!row.TryGetProperty(name, out JsonElement value)) return "";
+        return value.ValueKind == JsonValueKind.String ? (value.GetString() ?? "").Trim() : "";
+    }
+}

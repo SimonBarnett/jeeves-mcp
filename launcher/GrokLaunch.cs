@@ -1,5 +1,6 @@
 ﻿using System.Diagnostics;
 using System.Text;
+using System.Text.Json;
 
 namespace JeevesAgent;
 
@@ -7,7 +8,8 @@ public sealed record GrokLaunchPlan(
     string SessionId,
     string GrokExe,
     IReadOnlyList<string> Arguments,
-    string CommandLine);
+    string CommandLine,
+    JeevesWeights? Weights);
 
 /// <summary>Build grok argv with a fresh session id every start (FR-B S9).</summary>
 public static class GrokLaunch
@@ -41,7 +43,12 @@ public static class GrokLaunch
         return fallback;
     }
 
-    public static GrokLaunchPlan Plan(string workDir, string? sessionId = null, string? grokExe = null)
+    public static GrokLaunchPlan Plan(
+        string workDir,
+        string? sessionId = null,
+        string? grokExe = null,
+        JeevesWeights? weights = null,
+        string? dotnetHost = null)
     {
         sessionId ??= NewSessionId();
         // Skills are ignored via GROK_CONFIG. cwd must still be the jeeves tree
@@ -49,19 +56,27 @@ public static class GrokLaunch
         string work = ResolveMonitorCwd(workDir);
         Directory.CreateDirectory(work);
 
-        grokExe ??= Environment.GetEnvironmentVariable("JEEVES_AGENT_GROK") ?? "grok";
+        string requested = grokExe ?? Environment.GetEnvironmentVariable("JEEVES_AGENT_GROK") ?? "grok";
+        grokExe = SeatHost.Resolve(requested, dotnetHost);
 
         var args = new List<string>
         {
             "--cwd", work,
             "--session-id", sessionId,
             "--trust",
-            // Positional prompt keeps the session open. -p is single-turn and exits.
-            MonitorBrief,
         };
+        if (weights is not null)
+        {
+            args.Add("--model");
+            args.Add(weights.Model);
+            args.Add("--reasoning-effort");
+            args.Add(weights.Effort);
+        }
+        // Positional prompt keeps the session open. -p is single-turn and exits.
+        args.Add(MonitorBrief);
 
         string cmd = QuoteCmd(grokExe, args);
-        return new GrokLaunchPlan(sessionId, grokExe, args, cmd);
+        return new GrokLaunchPlan(sessionId, grokExe, args, cmd, weights);
     }
 
     public static ProcessStartInfo ToStartInfo(GrokLaunchPlan plan, bool redirectStdin)
@@ -82,9 +97,38 @@ public static class GrokLaunch
             Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
             ".grok", "skills").Replace('\\', '/');
         string gitSkills = "C:/ai/jeeves-mcp/.grok/skills";
-        psi.Environment["GROK_CONFIG"] =
-            "{\"skills\":{\"ignore\":[\"" + userSkills + "\",\"" + gitSkills + "\"]}}";
+        psi.Environment["GROK_CONFIG"] = BuildGrokConfig(plan.Weights, userSkills, gitSkills);
         return psi;
+    }
+
+    public static string BuildGrokConfig(JeevesWeights? weights, string userSkills, string gitSkills)
+    {
+        var root = new Dictionary<string, object>
+        {
+            ["skills"] = new Dictionary<string, object>
+            {
+                ["ignore"] = new[] { userSkills, gitSkills },
+            },
+        };
+        if (weights is not null)
+        {
+            root["models"] = new Dictionary<string, object>
+            {
+                ["default"] = weights.Model,
+                ["default_reasoning_effort"] = weights.Effort,
+            };
+            if (weights.ContextTokens > 0)
+            {
+                root["model"] = new Dictionary<string, object>
+                {
+                    [weights.Model] = new Dictionary<string, object>
+                    {
+                        ["context_window"] = weights.ContextTokens,
+                    },
+                };
+            }
+        }
+        return JsonSerializer.Serialize(root);
     }
 
     static string QuoteCmd(string exe, IEnumerable<string> args)

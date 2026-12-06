@@ -4,7 +4,7 @@ namespace JeevesAgent;
 
 public static class ConsoleBranding
 {
-    public const string WindowTitle = "Jeeves Monitor";
+    public const string WindowTitle = "Jeeves Agent";
     public const string ButlerIconFile = "jeeves-butler.ico";
 
     const int IconSmall = 0;
@@ -48,7 +48,7 @@ public static class ConsoleBranding
 
     public static void Apply(string? exeDir)
     {
-        try { Console.Title = WindowTitle; } catch { /* headless */ }
+        try { Console.Title = ConsoleOpening.Title(); } catch { /* headless */ }
         TryApplyButlerIcon(exeDir);
     }
 }

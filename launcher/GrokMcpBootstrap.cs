@@ -17,7 +17,9 @@ public static class GrokMcpBootstrap
 
         runner ??= new GrokMcpProcessRunner(grokExe);
 
-        var (listRc, listOut, listErr) = runner.Run(new[] { "mcp", "list" });
+        var (listRc, listOut, listErr) = WaitSpinner.Run(
+            "mcp list",
+            () => runner.Run(new[] { "mcp", "list" }));
         if (listRc != 0)
         {
             log.Fatal("grok mcp list failed: " + Trunc(listOut + listErr));
@@ -63,7 +65,9 @@ public static class GrokMcpBootstrap
             log.Info($"mcp kept: {ep.Name} -> {Trunc(current ?? ep.Url)}");
         }
 
-        var (docRc, docOut, docErr) = runner.Run(new[] { "mcp", "doctor", ep.Name });
+        var (docRc, docOut, docErr) = WaitSpinner.Run(
+            "mcp doctor " + ep.Name,
+            () => runner.Run(new[] { "mcp", "doctor", ep.Name }));
         string doctor = (docOut + docErr).Trim();
         bool ok = docRc == 0
                   && doctor.Contains("handshake OK", StringComparison.OrdinalIgnoreCase)

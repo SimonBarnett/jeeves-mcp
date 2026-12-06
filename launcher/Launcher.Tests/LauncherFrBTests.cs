@@ -24,6 +24,8 @@ public class LauncherFrBTests
             Environment =
             {
                 ["LOCALAPPDATA"] = Path.Combine(workDir, "localappdata"),
+                ["JEEVES_AGENT_MODELS_JSON"] =
+                    """{"agents":[{"agent":"Jeeves","model":"grok-4.7","context":"256","effort":"low"}]}""",
             },
         };
         psi.ArgumentList.Add("--skip-repo-sync");
