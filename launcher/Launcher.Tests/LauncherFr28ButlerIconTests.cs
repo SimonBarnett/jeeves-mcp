@@ -12,6 +12,9 @@ public class LauncherFr28ButlerIconTests
     {
         string csproj = File.ReadAllText(Path.Combine(RepoRoot, "launcher", "JeevesAgent.csproj"));
         Assert.Contains("<ApplicationIcon>jeeves-butler.ico</ApplicationIcon>", csproj);
+        string branding = File.ReadAllText(Path.Combine(RepoRoot, "launcher", "ConsoleBranding.cs"));
+        Assert.Contains("IconBig", branding);
+        Assert.Contains("ExtractIconEx", branding);
     }
 
     [Fact]

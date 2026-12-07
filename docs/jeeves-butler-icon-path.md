@@ -8,5 +8,7 @@ as `docs/mocks/jeeves-butler.ico`).
 `launcher/JeevesAgent.csproj` sets `ApplicationIcon` to `jeeves-butler.ico` in
 that folder. Do not add a second artwork file.
 
-Optional: `jeeves-butler.ico` beside the exe still sets the console window icon
-via `ConsoleBranding`; the release asset does not require shipping that sidecar.
+`ConsoleBranding` sets the console taskbar icon (`WM_SETICON` / `ICON_BIG`)
+and the title-bar icon (`ICON_SMALL`) from the icon embedded in
+`JeevesAgent.exe`. A loose `jeeves-butler.ico` beside the exe is only a
+fallback when the binary has no embedded icon.
