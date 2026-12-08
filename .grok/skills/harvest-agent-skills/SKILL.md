@@ -89,4 +89,6 @@ Deterministic `ircJeeves` chair code stays a product change on `SimonBarnett/bob
 - Do not !assign a row whose offered_to nick is doing that job (#14087), and do not !assign an fr-digest parent (#14095).
 <!-- harvest-tip:intake-in_ens_af483bc0b7ab -->
 - Do not !assign a row labeled hold, and do not !assign an fr-digest parent (#14095).
+<!-- harvest-tip:intake-in_ens_818dda130e46 -->
+- When idle_seats writes !assign for a row labeled fr-digest after #14095 is CLOSED COMPLETED, file a new regression FR. The hold-gate PR #14106 does not cover fr-digest. Do not add label hold to the digest parent. Idempotency idle-seats-fr-digest-14062-20261208 intake in_861bb0b8d46b424a.
 <!-- harvest-lessons-eof -->
