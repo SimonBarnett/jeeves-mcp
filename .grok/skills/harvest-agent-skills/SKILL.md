@@ -81,4 +81,8 @@ Deterministic `ircJeeves` chair code stays a product change on `SimonBarnett/bob
 - On a non-chair host, prefer live GET /bob/v1/report lastSeen over install-root digest.json before ircbob_ear EXIT 1. Chair intervention bridge is FR #14075 under #9627; outbox pos at EOF is not proof a seat is doing.
 <!-- harvest-tip:intake-in_c708110adad34842 -->
 - idle_seats must not !assign a row whose offered_to nick is already doing that job. Chair bridge is FR #14075. Unauthenticated GitHub 403 is EXIT 2, not NO_INSTALL.
+<!-- harvest-tip:intake-in_8311cf033a22425e -->
+- Do not !assign a row labeled fr-digest. Chair assign bridge stays FR #14087.
+<!-- harvest-tip:intake-in_71e1e0bb5ea749a6 -->
+- Hostile catalog MRB: run mrb36/37/41 pins plus sync edge count; duplicate DAG nodes from sync-catalog are a known nit not introduced solely by new skills.
 <!-- harvest-lessons-eof -->
