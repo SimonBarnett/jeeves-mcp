@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-seat-health",
+  "title": "bobiverse-jeeves-agent-seat-health",
+  "description": "Classify each worker seat as idle, busy, hung or out of tokens from the digest, fuel/quota fields and read-only worker logs; recommend restart or model switch with evidence but never perform one. Use for seat health, hung seats, token exhaustion, or /bobiverse-jeeves-agent-seat-health.",
+  "version": "1.0.0"
+}

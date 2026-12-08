@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-main-red",
+  "title": "bobiverse-jeeves-agent-main-red",
+  "description": "When build-jeeves fails on main: find the first bad commit and failing test, name the introducing PR, file one de-duplicated issue, and point installs at the last green commit. Use for red main, last green install SHA, or /bobiverse-jeeves-agent-main-red.",
+  "version": "1.0.0"
+}

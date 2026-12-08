@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-ergo-link",
+  "title": "bobiverse-jeeves-agent-ergo-link",
+  "description": "Read-only check of Jeeves link to ErgoWalrus: channel-sync joined list vs registered machines, +o / op-in per channel, exact nick Jeeves, and NickServ identification status; recommend recovery, never restart Ergo. Use for missing joins, lost +o, nick fights, or /bobiverse-jeeves-agent-ergo-link.",
+  "version": "1.0.0"
+}
