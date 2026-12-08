@@ -85,4 +85,6 @@ Deterministic `ircJeeves` chair code stays a product change on `SimonBarnett/bob
 - Do not !assign a row labeled fr-digest. Chair assign bridge stays FR #14087.
 <!-- harvest-tip:intake-in_71e1e0bb5ea749a6 -->
 - Hostile catalog MRB: run mrb36/37/41 pins plus sync edge count; duplicate DAG nodes from sync-catalog are a known nit not introduced solely by new skills.
+<!-- harvest-tip:intake-in_ens_f021357c32e5 -->
+- Do not !assign a row whose offered_to nick is doing that job (#14087), and do not !assign an fr-digest parent (#14095).
 <!-- harvest-lessons-eof -->
