@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-bob-troubleshooting",
+  "title": "bobiverse-bob-troubleshooting",
+  "description": "Debug playbook for the Bob ear - restart loops (missing --host), SASL/NickServ password reset, outbox BOM, no ops, tray problems, digest POST. Use when ircBob misbehaves.",
+  "version": "1.0.0"
+}

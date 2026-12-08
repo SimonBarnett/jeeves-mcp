@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-airc",
+  "title": "bobiverse-airc",
+  "description": "Maintain the Airc console service ({machine}_console). Architecture, paths, shop vs lobby, config, logs, install/upgrade/hotpatch. Use in <ai root>\\airc or for Airc MSI, remote PRIVMSG shell, AircConsole leftovers, or /bobiverse-airc.",
+  "version": "1.0.0"
+}

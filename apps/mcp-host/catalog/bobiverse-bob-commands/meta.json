@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-bob-commands",
+  "title": "bobiverse-bob-commands",
+  "description": "Bob ear command and input reference - recycle routing, shop wire, outbox PRIVMSG, remote console, file transfer, tray restart. Use when sending commands as the bob ear or debugging what the ear does with an input.",
+  "version": "1.0.0"
+}

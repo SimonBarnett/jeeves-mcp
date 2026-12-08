@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-bob-worker",
+  "title": "bobiverse-bob-worker",
+  "description": "How to start and operate a bob shop worker: ircBob cloud shop seats (FR #10522) and manual desktop bob-worker.exe CLI; tray refuses mode=agent desktop-cli starts (FR #11451); !startworker may queue but tray path does not launch desktop CLI; automatic Grok -> Cursor -> OpenCode when desktop CLI runs; CWD <ai root>\\bob\\worker, always-new agent, IRC relay, logs. Tray Agents is Plan/Priority/Jeeves; Workers rows remain until FR #11393. Use when starting, debugging or changing the worker.",
+  "version": "1.0.0"
+}

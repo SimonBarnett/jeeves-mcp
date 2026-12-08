@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-airc-troubleshooting",
+  "title": "bobiverse-airc-troubleshooting",
+  "description": "Debug playbook for the Airc console - NickServ GUID/SASL 904, Default-profile home, lobby vs shop, AircConsole leftover, Services.msc hide + Invoke-AircServiceControl (not Get-Service alone), legacy NSSM AppParameters re-point, slow remote shell / needs_human latency profiling. Use when {machine}_console is missing or misbehaving.",
+  "version": "1.0.0"
+}

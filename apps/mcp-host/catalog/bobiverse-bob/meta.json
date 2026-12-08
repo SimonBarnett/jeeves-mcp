@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-bob",
+  "title": "bobiverse-bob",
+  "description": "Use and maintain the ircBob ear, tray and shop on a fleet box. Architecture, paths, channels, config, logs, tray, install/upgrade/hotpatch. Use in <ai root>\\bob or for the Bob service, tray restart, ear debugging, SASL/NickServ, or /bobiverse-bob.",
+  "version": "1.0.0"
+}
