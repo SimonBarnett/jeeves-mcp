@@ -87,4 +87,6 @@ Deterministic `ircJeeves` chair code stays a product change on `SimonBarnett/bob
 - Hostile catalog MRB: run mrb36/37/41 pins plus sync edge count; duplicate DAG nodes from sync-catalog are a known nit not introduced solely by new skills.
 <!-- harvest-tip:intake-in_ens_f021357c32e5 -->
 - Do not !assign a row whose offered_to nick is doing that job (#14087), and do not !assign an fr-digest parent (#14095).
+<!-- harvest-tip:intake-in_ens_af483bc0b7ab -->
+- Do not !assign a row labeled hold, and do not !assign an fr-digest parent (#14095).
 <!-- harvest-lessons-eof -->
