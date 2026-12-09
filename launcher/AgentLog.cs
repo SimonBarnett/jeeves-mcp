@@ -10,15 +10,19 @@ public sealed class AgentLog : IDisposable
 
     public AgentLog(string? localAppData = null)
     {
-        string baseDir = localAppData
-                         ?? Environment.GetEnvironmentVariable("LOCALAPPDATA")
-                         ?? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)
-                         ?? "";
+        string baseDir = AgentPaths.ResolveLocalAppData(localAppData);
         LogDirectory = Path.Combine(baseDir, "JeevesAgent", "logs");
-        Directory.CreateDirectory(LogDirectory);
+        AgentPaths.EnsureWritableDirectory(LogDirectory);
         LogFile = Path.Combine(LogDirectory, $"launcher-{DateTime.Now:yyyyMMdd}.log");
-        var stream = new FileStream(LogFile, FileMode.Append, FileAccess.Write, FileShare.ReadWrite);
-        _writer = new StreamWriter(stream) { AutoFlush = true };
+        try
+        {
+            var stream = new FileStream(LogFile, FileMode.Append, FileAccess.Write, FileShare.ReadWrite);
+            _writer = new StreamWriter(stream) { AutoFlush = true };
+        }
+        catch (Exception ex)
+        {
+            throw new AgentLogInitializationException($"Cannot open launcher log '{LogFile}': {ex.Message}");
+        }
     }
 
     public void Info(string message) => Write("INFO", message);

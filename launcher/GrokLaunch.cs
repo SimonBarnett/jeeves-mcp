@@ -40,10 +40,7 @@ public static class GrokLaunch
             if (File.Exists(script))
                 return Path.GetFullPath(candidate);
         }
-        string fallback = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "JeevesAgent",
-            "work");
+        string fallback = Path.Combine(AgentPaths.JeevesAgentRoot(), "work");
         Directory.CreateDirectory(fallback);
         return fallback;
     }

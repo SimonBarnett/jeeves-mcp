@@ -41,7 +41,19 @@ public static class Program
 
         string? exeDir = Path.GetDirectoryName(Environment.ProcessPath) ?? AppContext.BaseDirectory;
 
-        using var log = new AgentLog();
+        AgentLog log;
+        try
+        {
+            log = new AgentLog();
+        }
+        catch (AgentLogInitializationException ex)
+        {
+            Console.Error.WriteLine("FATAL: " + ex.Message);
+            return 1;
+        }
+
+        using (log)
+        {
         log.Info("=== JeevesAgent start args: " + string.Join(' ', args));
         ConsoleBranding.Apply(exeDir);
 
@@ -134,6 +146,7 @@ public static class Program
         }
 
         return LaunchWithLifecycle(plan, log);
+        }
     }
 
     static int LaunchWithLifecycle(GrokLaunchPlan plan, AgentLog log)
@@ -142,10 +155,7 @@ public static class Program
                       ?? Path.Combine(
                           Environment.GetEnvironmentVariable("BOB_HOME") ?? @"C:\ai\bob\home",
                           "inbound-transcript.log");
-        var stateBase = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) ?? "",
-            "JeevesAgent",
-            "monitor");
+        var stateBase = Path.Combine(AgentPaths.JeevesAgentRoot(), "monitor");
         Directory.CreateDirectory(stateBase);
 
         Process? child = null;
