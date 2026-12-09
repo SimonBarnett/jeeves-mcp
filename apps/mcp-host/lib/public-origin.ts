@@ -1,5 +1,6 @@
-const DEFAULT_ORIGIN = 'https://jeeves.ntsa.uk';
-const EXACT_HOSTS = new Set(['jeeves.ntsa.uk']);
+const DEFAULT_ORIGIN = 'https://jeeves-mcp.ntsa.uk';
+/** Canonical jeeves-mcp host; legacy jeeves.ntsa.uk kept for dual-DNS redirects. */
+const EXACT_HOSTS = new Set(['jeeves-mcp.ntsa.uk', 'jeeves.ntsa.uk']);
 
 function firstToken(value: string | null | undefined): string {
   return (value || '').split(',')[0].trim();

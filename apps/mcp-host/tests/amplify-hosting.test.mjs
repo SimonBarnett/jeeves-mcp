@@ -8,6 +8,10 @@ const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
 test('next app has mcp route and jeeves origin default', async () => {
   const pub = await import('../lib/public-origin.ts');
-  assert.equal(pub.catalogPublicOrigin(), 'https://jeeves.ntsa.uk');
+  assert.equal(pub.catalogPublicOrigin(), 'https://jeeves-mcp.ntsa.uk');
+  assert.equal(
+    pub.catalogPublicOrigin({ host: 'jeeves.ntsa.uk', proto: 'https' }),
+    'https://jeeves.ntsa.uk',
+  );
   assert.ok(fs.existsSync(path.join(appRoot, 'app', 'mcp', 'route.ts')));
 });
