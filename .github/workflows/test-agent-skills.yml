@@ -4,8 +4,10 @@ on:
     paths:
       - ".grok/skills/**"
       - ".cursor/**"
+      - "apps/mcp-host/**"
       - "AGENTS.md"
       - "tools/agent_skills.py"
+      - "tools/mcp_host_ui_pytest_pins.py"
       - "tests/**"
       - "pytest.ini"
       - ".github/workflows/test-agent-skills.yml"
@@ -13,8 +15,10 @@ on:
     paths:
       - ".grok/skills/**"
       - ".cursor/**"
+      - "apps/mcp-host/**"
       - "AGENTS.md"
       - "tools/agent_skills.py"
+      - "tools/mcp_host_ui_pytest_pins.py"
       - "tests/**"
       - "pytest.ini"
 jobs:
@@ -26,4 +30,4 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pytest
-      - run: python -m pytest tests/test_fr5_monitor_skills.py tests/test_fr93_cursor_skill_dag_mcp.py tests/test_fr93_ci_test_agent_skills_cursor_scope.py -q
+      - run: python -m pytest tests/test_fr5_monitor_skills.py tests/test_fr93_cursor_skill_dag_mcp.py tests/test_fr93_ci_test_agent_skills_cursor_scope.py tests/test_fr172_ci_test_agent_skills_mcp_host_scope.py $(python tools/mcp_host_ui_pytest_pins.py | tr '\n' ' ') -q

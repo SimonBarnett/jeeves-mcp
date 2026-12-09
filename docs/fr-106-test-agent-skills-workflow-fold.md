@@ -26,6 +26,10 @@ scope, or the GitHub **web editor** on the PR branch, lands the YAML before merg
 
    `python -m pytest tests/test_fr5_monitor_skills.py tests/test_fr93_cursor_skill_dag_mcp.py tests/test_fr93_ci_test_agent_skills_cursor_scope.py tests/test_fr106_cloud_agents_workflow_scope.py -q`
 
+   FR #172 adds `apps/mcp-host/**` and `tools/mcp_host_ui_pytest_pins.py` to both `paths` filters and extends the pytest step:
+
+   `python -m pytest tests/test_fr5_monitor_skills.py tests/test_fr93_cursor_skill_dag_mcp.py tests/test_fr93_ci_test_agent_skills_cursor_scope.py tests/test_fr172_ci_test_agent_skills_mcp_host_scope.py $(python tools/mcp_host_ui_pytest_pins.py | tr '\n' ' ') -q`
+
 3. Commit on the **same PR branch** (not from a cloud seat if push is blocked).
 
 ## Until the workflow runs full `tests/`
