@@ -7,8 +7,8 @@ public static class GrokMcpCatalog
     public const string PlanName = "plan";
     public const string BobName = "bob";
 
-    public const string DefaultJeevesUrl = "https://jeeves.ntsa.uk/mcp";
-    public const string DefaultPlanUrl = "https://plan.ntsa.uk/mcp";
+    public const string DefaultJeevesUrl = "https://jeeves-mcp.ntsa.uk/mcp";
+    public const string DefaultPlanUrl = "https://plan-mcp.ntsa.uk/mcp";
     public const string DefaultBobUrl = "https://bob-mcp.ntsa.uk/mcp";
 
     public static IReadOnlyList<McpEndpoint> Required() =>
