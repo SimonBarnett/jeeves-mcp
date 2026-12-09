@@ -20,16 +20,26 @@ public static class GrokMcpBootstrap
         var (listRc, listOut, listErr) = WaitSpinner.Run(
             "mcp list",
             () => runner.Run(new[] { "mcp", "list" }));
+        string listOutput = listOut;
         if (listRc != 0)
         {
-            log.Fatal("grok mcp list failed: " + Trunc(listOut + listErr));
-            return false;
+            string listMsg = listOut + listErr;
+            if (LooksLikeAccessDenied(listMsg))
+            {
+                log.Info("mcp list access denied: " + Trunc(listMsg));
+                listOutput = "";
+            }
+            else
+            {
+                log.Fatal("grok mcp list failed: " + Trunc(listMsg));
+                return false;
+            }
         }
 
         var summary = new StringBuilder();
         foreach (var ep in endpoints)
         {
-            if (!EnsureOne(ep, listOut, log, runner))
+            if (!EnsureOne(ep, listOutput, log, runner))
                 return false;
             summary.Append(ep.Name).Append('=').Append(ep.Url).Append(' ');
         }
@@ -55,9 +65,18 @@ public static class GrokMcpBootstrap
             });
             if (addRc != 0)
             {
-                log.Fatal($"mcp register failed for {ep.Name}: " + Trunc(addOut + addErr));
-                return false;
+                string addMsg = addOut + addErr;
+                if (LooksLikeAccessDenied(addMsg))
+                {
+                    log.Info($"mcp register {ep.Name} skipped: " + Trunc(addMsg));
+                }
+                else
+                {
+                    log.Fatal($"mcp register failed for {ep.Name}: " + Trunc(addMsg));
+                    return false;
+                }
             }
+            else
             log.Info($"mcp register: {ep.Name} -> {ep.Url}");
         }
         else
@@ -98,5 +117,15 @@ public static class GrokMcpBootstrap
     {
         string t = (text ?? "").Replace('\r', ' ').Replace('\n', ' ').Trim();
         return t.Length <= max ? t : t[..max] + "…";
+    }
+
+    /// <summary>Detect grok config I/O denied under LocalSystem (FR #150).</summary>
+    public static bool LooksLikeAccessDenied(string text)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+            return false;
+        return text.Contains("Access is denied", StringComparison.OrdinalIgnoreCase)
+               || text.Contains("Access Denied", StringComparison.OrdinalIgnoreCase)
+               || text.Contains("os error 5", StringComparison.OrdinalIgnoreCase);
     }
 }
