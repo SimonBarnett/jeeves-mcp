@@ -1,20 +1,85 @@
 {
-  "built": "2026-12-08T18:25:26.577Z",
+  "built": "2026-12-09T11:52:52.404Z",
   "nodes": [
+    {
+      "id": "skill:bobiverse-airc",
+      "type": "skill",
+      "title": "bobiverse-airc"
+    },
+    {
+      "id": "skill:bobiverse-airc-commands",
+      "type": "skill",
+      "title": "bobiverse-airc-commands"
+    },
+    {
+      "id": "skill:bobiverse-airc-troubleshooting",
+      "type": "skill",
+      "title": "bobiverse-airc-troubleshooting"
+    },
+    {
+      "id": "skill:bobiverse-bob",
+      "type": "skill",
+      "title": "bobiverse-bob"
+    },
+    {
+      "id": "skill:bobiverse-bob-commands",
+      "type": "skill",
+      "title": "bobiverse-bob-commands"
+    },
+    {
+      "id": "skill:bobiverse-bob-job-fr",
+      "type": "skill",
+      "title": "bobiverse-bob-job-fr"
+    },
+    {
+      "id": "skill:bobiverse-bob-job-irc",
+      "type": "skill",
+      "title": "bobiverse-bob-job-irc"
+    },
+    {
+      "id": "skill:bobiverse-bob-job-irc",
+      "type": "skill",
+      "title": "bobiverse-bob-job-irc"
+    },
+    {
+      "id": "skill:harvest-agent-skills",
+      "type": "skill",
+      "title": "harvest-agent-skills"
+    },
+    {
+      "id": "skill:bobiverse-bob-job-mrb",
+      "type": "skill",
+      "title": "bobiverse-bob-job-mrb"
+    },
+    {
+      "id": "skill:bobiverse-bob-job-uat",
+      "type": "skill",
+      "title": "bobiverse-bob-job-uat"
+    },
+    {
+      "id": "skill:bobiverse-bob-troubleshooting",
+      "type": "skill",
+      "title": "bobiverse-bob-troubleshooting"
+    },
+    {
+      "id": "skill:bobiverse-bob-worker",
+      "type": "skill",
+      "title": "bobiverse-bob-worker"
+    },
     {
       "id": "skill:bobiverse-build",
       "type": "skill",
       "title": "bobiverse-build"
     },
     {
+      "id": "skill:bobiverse-fleet-ops",
+      "type": "skill",
+      "title": "bobiverse-fleet-ops"
+    },
+    {
       "id": "skill:bobiverse-gitjobs",
       "type": "skill",
       "title": "bobiverse-gitjobs"
-    },
-    {
-      "id": "skill:harvest-agent-skills",
-      "type": "skill",
-      "title": "harvest-agent-skills"
     },
     {
       "id": "skill:bobiverse-jeeves",
@@ -72,6 +137,11 @@
       "title": "bobiverse-jeeves-agent-disk-starvation"
     },
     {
+      "id": "skill:bobiverse-jeeves-agent-ergo-link",
+      "type": "skill",
+      "title": "bobiverse-jeeves-agent-ergo-link"
+    },
+    {
       "id": "skill:bobiverse-jeeves-agent-fr-digest",
       "type": "skill",
       "title": "bobiverse-jeeves-agent-fr-digest"
@@ -107,6 +177,16 @@
       "title": "bobiverse-jeeves-agent-install"
     },
     {
+      "id": "skill:bobiverse-jeeves-agent-logs",
+      "type": "skill",
+      "title": "bobiverse-jeeves-agent-logs"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-agent-main-red",
+      "type": "skill",
+      "title": "bobiverse-jeeves-agent-main-red"
+    },
+    {
       "id": "skill:bobiverse-jeeves-agent-monitor",
       "type": "skill",
       "title": "bobiverse-jeeves-agent-monitor"
@@ -132,6 +212,11 @@
       "title": "bobiverse-jeeves-agent-seat-dispatch"
     },
     {
+      "id": "skill:bobiverse-jeeves-agent-seat-health",
+      "type": "skill",
+      "title": "bobiverse-jeeves-agent-seat-health"
+    },
+    {
       "id": "skill:bobiverse-jeeves-agent-seat-recycle",
       "type": "skill",
       "title": "bobiverse-jeeves-agent-seat-recycle"
@@ -145,6 +230,11 @@
       "id": "skill:bobiverse-jeeves-agent-web-routes",
       "type": "skill",
       "title": "bobiverse-jeeves-agent-web-routes"
+    },
+    {
+      "id": "skill:bobiverse-jeeves-agent-winrm",
+      "type": "skill",
+      "title": "bobiverse-jeeves-agent-winrm"
     },
     {
       "id": "skill:bobiverse-jeeves-build-monitor",
@@ -193,6 +283,26 @@
     }
   ],
   "edges": [
+    {
+      "from": "skill:bobiverse-bob-job-fr",
+      "to": "skill:bobiverse-bob-job-irc",
+      "rel": "depends_on"
+    },
+    {
+      "from": "skill:bobiverse-bob-job-irc",
+      "to": "skill:harvest-agent-skills",
+      "rel": "depends_on"
+    },
+    {
+      "from": "skill:bobiverse-bob-job-mrb",
+      "to": "skill:bobiverse-bob-job-irc",
+      "rel": "depends_on"
+    },
+    {
+      "from": "skill:bobiverse-bob-job-uat",
+      "to": "skill:bobiverse-bob-job-irc",
+      "rel": "depends_on"
+    },
     {
       "from": "skill:bobiverse-gitjobs",
       "to": "skill:harvest-agent-skills",
@@ -249,6 +359,11 @@
       "rel": "depends_on"
     },
     {
+      "from": "skill:bobiverse-jeeves-agent-ergo-link",
+      "to": "skill:bobiverse-jeeves-agent-monitor",
+      "rel": "depends_on"
+    },
+    {
       "from": "skill:bobiverse-jeeves-agent-fr-digest",
       "to": "skill:bobiverse-jeeves-monitor",
       "rel": "depends_on"
@@ -289,6 +404,16 @@
       "rel": "depends_on"
     },
     {
+      "from": "skill:bobiverse-jeeves-agent-logs",
+      "to": "skill:bobiverse-jeeves-agent-monitor",
+      "rel": "depends_on"
+    },
+    {
+      "from": "skill:bobiverse-jeeves-agent-main-red",
+      "to": "skill:bobiverse-jeeves-agent-build",
+      "rel": "depends_on"
+    },
+    {
       "from": "skill:bobiverse-jeeves-agent-mrb-gate",
       "to": "skill:bobiverse-jeeves-agent-fr-filing",
       "rel": "depends_on"
@@ -309,6 +434,11 @@
       "rel": "depends_on"
     },
     {
+      "from": "skill:bobiverse-jeeves-agent-seat-health",
+      "to": "skill:bobiverse-jeeves-agent-monitor",
+      "rel": "depends_on"
+    },
+    {
       "from": "skill:bobiverse-jeeves-agent-seat-recycle",
       "to": "skill:bobiverse-jeeves-agent-seat-dispatch",
       "rel": "depends_on"
@@ -320,6 +450,11 @@
     },
     {
       "from": "skill:bobiverse-jeeves-agent-web-routes",
+      "to": "skill:bobiverse-jeeves-agent-monitor",
+      "rel": "depends_on"
+    },
+    {
+      "from": "skill:bobiverse-jeeves-agent-winrm",
       "to": "skill:bobiverse-jeeves-agent-monitor",
       "rel": "depends_on"
     },
