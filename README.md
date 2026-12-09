@@ -21,8 +21,8 @@ Each process holds `Global\JeevesAgent-Monitor-<pid>`, so any number of agents c
 **Replaces (legacy):** `bob-worker --mode monitor` and the ad-hoc `j:` /
 `Start-Jeeves-Monitor` launcher — see `docs/legacy-monitor-start.md`.
 
-**MCP:** `https://jeeves.ntsa.uk` (skill DAG + read-only chair/ops),
-`https://plan.ntsa.uk` (plan / visionary skills), and `https://bob-mcp.ntsa.uk`
+**MCP:** `https://jeeves-mcp.ntsa.uk` (skill DAG + read-only chair/ops),
+`https://plan-mcp.ntsa.uk` (plan / visionary skills), and `https://bob-mcp.ntsa.uk`
 (bob skills). All three are registered and doctored at launcher start (FR-C).
 Host app: `apps/mcp-host` (see `docs/mcp-tools.md`).
 

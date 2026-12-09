@@ -31,8 +31,8 @@ Prefer token-free checks on the chair install first: `<ai root>\jeeves\scripts\T
 
 ## MCP
 
-- `https://jeeves.ntsa.uk/mcp` — catalog + read-only ops (always loaded by `JeevesAgent.exe`)
-- `https://plan.ntsa.uk/mcp` — plan / visionary skills (always loaded by `JeevesAgent.exe`)
+- `https://jeeves-mcp.ntsa.uk/mcp` — catalog + read-only ops (always loaded by `JeevesAgent.exe`)
+- `https://plan-mcp.ntsa.uk/mcp` — plan / visionary skills (always loaded by `JeevesAgent.exe`)
 - `https://bob-mcp.ntsa.uk/mcp` — Bob fleet skills (always loaded by `JeevesAgent.exe`)
 
 ## Cloud shop seats (FR #93 / FR #106)
