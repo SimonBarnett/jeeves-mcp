@@ -25,10 +25,11 @@ def test_mrb164_home_wires_site_frame_and_skill_groups() -> None:
 
 def test_mrb164_site_frame_fleet_nav_matches_bob_home() -> None:
     text = SITE_FRAME.read_text(encoding="utf-8-sig")
-    assert "bob.ntsa.uk/" in text
+    assert 'href="https://bob.ntsa.uk/" aria-label="Home"' in text
     assert "bob.ntsa.uk/downloads" in text
-    assert "jeeves-mcp.ntsa.uk" in text
+    assert "{props.host}" in text
     assert "ntsa-gut-logo.png" in text
+    assert "assets/nav/home.svg" in text
 
 
 def test_mrb164_public_origin_keeps_legacy_jeeves_host() -> None:
