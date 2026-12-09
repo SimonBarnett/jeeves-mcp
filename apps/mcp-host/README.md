@@ -1,6 +1,6 @@
-# Jeeves MCP host (`jeeves.ntsa.uk`)
+# Jeeves MCP host (`jeeves-mcp.ntsa.uk`)
 
-Amplify/Next app matching the `mcp.ntsa.uk` pattern: JSON-RPC **POST `/mcp`** (protocol `2024-11-05`).
+Amplify/Next app matching the `priority-mcp.ntsa.uk` pattern: JSON-RPC **POST `/mcp`** (protocol `2024-11-05`).
 
 ## Tools (Phase 0)
 

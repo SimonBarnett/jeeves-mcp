@@ -6,8 +6,8 @@ Pulled from LOCKED vision `docs/vision.md` (2026-11-24).
 
 Windows console app **`JeevesAgent.exe`** — monitoring agent launcher for the
 Bobiverse Jeeves chair. Public skill/MCP home: **`SimonBarnett/jeeves-mcp`**.
-Public MCP host: **`https://jeeves.ntsa.uk`**. Plan skills loaded from
-**`https://plan.ntsa.uk`**.
+Public MCP host: **`https://jeeves-mcp.ntsa.uk`**. Plan skills loaded from
+**`https://plan-mcp.ntsa.uk`**.
 
 ## Replaces
 
@@ -39,7 +39,7 @@ TipForm is not the product start definition.
 - Print or commit secrets.
 - Default-resume a previous grok session.
 
-## Phase 0 MCP (jeeves.ntsa.uk)
+## Phase 0 MCP (jeeves-mcp.ntsa.uk)
 
 - `list_catalog` / `get_skill` (skill DAG)
 - Read ops: health, queue snapshot, digest, idle seats

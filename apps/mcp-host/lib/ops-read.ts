@@ -1,5 +1,5 @@
 /**
- * Phase 0 read-only chair/ops tools for public jeeves.ntsa.uk MCP.
+ * Phase 0 read-only chair/ops tools for public jeeves-mcp.ntsa.uk MCP.
  * Unset JEEVES_CHAIR_READ_URL reads https://bob.ntsa.uk (report + digest).
  * Set it to "off" for the stub. A custom base still uses /api/mcp/*.
  * Never expose tokens in responses.
@@ -196,5 +196,5 @@ export function isMutateTool(name: string): boolean {
 }
 
 export function mutateRejectedMessage(): string {
-  return 'mutate tools require authenticated chair access; not available on public jeeves.ntsa.uk Phase 0';
+  return 'mutate tools require authenticated chair access; not available on public jeeves-mcp.ntsa.uk Phase 0';
 }
