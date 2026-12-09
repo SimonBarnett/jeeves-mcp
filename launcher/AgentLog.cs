@@ -1,6 +1,6 @@
-namespace JeevesAgent;
+﻿namespace JeevesAgent;
 
-/// <summary>Launcher logs under %LOCALAPPDATA%\JeevesAgent (FR-B #3).</summary>
+/// <summary>Launcher logs under %LOCALAPPDATA%\JeevesAgent (FR-B #3; jeeves-mcp#145 systemprofile guard).</summary>
 public sealed class AgentLog : IDisposable
 {
     public string LogDirectory { get; }
