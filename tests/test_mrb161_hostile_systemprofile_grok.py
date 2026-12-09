@@ -24,3 +24,15 @@ def test_mrb161_apply_system_profile_before_grok_launch():
     assert apply < grok_launch
     grok_launch_src = (ROOT / "launcher" / "GrokLaunch.cs").read_text(encoding="utf-8")
     assert "SeatHost.ResolveGrokCli" in grok_launch_src
+
+
+def test_mrb161_apply_before_grok_launch_plan_call():
+    program = PROGRAM.read_text(encoding="utf-8")
+    apply = program.index("AgentInteractiveProfile.ApplyIfSystemProfile(log)")
+    plan = program.index("GrokLaunch.Plan(")
+    assert apply < plan
+    dotnet_pin = ROOT / "launcher" / "Launcher.Tests" / "LauncherSystemProfileGrokTests.cs"
+    assert dotnet_pin.is_file()
+    assert "ResolveGrokCli_uses_userprofile_grok_bin_when_path_is_empty" in dotnet_pin.read_text(
+        encoding="utf-8"
+    )
