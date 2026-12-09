@@ -29,7 +29,10 @@ public class LauncherFr150Tests
 
     static AgentLog OpenLog(string workDir)
     {
-        Environment.SetEnvironmentVariable("LOCALAPPDATA", Path.Combine(workDir, "localappdata"));
+        Environment.SetEnvironmentVariable(
+            "LOCALAPPDATA",
+            Path.Combine(workDir, "localappdata"),
+            EnvironmentVariableTarget.Process);
         return new AgentLog();
     }
 
