@@ -41,8 +41,8 @@ public class LauncherFrCTests
   {
     var eps = GrokMcpCatalog.Required();
     Assert.Equal(3, eps.Count);
-    Assert.Contains(eps, e => e.Name == "jeeves" && e.Url.Contains("jeeves.ntsa.uk", StringComparison.OrdinalIgnoreCase));
-    Assert.Contains(eps, e => e.Name == "plan" && e.Url.Contains("plan.ntsa.uk", StringComparison.OrdinalIgnoreCase));
+    Assert.Contains(eps, e => e.Name == "jeeves" && e.Url.Contains("jeeves-mcp.ntsa.uk", StringComparison.OrdinalIgnoreCase));
+    Assert.Contains(eps, e => e.Name == "plan" && e.Url.Contains("plan-mcp.ntsa.uk", StringComparison.OrdinalIgnoreCase));
     Assert.Contains(eps, e => e.Name == "bob" && e.Url.Contains("bob-mcp.ntsa.uk", StringComparison.OrdinalIgnoreCase));
   }
 
@@ -81,7 +81,7 @@ public class LauncherFrCTests
     string dir = Path.Combine(Path.GetTempPath(), "ja-frc-plan-" + Guid.NewGuid().ToString("N"));
     Directory.CreateDirectory(dir);
     var fake = new FakeGrokMcpRunner();
-    fake.Handlers["mcp doctor plan"] = _ => (1, "handshake failed", "plan.ntsa.uk unreachable");
+    fake.Handlers["mcp doctor plan"] = _ => (1, "handshake failed", "plan-mcp.ntsa.uk unreachable");
     try
     {
       string logPath;
