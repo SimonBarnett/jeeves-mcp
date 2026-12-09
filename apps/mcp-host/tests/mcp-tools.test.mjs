@@ -1,5 +1,5 @@
 /**
- * FR-E #6: jeeves.ntsa.uk MCP catalog + read ops; no public mutate.
+ * FR-E #6: jeeves-mcp.ntsa.uk MCP catalog + read ops; no public mutate.
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -34,7 +34,7 @@ test('mcp exposes catalog + read ops tools', async () => {
 
 test('mutate tools are absent from tools/list', async () => {
   const { handleMcp } = await import('../lib/mcp.ts');
-  const res = await handleMcp({ jsonrpc: '2.0', id: 1, method: 'tools/list' }, 'https://jeeves.ntsa.uk');
+  const res = await handleMcp({ jsonrpc: '2.0', id: 1, method: 'tools/list' }, 'https://jeeves-mcp.ntsa.uk');
   const names = (res?.result?.tools || []).map((t) => t.name);
   assert.ok(!names.includes('chair_intervene'));
   assert.ok(!names.includes('queue_assign'));
@@ -49,7 +49,7 @@ test('mutate tool call rejects without auth', async () => {
       method: 'tools/call',
       params: { name: 'chair_intervene', arguments: {} },
     },
-    'https://jeeves.ntsa.uk',
+    'https://jeeves-mcp.ntsa.uk',
   );
   const text = JSON.stringify(res?.result || res);
   assert.match(text, /mutate/i);
@@ -66,7 +66,7 @@ test('read ops return Phase 0 stub when chair read is off', async () => {
       method: 'tools/call',
       params: { name: 'chair_health', arguments: {} },
     },
-    'https://jeeves.ntsa.uk',
+    'https://jeeves-mcp.ntsa.uk',
   );
   if (prev) process.env.JEEVES_CHAIR_READ_URL = prev;
   const payload = JSON.parse(res.result.content[0].text);
