@@ -1,9 +1,11 @@
 ---
 name: harvest-agent-skills
 description: >
-  CAST IRON: every issue, skill, and tool goes to Bob intake for
-  SimonBarnett/jeeves-mcp in the same turn. Use for harvest, honesty box,
-  or /harvest-agent-skills. Prefer scripts. Does not dispatch product builds.
+  CAST IRON: /harvest files issues, feature requests, skills, and tools
+  through Bob intake for SimonBarnett/jeeves-mcp in the same turn. When
+  other agent MCPs are loaded, /harvest also runs each of their harvest
+  skills. Use for harvest, honesty box, or /harvest-agent-skills. Prefer
+  scripts. Does not dispatch product builds.
 github: https://github.com/SimonBarnett/jeeves-mcp
 depends_on: []
 ---
@@ -19,9 +21,14 @@ depends_on: []
 
 ```powershell
 .\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/jeeves-mcp -Kind issue -Title "short title" -Body "what / where / evidence / fix"
+.\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/jeeves-mcp -Kind fr -Title "short title" -Body "goal / deliverable / test"
 .\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/jeeves-mcp -Kind skill -Title "skill: book name" -Body "trigger, steps, owner"
 .\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/jeeves-mcp -Kind issue -Title "tool: name" -Body "what the tool does, where it lives, gap or fix"
 ```
+
+## `/harvest` when several MCPs are loaded
+
+`/harvest` runs this skill. When bob-mcp, plan-mcp, or priority-mcp is also loaded, run each of those harvest skills in the same turn. Each filing uses that MCP's own `-Repo`. Do not stop after the first intake. This skill still files only `SimonBarnett/jeeves-mcp`.
 
 Then `.\scripts\Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/jeeves-mcp -Summary "..." -Lesson "..." -Flush`.
 
