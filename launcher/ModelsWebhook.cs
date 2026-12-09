@@ -35,6 +35,8 @@ public static class ModelsWebhook
                 continue;
             string model = StringOf(row, "model");
             string effort = StringOf(row, "effort").ToLowerInvariant();
+            if (effort.Length == 0)
+                effort = "low";
             string context = StringOf(row, "context");
             if (model.Length == 0)
                 throw new InvalidOperationException("Jeeves model is empty");
