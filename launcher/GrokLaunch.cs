@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Text;
 using System.Text.Json;
 
@@ -41,7 +41,7 @@ public static class GrokLaunch
                 return Path.GetFullPath(candidate);
         }
         string fallback = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            AgentPaths.ResolveLocalAppData(),
             "JeevesAgent",
             "work");
         Directory.CreateDirectory(fallback);

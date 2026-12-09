@@ -142,10 +142,7 @@ public static class Program
                       ?? Path.Combine(
                           Environment.GetEnvironmentVariable("BOB_HOME") ?? @"C:\ai\bob\home",
                           "inbound-transcript.log");
-        var stateBase = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) ?? "",
-            "JeevesAgent",
-            "monitor");
+        var stateBase = Path.Combine(AgentPaths.ResolveLocalAppData(), "JeevesAgent", "monitor");
         Directory.CreateDirectory(stateBase);
 
         Process? child = null;
