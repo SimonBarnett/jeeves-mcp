@@ -17,14 +17,27 @@ public static class GrokMcpBootstrap
 
         runner ??= new GrokMcpProcessRunner(grokExe);
 
+        // LocalSystem cannot write ~/.grok MCP config (os error 5). Seat GROK_CONFIG
+        // already injects mcp_servers; skip list/add/doctor noise under systemprofile.
+        if (AgentInteractiveProfile.IsRunningUnderSystemProfile())
+        {
+            var skip = new StringBuilder();
+            foreach (var ep in endpoints)
+                skip.Append(ep.Name).Append('=').Append(ep.Url).Append(' ');
+            log.Info("mcp summary: skipped-register (systemprofile; seat GROK_CONFIG has mcp_servers) "
+                     + skip.ToString().Trim());
+            return true;
+        }
+
+        // After ApplyIfSystemProfile, list/add should hit the interactive user's .grok.
         var (listRc, listOut, listErr) = WaitSpinner.Run(
             "mcp list",
             () => runner.Run(new[] { "mcp", "list" }));
         if (listRc != 0)
         {
-            // LocalSystem / ACL: list can Access Denied — do not abort seat start (same class as doctor).
+            // Still soft-fail: GROK_CONFIG mcp_servers on the seat covers register.
             log.Info("grok mcp list not ready: " + Trunc(listOut + listErr));
-            log.Info("mcp summary: skipped-register (list failed)");
+            log.Info("mcp summary: skipped-register (list failed; seat GROK_CONFIG has mcp_servers)");
             return true;
         }
 

@@ -55,6 +55,8 @@ public static class Program
         using (log)
         {
         log.Info("=== JeevesAgent start args: " + string.Join(' ', args));
+        // LocalSystem: point USERPROFILE at interactive user so grok MCP / seat use their .grok.
+        AgentInteractiveProfile.ApplyIfSystemProfile(log);
         ConsoleBranding.Apply(exeDir);
 
         if (!cli.Smoke && !cli.DryRun && !cli.PrintLaunchPlan)
