@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-fleet-ops",
+  "title": "bobiverse-fleet-ops",
+  "description": "Shared Bobiverse operations - fleet model, machine id rules, health checks, install/upgrade/rollback, safe hotpatch, privilege rules, test procedures and the known-failure table. Use for ANY work in a <ai root>\\jeeves, <ai root>\\bob or <ai root>\\airc directory, debugging a service, or /bobiverse-fleet-ops.",
+  "version": "1.0.0"
+}

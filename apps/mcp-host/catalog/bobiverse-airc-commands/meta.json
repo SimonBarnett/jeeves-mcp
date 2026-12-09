@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-airc-commands",
+  "title": "bobiverse-airc-commands",
+  "description": "Airc console command reference - PRIVMSG remote shell via {machine}_console, allowlist, safe diagnostics, staging scripts. Use when sending commands to a box through Airc.",
+  "version": "1.0.0"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-winrm",
+  "title": "bobiverse-jeeves-agent-winrm",
+  "description": "Jeeves agent: check and (only if missing) enable WinRM / PSRemoting on fleet Windows machines, one machine at a time. Read-only check first (service, listeners, firewall rules per profile, NIC profile, Test-WSMan local and from redqueen by IP and by name) with a saved before-state, minimal enable with a ROLLBACK.ps1, known fleet pitfalls (two-NIC MarchHare, stale DNS A record, walrus Public profile, Avast on joker, unreachable joker/newver, Ubuntu n/a), and the per-machine report. Use for \"can w",
+  "version": "1.0.0"
+}

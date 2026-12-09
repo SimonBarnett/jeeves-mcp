@@ -1,0 +1,6 @@
+{
+  "name": "bobiverse-jeeves-agent-logs",
+  "title": "bobiverse-jeeves-agent-logs",
+  "description": "Map where Jeeves logs live on walrus, give safe Tail/Select-String patterns, convert UTC stamps to Europe/London, and investigate stale stdout.log without reading NSSM env or credentials. Use for log locations, channel-sync greps, or /bobiverse-jeeves-agent-logs.",
+  "version": "1.0.0"
+}
