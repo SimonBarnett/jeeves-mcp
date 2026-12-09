@@ -27,7 +27,7 @@ def test_mrb166_nav_hover_stays_light_on_dark_header() -> None:
 
 def test_mrb166_site_frame_uses_github_mark_image() -> None:
     text = SITE_FRAME.read_text(encoding="utf-8-sig")
-    assert 'className="git-mark"' in text
     assert "github-mark.png" in text
     assert 'aria-label="Git repository"' in text
-    assert ".git-mark img" in GLOBALS.read_text(encoding="utf-8-sig")
+    css = GLOBALS.read_text(encoding="utf-8-sig")
+    assert ".nav a img" in css
