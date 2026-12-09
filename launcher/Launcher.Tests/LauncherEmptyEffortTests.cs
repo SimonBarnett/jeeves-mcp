@@ -3,6 +3,7 @@ using Xunit;
 
 namespace Launcher.Tests;
 
+[Collection("AgentPathsEnv")]
 public class LauncherEmptyEffortTests
 {
     [Fact]

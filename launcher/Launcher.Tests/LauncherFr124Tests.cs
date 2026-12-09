@@ -4,8 +4,26 @@ using Xunit;
 
 namespace Launcher.Tests;
 
+[Collection("AgentPathsEnv")]
 public class LauncherFr124Tests
 {
+    static void WithoutBobGrokOverrides(Action body)
+    {
+        string? prevM = Environment.GetEnvironmentVariable("BOB_GROK_MODEL");
+        string? prevE = Environment.GetEnvironmentVariable("BOB_GROK_EFFORT");
+        try
+        {
+            Environment.SetEnvironmentVariable("BOB_GROK_MODEL", null);
+            Environment.SetEnvironmentVariable("BOB_GROK_EFFORT", null);
+            body();
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("BOB_GROK_MODEL", prevM);
+            Environment.SetEnvironmentVariable("BOB_GROK_EFFORT", prevE);
+        }
+    }
+
     const string Fixture = """
         {"agents":[
           {"agent":"Plan","model":"grok-4.7","context":"256","effort":"medium"},
@@ -16,10 +34,13 @@ public class LauncherFr124Tests
     [Fact]
     public void Models_webhook_uses_jeeves_row_not_a_stale_effort()
     {
-        var w = ModelsWebhook.Parse(Fixture);
-        Assert.Equal("grok-4.7", w.Model);
-        Assert.Equal("low", w.Effort);
-        Assert.Equal(256_000, w.ContextTokens);
+        WithoutBobGrokOverrides(() =>
+        {
+            var w = ModelsWebhook.Parse(Fixture);
+            Assert.Equal("grok-4.7", w.Model);
+            Assert.Equal("low", w.Effort);
+            Assert.Equal(256_000, w.ContextTokens);
+        });
     }
 
     [Fact]
@@ -107,28 +128,31 @@ public class LauncherFr124Tests
     [Fact]
     public void Opening_screen_names_agent_version_and_start_params()
     {
-        string grokBin = WriteFakeGrokBin();
-        try
+        WithoutBobGrokOverrides(() =>
         {
-        var lines = ConsoleOpening.Lines(
-            "--root J:\\",
-            @"J:\",
-            "session-1",
-            Path.Combine(grokBin, "agent-host.exe"),
-            ModelsWebhook.Parse(Fixture),
-            GrokMcpCatalog.Required());
-        string text = string.Join("\n", lines);
-        Assert.Contains("Jeeves Agent", text, StringComparison.Ordinal);
-        Assert.Contains(ConsoleOpening.VersionText(), text, StringComparison.Ordinal);
-        Assert.Contains("runtime: .NET", text, StringComparison.Ordinal);
-        Assert.Contains("start: --root J:\\", text, StringComparison.Ordinal);
-        Assert.Contains("model: grok-4.7", text, StringComparison.Ordinal);
-        Assert.Contains("effort: low", text, StringComparison.Ordinal);
-        Assert.False(string.IsNullOrWhiteSpace(ConsoleOpening.VersionText()));
-        }
-        finally
-        {
-            try { Directory.Delete(grokBin, recursive: true); } catch { /* temp */ }
-        }
+            string grokBin = WriteFakeGrokBin();
+            try
+            {
+                var lines = ConsoleOpening.Lines(
+                    "--root J:\\",
+                    @"J:\",
+                    "session-1",
+                    Path.Combine(grokBin, "agent-host.exe"),
+                    ModelsWebhook.Parse(Fixture),
+                    GrokMcpCatalog.Required());
+                string text = string.Join("\n", lines);
+                Assert.Contains("Jeeves Agent", text, StringComparison.Ordinal);
+                Assert.Contains(ConsoleOpening.VersionText(), text, StringComparison.Ordinal);
+                Assert.Contains("runtime: .NET", text, StringComparison.Ordinal);
+                Assert.Contains("start: --root J:\\", text, StringComparison.Ordinal);
+                Assert.Contains("model: grok-4.7", text, StringComparison.Ordinal);
+                Assert.Contains("effort: low", text, StringComparison.Ordinal);
+                Assert.False(string.IsNullOrWhiteSpace(ConsoleOpening.VersionText()));
+            }
+            finally
+            {
+                try { Directory.Delete(grokBin, recursive: true); } catch { /* temp */ }
+            }
+        });
     }
 }

@@ -5,6 +5,7 @@ using Xunit;
 namespace Launcher.Tests;
 
 /// <summary>MRB #151 hostile gates for FR #150 access-denied non-fatal MCP bootstrap.</summary>
+[Collection("AgentPathsEnv")]
 public class LauncherMrb151Tests
 {
     sealed class FakeGrokMcpRunner : IGrokMcpRunner

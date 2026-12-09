@@ -4,6 +4,7 @@ using Xunit;
 
 namespace Launcher.Tests;
 
+[Collection("AgentPathsEnv")]
 public class LauncherMcpRegisterNonFatalTests
 {
     sealed class FakeGrokMcpRunner : IGrokMcpRunner
@@ -27,7 +28,10 @@ public class LauncherMcpRegisterNonFatalTests
 
     static AgentLog OpenLog(string workDir)
     {
-        Environment.SetEnvironmentVariable("LOCALAPPDATA", Path.Combine(workDir, "localappdata"));
+        Environment.SetEnvironmentVariable(
+            "LOCALAPPDATA",
+            Path.Combine(workDir, "localappdata"),
+            EnvironmentVariableTarget.Process);
         return new AgentLog();
     }
 
@@ -53,7 +57,7 @@ public class LauncherMcpRegisterNonFatalTests
             }
             string logText = File.ReadAllText(logPath, Encoding.UTF8);
             Assert.DoesNotContain("FATAL", logText, StringComparison.Ordinal);
-            Assert.Contains("mcp register jeeves not ready", logText, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("mcp register jeeves skipped", logText, StringComparison.OrdinalIgnoreCase);
             Assert.Contains("mcp summary:", logText, StringComparison.Ordinal);
         }
         finally
@@ -79,7 +83,7 @@ public class LauncherMcpRegisterNonFatalTests
             }
             string logText = File.ReadAllText(logPath, Encoding.UTF8);
             Assert.DoesNotContain("FATAL", logText, StringComparison.Ordinal);
-            Assert.Contains("grok mcp list not ready", logText, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("mcp list access denied", logText, StringComparison.OrdinalIgnoreCase);
         }
         finally
         {

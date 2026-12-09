@@ -4,6 +4,7 @@ using Xunit;
 
 namespace Launcher.Tests;
 
+[Collection("AgentPathsEnv")]
 public class LauncherFr150Tests
 {
     sealed class FakeGrokMcpRunner : IGrokMcpRunner
