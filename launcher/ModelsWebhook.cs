@@ -6,6 +6,7 @@ namespace JeevesAgent;
 public static class ModelsWebhook
 {
     public const string DefaultUrl = "https://bob.ntsa.uk/bob/v1/models";
+    public const string DefaultEffort = "low";
 
     public static JeevesWeights Load()
     {
@@ -38,6 +39,15 @@ public static class ModelsWebhook
             if (effort.Length == 0)
                 effort = "low";
             string context = StringOf(row, "context");
+            // Env overrides (tray ApplyWeightsLaunchEnv). Empty effort on live /models defaults to low.
+            string? envModel = Environment.GetEnvironmentVariable("BOB_GROK_MODEL");
+            string? envEffort = Environment.GetEnvironmentVariable("BOB_GROK_EFFORT");
+            if (!string.IsNullOrWhiteSpace(envModel))
+                model = envModel.Trim();
+            if (!string.IsNullOrWhiteSpace(envEffort))
+                effort = envEffort.Trim().ToLowerInvariant();
+            if (effort.Length == 0)
+                effort = DefaultEffort;
             if (model.Length == 0)
                 throw new InvalidOperationException("Jeeves model is empty");
             if (model.Any(c => char.IsWhiteSpace(c) || c is '"' or '\\'))

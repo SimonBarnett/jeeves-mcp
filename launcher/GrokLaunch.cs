@@ -96,22 +96,36 @@ public static class GrokLaunch
         };
         foreach (string a in plan.Arguments)
             psi.ArgumentList.Add(a);
-        string userSkills = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-            ".grok", "skills").Replace('\\', '/');
+        string userProfile = Environment.GetEnvironmentVariable("USERPROFILE")
+                             ?? Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)
+                             ?? "";
+        string userSkills = Path.Combine(userProfile, ".grok", "skills").Replace('\\', '/');
         string gitSkills = "C:/ai/jeeves-mcp/.grok/skills";
         psi.Environment["GROK_CONFIG"] = BuildGrokConfig(plan.Weights, userSkills, gitSkills);
+        // Keep child on the same interactive profile when parent was LocalSystem.
+        if (!string.IsNullOrWhiteSpace(userProfile) && !AgentPaths.IsSystemProfilePath(userProfile))
+            AgentInteractiveProfile.ApplyToProcessStartInfo(psi, userProfile);
         return psi;
     }
 
     public static string BuildGrokConfig(JeevesWeights? weights, string userSkills, string gitSkills)
     {
+        var mcp = new Dictionary<string, object>();
+        foreach (var ep in GrokMcpCatalog.Required())
+        {
+            mcp[ep.Name] = new Dictionary<string, object>
+            {
+                ["url"] = ep.Url,
+            };
+        }
         var root = new Dictionary<string, object>
         {
             ["skills"] = new Dictionary<string, object>
             {
                 ["ignore"] = new[] { userSkills, gitSkills },
             },
+            // Seat must see jeeves/plan/bob even when LocalSystem cannot `mcp add`.
+            ["mcp_servers"] = mcp,
         };
         if (weights is not null)
         {
