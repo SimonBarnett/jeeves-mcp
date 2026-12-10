@@ -37,7 +37,11 @@ public class LauncherMrb153Tests
             string logPath;
             using (var log = new AgentLog())
             {
-                Assert.False(GrokMcpBootstrap.EnsureAll("grok", log, runner: new FakeGrokMcpRunner()));
+                Assert.False(GrokMcpBootstrap.EnsureAll(
+                    "grok",
+                    log,
+                    runner: new FakeGrokMcpRunner(),
+                    enabledIds: new[] { "jeeves-mcp", "plan-mcp", "bob-mcp" }));
                 logPath = log.LogFile;
             }
 
