@@ -22,6 +22,17 @@ public static class GrokLaunch
     public const string MonitorBrief =
         "You are the Jeeves monitoring agent. Load skills from the MCP servers jeeves at https://jeeves-mcp.ntsa.uk/mcp, plan at https://plan-mcp.ntsa.uk/mcp, and bob at https://bob-mcp.ntsa.uk/mcp. Do not read skill files from git or from .grok/skills.";
 
+    public static string BriefFor(IReadOnlyList<string> enabledIds)
+    {
+        var eps = GrokMcpCatalog.Required(enabledIds);
+        string listed = eps.Count == 0
+            ? "none"
+            : string.Join(", ", eps.Select(ep => ep.Name + " at " + ep.Url));
+        return "You are the Jeeves monitoring agent. Load skills from the MCP servers "
+            + listed
+            + ". Do not read skill files from git or from .grok/skills.";
+    }
+
     public static string NewSessionId() => Guid.NewGuid().ToString("D");
 
     public static string ResolveMonitorCwd(string workDir)
@@ -76,7 +87,7 @@ public static class GrokLaunch
             args.Add(weights.Effort);
         }
         // Positional prompt keeps the session open. -p is single-turn and exits.
-        args.Add(MonitorBrief);
+        args.Add(weights?.EnabledMcps == null ? MonitorBrief : BriefFor(weights.EnabledMcps));
 
         string cmd = QuoteCmd(seatHost, args);
         return new GrokLaunchPlan(sessionId, grokCli, seatHost, args, cmd, weights);
@@ -111,7 +122,7 @@ public static class GrokLaunch
     public static string BuildGrokConfig(JeevesWeights? weights, string userSkills, string gitSkills)
     {
         var mcp = new Dictionary<string, object>();
-        foreach (var ep in GrokMcpCatalog.Required())
+        foreach (var ep in GrokMcpCatalog.Required(weights?.EnabledMcps))
         {
             mcp[ep.Name] = new Dictionary<string, object>
             {

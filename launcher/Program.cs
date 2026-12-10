@@ -126,7 +126,7 @@ public static class Program
                      plan.SessionId,
                      plan.GrokExe,
                      weights,
-                     GrokMcpCatalog.Required()))
+                     GrokMcpCatalog.Required(weights.EnabledMcps)))
             log.Info(line);
 
         if (cli.Smoke)
@@ -135,7 +135,7 @@ public static class Program
             return 0;
         }
 
-        if (!GrokMcpBootstrap.EnsureAll(plan.GrokCli, log, dryRun: cli.DryRun || cli.PrintLaunchPlan))
+        if (!GrokMcpBootstrap.EnsureAll(plan.GrokCli, log, dryRun: cli.DryRun || cli.PrintLaunchPlan, enabledIds: weights.EnabledMcps))
             return 1;
 
         if (cli.PrintLaunchPlan || cli.DryRun)
