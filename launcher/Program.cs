@@ -101,7 +101,7 @@ public static class Program
 
         if (!cli.SkipRepoSync)
         {
-            var sync = WaitSpinner.Run("repo-sync", () => RepoSync.TryFastForward(root, log));
+            var sync = RepoSync.TryFastForward(root, log);
             log.Info($"repo-sync: attempted={sync.Attempted} updated={sync.Updated} {sync.Detail}");
         }
 

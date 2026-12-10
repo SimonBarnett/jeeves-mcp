@@ -73,10 +73,12 @@ public static class GrokMcpBootstrap
 
         if (!registered)
         {
-            var (addRc, addOut, addErr) = runner.Run(new[]
-            {
-                "mcp", "add", "--transport", "http", ep.Name, ep.Url,
-            });
+            var (addRc, addOut, addErr) = WaitSpinner.Run(
+                "mcp " + ep.Name,
+                () => runner.Run(new[]
+                {
+                    "mcp", "add", "--transport", "http", ep.Name, ep.Url,
+                }));
             if (addRc != 0)
             {
                 string addMsg = addOut + addErr;

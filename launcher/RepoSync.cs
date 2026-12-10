@@ -38,6 +38,12 @@ public static class RepoSync
 
     static string RunGit(string cwd, TimeSpan timeout, params string[] args)
     {
+        string label = "git " + (args.Length > 0 ? args[0] : "git");
+        return WaitSpinner.Run(label, () => RunGitCore(cwd, timeout, args));
+    }
+
+    static string RunGitCore(string cwd, TimeSpan timeout, string[] args)
+    {
         var psi = new ProcessStartInfo
         {
             FileName = "git",
@@ -58,6 +64,12 @@ public static class RepoSync
     }
 
     static int RunGitExit(string cwd, TimeSpan timeout, params string[] args)
+    {
+        string label = "git " + (args.Length > 0 ? args[0] : "git");
+        return WaitSpinner.Run(label, () => RunGitExitCore(cwd, timeout, args));
+    }
+
+    static int RunGitExitCore(string cwd, TimeSpan timeout, string[] args)
     {
         var psi = new ProcessStartInfo
         {
