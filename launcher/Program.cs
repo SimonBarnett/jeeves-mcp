@@ -58,6 +58,7 @@ public static class Program
         // LocalSystem: point USERPROFILE at interactive user so grok MCP / seat use their .grok.
         AgentInteractiveProfile.ApplyIfSystemProfile(log);
         ConsoleBranding.Apply(exeDir);
+        Console.WriteLine(ConsoleOpening.Title());
 
         if (!cli.Smoke && !cli.DryRun && !cli.PrintLaunchPlan)
         {
@@ -120,6 +121,10 @@ public static class Program
 
         log.Info($"session-id={plan.SessionId}");
         log.Info($"grok-plan: {plan.CommandLine}");
+        var mcps = GrokMcpCatalog.Required(weights.EnabledMcps);
+        if (mcps.Count == 0) Console.WriteLine("MCP none");
+        foreach (var ep in mcps)
+            Console.WriteLine("MCP " + ep.Name + " " + ep.Url);
         foreach (string line in ConsoleOpening.Lines(
                      string.Join(' ', args),
                      root,
@@ -153,17 +158,10 @@ public static class Program
 
     static int LaunchWithLifecycle(GrokLaunchPlan plan, AgentLog log)
     {
-        var inbound = Environment.GetEnvironmentVariable("BOB_INBOUND_TRANSCRIPT")
-                      ?? Path.Combine(
-                          Environment.GetEnvironmentVariable("BOB_HOME") ?? @"C:\ai\bob\home",
-                          "inbound-transcript.log");
-        var stateBase = Path.Combine(AgentPaths.JeevesAgentRoot(), "monitor");
-        Directory.CreateDirectory(stateBase);
-
         Process? child = null;
         try
         {
-            var psi = GrokLaunch.ToStartInfo(plan, redirectStdin: true);
+            var psi = GrokLaunch.ToStartInfo(plan, redirectStdin: false);
             child = Process.Start(psi);
             if (child is null)
             {
@@ -171,21 +169,8 @@ public static class Program
                 return 1;
             }
 
-            log.Info($"child pid={child.Id}");
-            // Leave stdout and stderr on the console so the seat window shows the turn.
-            var stdin = child.StandardInput;
-            var lifeCts = new CancellationTokenSource();
-            var life = new AgentLifecycle(
-                stdin,
-                () => inbound,
-                () => stateBase,
-                EmptySeatLoad,
-                () => child);
-            var lifeTask = life.RunAsync(lifeCts.Token);
-
+            log.Info($"child pid={child.Id} console=same");
             child.WaitForExit();
-            lifeCts.Cancel();
-            try { lifeTask.Wait(TimeSpan.FromSeconds(5)); } catch { /* shutting down */ }
             return child.ExitCode;
         }
         catch (Exception ex)
