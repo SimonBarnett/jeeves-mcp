@@ -7,16 +7,32 @@ public static class GrokMcpCatalog
     public const string PlanName = "plan";
     public const string BobName = "bob";
 
-    public const string DefaultJeevesUrl = "https://jeeves.ntsa.uk/mcp";
-    public const string DefaultPlanUrl = "https://plan.ntsa.uk/mcp";
+    public const string DefaultJeevesUrl = "https://jeeves-mcp.ntsa.uk/mcp";
+    public const string DefaultPlanUrl = "https://plan-mcp.ntsa.uk/mcp";
     public const string DefaultBobUrl = "https://bob-mcp.ntsa.uk/mcp";
 
-    public static IReadOnlyList<McpEndpoint> Required() =>
-    [
-        new(JeevesName, ResolveUrl("JEEVES_AGENT_MCP_JEEVES_URL", DefaultJeevesUrl)),
-        new(PlanName, ResolveUrl("JEEVES_AGENT_MCP_PLAN_URL", DefaultPlanUrl)),
-        new(BobName, ResolveUrl("JEEVES_AGENT_MCP_BOB_URL", DefaultBobUrl)),
-    ];
+    public static IReadOnlyList<McpEndpoint> Required() => Required(null);
+
+    /// <summary>Null keeps jeeves, plan, and bob. A list keeps only those weights ids.</summary>
+    public static IReadOnlyList<McpEndpoint> Required(IReadOnlyList<string>? enabledIds)
+    {
+        var all = new List<McpEndpoint>
+        {
+            new(JeevesName, ResolveUrl("JEEVES_AGENT_MCP_JEEVES_URL", DefaultJeevesUrl)),
+            new(PlanName, ResolveUrl("JEEVES_AGENT_MCP_PLAN_URL", DefaultPlanUrl)),
+            new(BobName, ResolveUrl("JEEVES_AGENT_MCP_BOB_URL", DefaultBobUrl)),
+        };
+        if (enabledIds == null) return all;
+        var on = new HashSet<string>(enabledIds, StringComparer.OrdinalIgnoreCase);
+        var picked = new List<McpEndpoint>();
+        if (on.Contains("jeeves-mcp")) picked.Add(all[0]);
+        if (on.Contains("plan-mcp")) picked.Add(all[1]);
+        if (on.Contains("bob-mcp")) picked.Add(all[2]);
+        if (on.Contains("priority-mcp")
+            && Bobiverse.AgentBase.BaseAgent.McpHosts.TryGetValue("priority-mcp", out string? priorityUrl))
+            picked.Add(new McpEndpoint("priority", priorityUrl));
+        return picked;
+    }
 
     static string ResolveUrl(string envName, string fallback)
     {

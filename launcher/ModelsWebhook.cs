@@ -30,15 +30,15 @@ public static class ModelsWebhook
             || agents.ValueKind != JsonValueKind.Array)
             throw new InvalidOperationException("models webhook has no agents array");
 
-        foreach (JsonElement row in agents.EnumerateArray())
+        var found = Bobiverse.AgentBase.BaseAgent.Parse(json, "Jeeves");
+        if (found == null)
+            throw new InvalidOperationException("models webhook has no Jeeves row");
         {
-            if (!StringOf(row, "agent").Equals("Jeeves", StringComparison.OrdinalIgnoreCase))
-                continue;
-            string model = StringOf(row, "model");
-            string effort = StringOf(row, "effort").ToLowerInvariant();
+            string model = found.Model;
+            string effort = found.Effort.ToLowerInvariant();
             if (effort.Length == 0)
                 effort = "low";
-            string context = StringOf(row, "context");
+            string context = found.Context;
             // Env overrides (tray ApplyWeightsLaunchEnv). Empty effort on live /models defaults to low.
             string? envModel = Environment.GetEnvironmentVariable("BOB_GROK_MODEL");
             string? envEffort = Environment.GetEnvironmentVariable("BOB_GROK_EFFORT");
@@ -54,10 +54,8 @@ public static class ModelsWebhook
                 throw new InvalidOperationException("Jeeves model has unsafe characters");
             if (effort is not ("low" or "medium" or "high"))
                 throw new InvalidOperationException("Jeeves effort must be low, medium, or high (got '" + effort + "')");
-            return new JeevesWeights(model, effort, context, ContextTokens(context));
+            return new JeevesWeights(model, effort, context, ContextTokens(context), found.EnabledMcps);
         }
-
-        throw new InvalidOperationException("models webhook has no Jeeves row");
     }
 
     public static int ContextTokens(string label)
