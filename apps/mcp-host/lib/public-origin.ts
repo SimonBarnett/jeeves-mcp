@@ -1,5 +1,20 @@
-const DEFAULT_ORIGIN = 'https://jeeves.ntsa.uk';
-const EXACT_HOSTS = new Set(['jeeves.ntsa.uk']);
+const DEFAULT_ORIGIN = 'https://jeeves-mcp.ntsa.uk';
+/** Canonical jeeves-mcp host; legacy jeeves.ntsa.uk kept for dual-DNS redirects. */
+const EXACT_HOSTS = new Set(['jeeves-mcp.ntsa.uk', 'jeeves.ntsa.uk']);
+const LEGACY_HOST = 'jeeves.ntsa.uk';
+
+function canonicalizeOrigin(origin: string): string {
+  try {
+    const url = new URL(origin);
+    if (url.hostname === LEGACY_HOST) {
+      url.hostname = 'jeeves-mcp.ntsa.uk';
+      return url.origin;
+    }
+  } catch {
+    /* keep */
+  }
+  return origin;
+}
 
 function firstToken(value: string | null | undefined): string {
   return (value || '').split(',')[0].trim();
@@ -15,7 +30,7 @@ export function catalogPublicOrigin(opts?: {
   if (fromEnv) {
     try {
       const url = new URL(fromEnv);
-      if (!url.username && !url.password) return url.origin;
+      if (!url.username && !url.password) return canonicalizeOrigin(url.origin);
     } catch {
       /* fall through */
     }
@@ -48,5 +63,5 @@ export function catalogPublicOrigin(opts?: {
     scheme = local ? 'http' : 'https';
   }
   if (port && local) return `${scheme}://${hostname}:${port}`;
-  return `${scheme}://${hostname}`;
+  return canonicalizeOrigin(`${scheme}://${hostname}`);
 }

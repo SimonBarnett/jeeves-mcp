@@ -1,5 +1,5 @@
 /**
- * Copy .grok/skills into apps/mcp-host/catalog and build data/dag.json (mcp.ntsa.uk pattern).
+ * Copy .grok/skills into apps/mcp-host/catalog and build data/dag.json (priority-mcp.ntsa.uk pattern).
  */
 import fs from 'node:fs';
 import path from 'node:path';

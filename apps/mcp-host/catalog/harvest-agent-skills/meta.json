@@ -1,6 +1,6 @@
 {
   "name": "harvest-agent-skills",
   "title": "harvest-agent-skills",
-  "description": "CAST IRON: every issue, skill, and tool goes to Bob intake for SimonBarnett/jeeves-mcp in the same turn. Use for harvest, honesty box, or /harvest-agent-skills. Prefer scripts. Does not dispatch product builds.",
+  "description": "CAST IRON: /harvest files issues, feature requests, skills, and tools through Bob intake for SimonBarnett/jeeves-mcp in the same turn. When other agent MCPs are loaded, /harvest also runs each of their harvest skills. Use for harvest, honesty box, or /harvest-agent-skills. Prefer scripts. Does not dispatch product builds.",
   "version": "1.0.0"
 }

@@ -1,4 +1,4 @@
-# Jeeves MCP tools (`https://jeeves.ntsa.uk/mcp`)
+# Jeeves MCP tools (`https://jeeves-mcp.ntsa.uk/mcp`)
 
 Protocol: **JSON-RPC 2.0**, MCP version **2024-11-05**, one POST per request.
 
@@ -30,4 +30,4 @@ Mutate tools (`chair_intervene`, `queue_assign`, `digest_ack`, etc.) are **not**
 cd apps/mcp-host && npm run sync-catalog && npm test
 ```
 
-GET `https://jeeves.ntsa.uk/mcp` returns the public tool name list for probes.
+GET `https://jeeves-mcp.ntsa.uk/mcp` returns the public tool name list for probes.

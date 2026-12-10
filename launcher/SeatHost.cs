@@ -24,7 +24,26 @@ public static class SeatHost
         if (onPath is not null)
             return onPath;
 
+        // LocalSystem PATH has no user grok. After ApplyIfSystemProfile, USERPROFILE
+        // is the interactive user; grok lives in that profile's .grok\bin.
+        string? inProfile = GrokBesideUserProfile(name);
+        if (inProfile is not null)
+            return inProfile;
+
         return name;
+    }
+
+    /// <summary>%USERPROFILE%\.grok\bin\&lt;grok&gt;.exe when the process PATH is the system account.</summary>
+    public static string? GrokBesideUserProfile(string exe)
+    {
+        string? profile = Environment.GetEnvironmentVariable("USERPROFILE");
+        if (string.IsNullOrWhiteSpace(profile) || AgentPaths.IsSystemProfilePath(profile))
+            return null;
+        string leaf = exe;
+        if (!leaf.EndsWith(".exe", StringComparison.OrdinalIgnoreCase))
+            leaf += ".exe";
+        string full = Path.Combine(profile, ".grok", "bin", leaf);
+        return File.Exists(full) ? Path.GetFullPath(full) : null;
     }
 
     /// <summary>Seat process image: JEEVES_AGENT_DOTNET_HOST, else agent-host.exe beside grok.</summary>

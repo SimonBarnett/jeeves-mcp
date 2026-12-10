@@ -1,9 +1,11 @@
 ---
 name: harvest-agent-skills
 description: >
-  CAST IRON: every issue, skill, and tool goes to Bob intake for
-  SimonBarnett/jeeves-mcp in the same turn. Use for harvest, honesty box,
-  or /harvest-agent-skills. Prefer scripts. Does not dispatch product builds.
+  CAST IRON: /harvest files issues, feature requests, skills, and tools
+  through Bob intake for SimonBarnett/jeeves-mcp in the same turn. When
+  other agent MCPs are loaded, /harvest also runs each of their harvest
+  skills. Use for harvest, honesty box, or /harvest-agent-skills. Prefer
+  scripts. Does not dispatch product builds.
 github: https://github.com/SimonBarnett/jeeves-mcp
 depends_on: []
 ---
@@ -19,9 +21,14 @@ depends_on: []
 
 ```powershell
 .\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/jeeves-mcp -Kind issue -Title "short title" -Body "what / where / evidence / fix"
+.\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/jeeves-mcp -Kind fr -Title "short title" -Body "goal / deliverable / test"
 .\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/jeeves-mcp -Kind skill -Title "skill: book name" -Body "trigger, steps, owner"
 .\scripts\Report-BobiverseIntakeIssue.ps1 -Repo SimonBarnett/jeeves-mcp -Kind issue -Title "tool: name" -Body "what the tool does, where it lives, gap or fix"
 ```
+
+## `/harvest` when several MCPs are loaded
+
+`/harvest` runs this skill. When bob-mcp, plan-mcp, or priority-mcp is also loaded, run each of those harvest skills in the same turn. Each filing uses that MCP's own `-Repo`. Do not stop after the first intake. This skill still files only `SimonBarnett/jeeves-mcp`.
 
 Then `.\scripts\Invoke-BobiverseHarvest.ps1 -Repo SimonBarnett/jeeves-mcp -Summary "..." -Lesson "..." -Flush`.
 
@@ -91,4 +98,6 @@ Deterministic `ircJeeves` chair code stays a product change on `SimonBarnett/bob
 - Do not !assign a row labeled hold, and do not !assign an fr-digest parent (#14095).
 <!-- harvest-tip:intake-in_ens_818dda130e46 -->
 - When idle_seats writes !assign for a row labeled fr-digest after #14095 is CLOSED COMPLETED, file a new regression FR. The hold-gate PR #14106 does not cover fr-digest. Do not add label hold to the digest parent. Idempotency idle-seats-fr-digest-14062-20261208 intake in_861bb0b8d46b424a.
+<!-- harvest-tip:intake-in_ens_bfadacdade94 -->
+- When GrokMcpCatalog hostnames change, pin AGENTS/README/functional-spec register line on the same tip (test_mrb154_hostile_standard_mcp_hosts.py).
 <!-- harvest-lessons-eof -->

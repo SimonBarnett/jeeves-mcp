@@ -16,7 +16,7 @@ const CATALOG_TOOLS = [
   {
     name: 'list_catalog',
     description:
-      'List Jeeves Agent skills published on jeeves.ntsa.uk. Skills live under .grok/skills and sync into catalog/. No secrets; markdown only.',
+      'List Jeeves Agent skills published on jeeves-mcp.ntsa.uk. Skills live under .grok/skills and sync into catalog/. No secrets; markdown only.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
   },
   {
@@ -95,7 +95,7 @@ async function callTool(
     if (!hasBearerAuth(authHeader)) {
       return { isError: true, ...textResult(mutateRejectedMessage()) };
     }
-    return { isError: true, ...textResult('authenticated mutate is not enabled on public jeeves.ntsa.uk Phase 0') };
+    return { isError: true, ...textResult('authenticated mutate is not enabled on public jeeves-mcp.ntsa.uk Phase 0') };
   }
 
   const a = args || {};
