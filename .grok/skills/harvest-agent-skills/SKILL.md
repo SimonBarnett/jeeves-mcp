@@ -100,4 +100,6 @@ Deterministic `ircJeeves` chair code stays a product change on `SimonBarnett/bob
 - When idle_seats writes !assign for a row labeled fr-digest after #14095 is CLOSED COMPLETED, file a new regression FR. The hold-gate PR #14106 does not cover fr-digest. Do not add label hold to the digest parent. Idempotency idle-seats-fr-digest-14062-20261208 intake in_861bb0b8d46b424a.
 <!-- harvest-tip:intake-in_ens_bfadacdade94 -->
 - When GrokMcpCatalog hostnames change, pin AGENTS/README/functional-spec register line on the same tip (test_mrb154_hostile_standard_mcp_hosts.py).
+<!-- harvest-tip:intake-in_ens_4aa9bec32142 -->
+- When GrokMcpCatalog.Required(null) is empty, update EnsureAll hostile tests to pass explicit enabledIds.
 <!-- harvest-lessons-eof -->
