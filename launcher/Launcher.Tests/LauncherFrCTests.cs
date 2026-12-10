@@ -39,7 +39,8 @@ public class LauncherFrCTests
     [Fact]
     public void Catalog_lists_jeeves_plan_and_bob_urls()
   {
-    var eps = GrokMcpCatalog.Required();
+    var eps = GrokMcpCatalog.Required(new[] { "jeeves-mcp", "plan-mcp", "bob-mcp" });
+    Assert.Empty(GrokMcpCatalog.Required());
     Assert.Equal(3, eps.Count);
     Assert.Contains(eps, e => e.Name == "jeeves" && e.Url.Contains("jeeves-mcp.ntsa.uk", StringComparison.OrdinalIgnoreCase));
     Assert.Contains(eps, e => e.Name == "plan" && e.Url.Contains("plan-mcp.ntsa.uk", StringComparison.OrdinalIgnoreCase));
@@ -57,7 +58,7 @@ public class LauncherFrCTests
       string logPath;
       using (var log = OpenLog(dir))
       {
-        Assert.True(GrokMcpBootstrap.EnsureAll("grok", log, dryRun: false, runner: fake));
+        Assert.True(GrokMcpBootstrap.EnsureAll("grok", log, dryRun: false, runner: fake, enabledIds: new[] { "jeeves-mcp", "plan-mcp", "bob-mcp" }));
         logPath = log.LogFile;
       }
       Assert.Contains("mcp list", fake.Calls);
@@ -87,7 +88,7 @@ public class LauncherFrCTests
       string logPath;
       using (var log = OpenLog(dir))
       {
-        Assert.True(GrokMcpBootstrap.EnsureAll("grok", log, runner: fake));
+        Assert.True(GrokMcpBootstrap.EnsureAll("grok", log, runner: fake, enabledIds: new[] { "jeeves-mcp", "plan-mcp", "bob-mcp" }));
         logPath = log.LogFile;
       }
       string logText = ReadClosedLog(logPath);
@@ -113,7 +114,7 @@ public class LauncherFrCTests
       string logPath;
       using (var log = OpenLog(dir))
       {
-        Assert.True(GrokMcpBootstrap.EnsureAll("grok", log, runner: fake));
+        Assert.True(GrokMcpBootstrap.EnsureAll("grok", log, runner: fake, enabledIds: new[] { "jeeves-mcp", "plan-mcp", "bob-mcp" }));
         logPath = log.LogFile;
       }
       string logText = ReadClosedLog(logPath);
@@ -138,7 +139,7 @@ public class LauncherFrCTests
             string logPath;
             using (var log = OpenLog(dir))
             {
-                Assert.True(GrokMcpBootstrap.EnsureAll("grok", log, dryRun: true, runner: fake));
+                Assert.True(GrokMcpBootstrap.EnsureAll("grok", log, dryRun: true, runner: fake, enabledIds: new[] { "jeeves-mcp", "plan-mcp", "bob-mcp" }));
                 logPath = log.LogFile;
             }
             Assert.Empty(fake.Calls);
@@ -161,13 +162,13 @@ public class LauncherFrCTests
     Directory.CreateDirectory(dir);
     var fake = new FakeGrokMcpRunner();
     var sb = new StringBuilder();
-    foreach (var ep in GrokMcpCatalog.Required())
+    foreach (var ep in GrokMcpCatalog.Required(new[] { "jeeves-mcp", "plan-mcp", "bob-mcp" }))
       sb.AppendLine($"{ep.Name}: {ep.Url}");
     fake.Handlers["mcp list"] = _ => (0, sb.ToString(), "");
     try
     {
       using var log = OpenLog(dir);
-      Assert.True(GrokMcpBootstrap.EnsureAll("grok", log, runner: fake));
+      Assert.True(GrokMcpBootstrap.EnsureAll("grok", log, runner: fake, enabledIds: new[] { "jeeves-mcp", "plan-mcp", "bob-mcp" }));
       Assert.DoesNotContain(fake.Calls, c => c.StartsWith("mcp add ", StringComparison.Ordinal));
       Assert.Equal(3, fake.Calls.Count(c => c.StartsWith("mcp doctor ", StringComparison.Ordinal)));
     }

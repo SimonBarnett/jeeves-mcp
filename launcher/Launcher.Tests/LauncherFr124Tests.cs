@@ -74,7 +74,7 @@ public class LauncherFr124Tests
             Assert.Contains("grok-4.7", plan.Arguments);
             Assert.Contains("--reasoning-effort", plan.Arguments);
             Assert.Contains("low", plan.Arguments);
-            Assert.Equal(GrokLaunch.MonitorBrief, plan.Arguments[^1]);
+            Assert.Equal(GrokLaunch.BriefFor(Array.Empty<string>()), plan.Arguments[^1]);
             Assert.EndsWith("agent-host.exe", plan.SeatHostExe, StringComparison.OrdinalIgnoreCase);
             Assert.DoesNotContain("node.exe", plan.SeatHostExe, StringComparison.OrdinalIgnoreCase);
             Assert.DoesNotContain("xai-grok-agent-host", plan.CommandLine, StringComparison.Ordinal);

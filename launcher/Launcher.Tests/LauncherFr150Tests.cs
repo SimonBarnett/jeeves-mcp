@@ -52,7 +52,7 @@ public class LauncherFr150Tests
             string logPath;
             using (var log = OpenLog(dir))
             {
-                Assert.True(GrokMcpBootstrap.EnsureAll("grok", log, runner: fake));
+                Assert.True(GrokMcpBootstrap.EnsureAll("grok", log, runner: fake, enabledIds: new[] { "jeeves-mcp", "plan-mcp", "bob-mcp" }));
                 logPath = log.LogFile;
             }
             string logText = ReadClosedLog(logPath);
@@ -72,7 +72,7 @@ public class LauncherFr150Tests
         string dir = Path.Combine(Path.GetTempPath(), "ja-fr150-reg-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(dir);
         var fake = new FakeGrokMcpRunner();
-        foreach (var ep in GrokMcpCatalog.Required())
+        foreach (var ep in GrokMcpCatalog.Required(new[] { "jeeves-mcp", "plan-mcp", "bob-mcp" }))
         {
             string addKey = $"mcp add --transport http {ep.Name} {ep.Url}";
             fake.Handlers[addKey] = _ => (1, "", "Error: Access is denied. (os error 5)");
@@ -82,7 +82,7 @@ public class LauncherFr150Tests
             string logPath;
             using (var log = OpenLog(dir))
             {
-                Assert.True(GrokMcpBootstrap.EnsureAll("grok", log, runner: fake));
+                Assert.True(GrokMcpBootstrap.EnsureAll("grok", log, runner: fake, enabledIds: new[] { "jeeves-mcp", "plan-mcp", "bob-mcp" }));
                 logPath = log.LogFile;
             }
             string logText = ReadClosedLog(logPath);
