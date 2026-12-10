@@ -12,11 +12,14 @@ beside the exe, `--smoke` / `--dry-run`, logs under
 (`ApplicationIcon`) for tray/vendor consumers; optional `jeeves-butler.ico`
 beside the exe still sets the console window icon.
 
-**FR-H lifecycle (in-process):** tails `inbound-transcript.log` at 1s for
-`worker ready` / `DONE` / `!bored` and writes `PUSH …` wakes to the Grok session
-stdin (replaces ad-hoc `watch_bored_push_notify.ps1` once FR-B wires the child).
-Each process holds `Global\JeevesAgent-Monitor-<pid>`, so any number of agents can run. The same mutex name still refuses a second acquire. Hermetic gate:
-`JeevesAgent.exe --self-test-lifecycle`.
+**FR-H lifecycle:** `AgentLifecycle` tails `inbound-transcript.log` at 1s for
+`worker ready` / `DONE` / `!bored` and writes `PUSH …` wakes to session stdin.
+Hermetic gate: `JeevesAgent.exe --self-test-lifecycle` (does not start a live
+grok child). **Live start (PR #181):** `LaunchWithLifecycle` runs the grok child
+in the **same console** and waits for exit; it does not yet compose
+`AgentLifecycle` on that path. Each process holds
+`Global\JeevesAgent-Monitor-<pid>`; the same mutex name still refuses a second
+acquire.
 
 **Replaces (legacy):** `bob-worker --mode monitor` and the ad-hoc `j:` /
 `Start-Jeeves-Monitor` launcher — see `docs/legacy-monitor-start.md`.
