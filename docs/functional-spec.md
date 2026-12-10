@@ -26,8 +26,11 @@ TipForm is not the product start definition.
 3. Register MCP servers: `jeeves-mcp.ntsa.uk`, `plan-mcp.ntsa.uk`, and `bob-mcp.ntsa.uk` (all required; log and continue if a doctor handshake is not ready).
 4. Set console/window butler icon (`jeeves-butler.ico`).
 5. Start Grok with a **new** session id every launch.
-6. **FR-H:** in-process 1s tail of inbound-transcript pushes READY/DONE/!bored
-   to session stdin; one mutex per process so any number of agents can run; hang recycle on child exit (no AgentIrc).
+6. **FR-H:** `AgentLifecycle` 1s tail of inbound-transcript pushes
+   READY/DONE/!bored to session stdin (hermetic `--self-test-lifecycle`).
+   Live `LaunchWithLifecycle` (PR #181) starts grok in the same console and
+   waits for exit without composing `AgentLifecycle` yet. One mutex per process;
+   hang recycle when lifecycle runs (no AgentIrc).
 7. Prefer token-free monitor checks; file agent issues to `jeeves-mcp`;
    file deterministic chair FRs to `bobiverse`.
 
