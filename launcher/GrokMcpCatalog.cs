@@ -13,7 +13,7 @@ public static class GrokMcpCatalog
 
     public static IReadOnlyList<McpEndpoint> Required() => Required(null);
 
-    /// <summary>Null keeps jeeves, plan, and bob. A list keeps only those weights ids.</summary>
+    /// <summary>Only the weights ids that are on. Null or empty registers nothing.</summary>
     public static IReadOnlyList<McpEndpoint> Required(IReadOnlyList<string>? enabledIds)
     {
         var all = new List<McpEndpoint>
@@ -22,7 +22,7 @@ public static class GrokMcpCatalog
             new(PlanName, ResolveUrl("JEEVES_AGENT_MCP_PLAN_URL", DefaultPlanUrl)),
             new(BobName, ResolveUrl("JEEVES_AGENT_MCP_BOB_URL", DefaultBobUrl)),
         };
-        if (enabledIds == null) return all;
+        if (enabledIds == null || enabledIds.Count == 0) return Array.Empty<McpEndpoint>();
         var on = new HashSet<string>(enabledIds, StringComparer.OrdinalIgnoreCase);
         var picked = new List<McpEndpoint>();
         if (on.Contains("jeeves-mcp")) picked.Add(all[0]);

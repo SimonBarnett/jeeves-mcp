@@ -7,14 +7,14 @@ namespace Launcher.Tests;
 public class LauncherBaseAgentMcpTests
 {
     [Fact]
-    public void Missing_mcps_object_means_register_all_three_defaults()
+    public void Missing_mcps_object_registers_nothing()
     {
         var agent = BaseAgent.Parse(
             """{"agents":[{"agent":"Jeeves","model":"grok-4.7","effort":"low"}]}""",
             "Jeeves");
         Assert.NotNull(agent);
         Assert.Null(agent!.EnabledMcps);
-        Assert.Equal(3, GrokMcpCatalog.Required(agent.EnabledMcps).Count);
+        Assert.Empty(GrokMcpCatalog.Required(agent.EnabledMcps));
     }
 
     [Fact]

@@ -87,7 +87,7 @@ public static class GrokLaunch
             args.Add(weights.Effort);
         }
         // Positional prompt keeps the session open. -p is single-turn and exits.
-        args.Add(weights?.EnabledMcps == null ? MonitorBrief : BriefFor(weights.EnabledMcps));
+        args.Add(BriefFor(weights?.EnabledMcps ?? Array.Empty<string>()));
 
         string cmd = QuoteCmd(seatHost, args);
         return new GrokLaunchPlan(sessionId, grokCli, seatHost, args, cmd, weights);
