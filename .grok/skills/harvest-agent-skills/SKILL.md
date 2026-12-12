@@ -102,4 +102,6 @@ Deterministic `ircJeeves` chair code stays a product change on `SimonBarnett/bob
 - When GrokMcpCatalog hostnames change, pin AGENTS/README/functional-spec register line on the same tip (test_mrb154_hostile_standard_mcp_hosts.py).
 <!-- harvest-tip:intake-in_ens_4aa9bec32142 -->
 - When GrokMcpCatalog.Required(null) is empty, update EnsureAll hostile tests to pass explicit enabledIds.
+<!-- harvest-tip:intake-in_ens_6d05ea631f8e -->
+- Non-chair idle_seats may still shop-wire CLOSED ghost PID rows; prefer live /bob/v1/report Cursor nicks + flamingo ear shop-wire when walrus cmd-trace is mute; never assign plan-mcp without local checkout; never offer held fr-digest children.
 <!-- harvest-lessons-eof -->
