@@ -10,9 +10,10 @@ public static class GrokMcpBootstrap
         AgentLog log,
         bool dryRun = false,
         IGrokMcpRunner? runner = null,
-        IReadOnlyList<string>? enabledIds = null)
+        IReadOnlyList<string>? enabledIds = null,
+        IReadOnlyDictionary<string, string>? infoUrls = null)
     {
-        var endpoints = GrokMcpCatalog.Required(enabledIds);
+        var endpoints = GrokMcpCatalog.Required(enabledIds, infoUrls);
         if (dryRun)
             return LogDryRunPlan(endpoints, log);
 
