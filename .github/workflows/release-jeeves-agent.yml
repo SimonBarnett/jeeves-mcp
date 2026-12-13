@@ -14,7 +14,12 @@ jobs:
         with:
           dotnet-version: "8.0.x"
       - name: Publish self-contained Windows executable
-        run: dotnet publish launcher/JeevesAgent.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true --output release
+        shell: pwsh
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          if ($tag -notmatch '^v(\d+\.\d+\.\d+)$') { throw "tag must be vX.Y.Z (got $tag)" }
+          $ver = $Matches[1]
+          dotnet publish launcher/JeevesAgent.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:EnableCompressionInSingleFile=true --output release "-p:Version=$ver" "-p:FileVersion=$ver.0" "-p:AssemblyVersion=$ver.0" "-p:InformationalVersion=$ver"
       - name: Create and verify SHA-256 sidecar
         shell: pwsh
         run: |
