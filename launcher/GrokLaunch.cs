@@ -122,7 +122,11 @@ public static class GrokLaunch
     public static string BuildGrokConfig(JeevesWeights? weights, string userSkills, string gitSkills)
     {
         var mcp = new Dictionary<string, object>();
+<<<<<<< Updated upstream
         foreach (var ep in GrokMcpCatalog.Required(weights?.EnabledMcps))
+=======
+        foreach (var ep in GrokMcpCatalog.Active())
+>>>>>>> Stashed changes
         {
             mcp[ep.Name] = new Dictionary<string, object>
             {

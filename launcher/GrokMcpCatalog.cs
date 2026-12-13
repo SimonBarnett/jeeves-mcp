@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 namespace JeevesAgent;
 
 /// <summary>Required hosted MCP servers for every JeevesAgent start (FR-C #4).</summary>
@@ -32,6 +34,51 @@ public static class GrokMcpCatalog
             && Bobiverse.AgentBase.BaseAgent.McpHosts.TryGetValue("priority-mcp", out string? priorityUrl))
             picked.Add(new McpEndpoint("priority", priorityUrl));
         return picked;
+    }
+
+    static IReadOnlyList<McpEndpoint>? _session;
+
+    /// <summary>When the weights row has an mcps object, only those ticked URLs are loaded.</summary>
+    public static void SetSession(IReadOnlyList<McpEndpoint>? endpoints) => _session = endpoints;
+
+    public static IReadOnlyList<McpEndpoint> Active() => _session ?? Required();
+
+    public static List<McpEndpoint> Ticked(JsonElement row)
+    {
+        var selected = new List<McpEndpoint>();
+        if (!row.TryGetProperty("mcps", out var flags) || flags.ValueKind != JsonValueKind.Object)
+            return selected;
+        if (!row.TryGetProperty("mcpInfo", out var info) || info.ValueKind != JsonValueKind.Object)
+            return selected;
+        foreach (var pair in flags.EnumerateObject())
+        {
+            if (!IsOn(pair.Value)) continue;
+            if (!info.TryGetProperty(pair.Name, out var meta) || meta.ValueKind != JsonValueKind.Object)
+                continue;
+            if (!meta.TryGetProperty("url", out var urlEl) || urlEl.ValueKind != JsonValueKind.String)
+                continue;
+            string url = (urlEl.GetString() ?? "").Trim();
+            if (url.StartsWith("https://", StringComparison.OrdinalIgnoreCase)
+                || url.StartsWith("http://", StringComparison.OrdinalIgnoreCase))
+                selected.Add(new McpEndpoint(pair.Name, url));
+        }
+        return selected;
+    }
+
+    public static bool RowHasMcpFlags(JsonElement row) =>
+        row.TryGetProperty("mcps", out var flags) && flags.ValueKind == JsonValueKind.Object;
+
+    static bool IsOn(JsonElement flag)
+    {
+        if (flag.ValueKind == JsonValueKind.True) return true;
+        if (flag.ValueKind == JsonValueKind.String)
+        {
+            string text = flag.GetString() ?? "";
+            return text.Equals("on", StringComparison.OrdinalIgnoreCase)
+                || text.Equals("true", StringComparison.OrdinalIgnoreCase)
+                || text == "1";
+        }
+        return false;
     }
 
     static string ResolveUrl(string envName, string fallback)

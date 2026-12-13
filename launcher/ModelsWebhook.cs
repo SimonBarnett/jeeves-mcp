@@ -54,7 +54,13 @@ public static class ModelsWebhook
                 throw new InvalidOperationException("Jeeves model has unsafe characters");
             if (effort is not ("low" or "medium" or "high"))
                 throw new InvalidOperationException("Jeeves effort must be low, medium, or high (got '" + effort + "')");
+<<<<<<< Updated upstream
             return new JeevesWeights(model, effort, context, ContextTokens(context), found.EnabledMcps);
+=======
+            if (GrokMcpCatalog.RowHasMcpFlags(row))
+                GrokMcpCatalog.SetSession(GrokMcpCatalog.Ticked(row));
+            return new JeevesWeights(model, effort, context, ContextTokens(context));
+>>>>>>> Stashed changes
         }
     }
 

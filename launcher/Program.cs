@@ -131,7 +131,11 @@ public static class Program
                      plan.SessionId,
                      plan.GrokExe,
                      weights,
+<<<<<<< Updated upstream
                      GrokMcpCatalog.Required(weights.EnabledMcps)))
+=======
+                     GrokMcpCatalog.Active()))
+>>>>>>> Stashed changes
             log.Info(line);
 
         if (cli.Smoke)

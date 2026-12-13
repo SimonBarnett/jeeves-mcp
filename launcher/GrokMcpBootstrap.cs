@@ -12,7 +12,11 @@ public static class GrokMcpBootstrap
         IGrokMcpRunner? runner = null,
         IReadOnlyList<string>? enabledIds = null)
     {
+<<<<<<< Updated upstream
         var endpoints = GrokMcpCatalog.Required(enabledIds);
+=======
+        var endpoints = GrokMcpCatalog.Active();
+>>>>>>> Stashed changes
         if (dryRun)
             return LogDryRunPlan(endpoints, log);
 
