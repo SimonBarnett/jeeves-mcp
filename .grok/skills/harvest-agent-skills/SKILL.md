@@ -104,4 +104,6 @@ Deterministic `ircJeeves` chair code stays a product change on `SimonBarnett/bob
 - When GrokMcpCatalog.Required(null) is empty, update EnsureAll hostile tests to pass explicit enabledIds.
 <!-- harvest-tip:intake-in_ens_6d05ea631f8e -->
 - Non-chair idle_seats may still shop-wire CLOSED ghost PID rows; prefer live /bob/v1/report Cursor nicks + flamingo ear shop-wire when walrus cmd-trace is mute; never assign plan-mcp without local checkout; never offer held fr-digest children.
+<!-- harvest-tip:intake-in_6a6fcf1813d7473a -->
+- Re-offered closed FR: verify origin/main and DONE with merged implement PR URL
 <!-- harvest-lessons-eof -->
