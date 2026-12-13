@@ -121,7 +121,7 @@ public static class Program
 
         log.Info($"session-id={plan.SessionId}");
         log.Info($"grok-plan: {plan.CommandLine}");
-        var mcps = GrokMcpCatalog.Required(weights.EnabledMcps);
+        var mcps = GrokMcpCatalog.Required(weights.EnabledMcps, weights.McpInfoUrls);
         if (mcps.Count == 0) Console.WriteLine("MCP none");
         foreach (var ep in mcps)
             Console.WriteLine("MCP " + ep.Name + " " + ep.Url);
@@ -131,7 +131,7 @@ public static class Program
                      plan.SessionId,
                      plan.GrokExe,
                      weights,
-                     GrokMcpCatalog.Required(weights.EnabledMcps)))
+                     GrokMcpCatalog.Required(weights.EnabledMcps, weights.McpInfoUrls)))
             log.Info(line);
 
         if (cli.Smoke)
@@ -140,7 +140,7 @@ public static class Program
             return 0;
         }
 
-        if (!GrokMcpBootstrap.EnsureAll(plan.GrokCli, log, dryRun: cli.DryRun || cli.PrintLaunchPlan, enabledIds: weights.EnabledMcps))
+        if (!GrokMcpBootstrap.EnsureAll(plan.GrokCli, log, dryRun: cli.DryRun || cli.PrintLaunchPlan, enabledIds: weights.EnabledMcps, infoUrls: weights.McpInfoUrls))
             return 1;
 
         if (cli.PrintLaunchPlan || cli.DryRun)

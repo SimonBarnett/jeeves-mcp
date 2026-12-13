@@ -16,21 +16,18 @@ public static class GrokMcpCatalog
     /// <summary>Only the weights ids that are on. Null or empty registers nothing.</summary>
     public static IReadOnlyList<McpEndpoint> Required(IReadOnlyList<string>? enabledIds)
     {
-        var all = new List<McpEndpoint>
-        {
-            new(JeevesName, ResolveUrl("JEEVES_AGENT_MCP_JEEVES_URL", DefaultJeevesUrl)),
-            new(PlanName, ResolveUrl("JEEVES_AGENT_MCP_PLAN_URL", DefaultPlanUrl)),
-            new(BobName, ResolveUrl("JEEVES_AGENT_MCP_BOB_URL", DefaultBobUrl)),
-        };
+        return Required(enabledIds, null);
+    }
+
+    public static IReadOnlyList<McpEndpoint> Required(IReadOnlyList<string>? enabledIds, IReadOnlyDictionary<string, string>? infoUrls)
+    {
         if (enabledIds == null || enabledIds.Count == 0) return Array.Empty<McpEndpoint>();
-        var on = new HashSet<string>(enabledIds, StringComparer.OrdinalIgnoreCase);
         var picked = new List<McpEndpoint>();
-        if (on.Contains("jeeves-mcp")) picked.Add(all[0]);
-        if (on.Contains("plan-mcp")) picked.Add(all[1]);
-        if (on.Contains("bob-mcp")) picked.Add(all[2]);
-        if (on.Contains("priority-mcp")
-            && Bobiverse.AgentBase.BaseAgent.McpHosts.TryGetValue("priority-mcp", out string? priorityUrl))
-            picked.Add(new McpEndpoint("priority", priorityUrl));
+        foreach (string id in enabledIds)
+        {
+            if (Bobiverse.AgentBase.BaseAgent.TryEndpoint(id, infoUrls, out string name, out string url))
+                picked.Add(new McpEndpoint(name, url));
+        }
         return picked;
     }
 

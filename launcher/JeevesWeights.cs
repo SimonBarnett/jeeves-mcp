@@ -6,4 +6,5 @@ public sealed record JeevesWeights(
     string Effort,
     string ContextLabel,
     int ContextTokens,
-    IReadOnlyList<string>? EnabledMcps = null);
+    IReadOnlyList<string>? EnabledMcps = null,
+    IReadOnlyDictionary<string, string>? McpInfoUrls = null);
