@@ -106,4 +106,6 @@ Deterministic `ircJeeves` chair code stays a product change on `SimonBarnett/bob
 - Non-chair idle_seats may still shop-wire CLOSED ghost PID rows; prefer live /bob/v1/report Cursor nicks + flamingo ear shop-wire when walrus cmd-trace is mute; never assign plan-mcp without local checkout; never offer held fr-digest children.
 <!-- harvest-tip:intake-in_6a6fcf1813d7473a -->
 - Re-offered closed FR: verify origin/main and DONE with merged implement PR URL
+<!-- harvest-tip:intake-in_85b747ae273f4284 -->
+- When driving {machine}_console through the bob ear, send one PRIVMSG and wait for DONE. A second line while the shell is still emitting is rejected with busy: prior shell still emitting. Poll for out id= and DONE, not the first early DONE ack. Keep each body at or under 400 bytes.
 <!-- harvest-lessons-eof -->
