@@ -106,4 +106,6 @@ Deterministic `ircJeeves` chair code stays a product change on `SimonBarnett/bob
 - Non-chair idle_seats may still shop-wire CLOSED ghost PID rows; prefer live /bob/v1/report Cursor nicks + flamingo ear shop-wire when walrus cmd-trace is mute; never assign plan-mcp without local checkout; never offer held fr-digest children.
 <!-- harvest-tip:intake-in_6a6fcf1813d7473a -->
 - Re-offered closed FR: verify origin/main and DONE with merged implement PR URL
+<!-- harvest-tip:intake-in_e8707d24ecdc4347 -->
+- Re-offered closed FR: check issue state and merged Closes PR before a second implement tip
 <!-- harvest-lessons-eof -->
